@@ -1,0 +1,189 @@
+\section{Vertex colouring}\label{sec:colour}
+
+\begin{idea}
+Colouring is the mathematics of \textbf{conflicts}. Vertices are things; an edge says ``these two cannot share''; colours are the shared resource: time slots, rooms, CPU registers, radio frequencies. The fewest colours = the least resource you need. It appeared in every single past paper and is the biggest topic (about 20\% recently).
+\end{idea}
+
+\subsection{Definitions}
+
+\begin{defn}
+A \textbf{(proper) colouring} of $G$ assigns a colour to each vertex so that \textbf{adjacent vertices get different colours}. A \textbf{$k$-colouring} uses at most $k$ colours; $G$ is \textbf{$k$-colourable} if one exists.\\
+The \textbf{chromatic number} $\chi(G)$ is the least $k$ for which $G$ is $k$-colourable.\\
+A \textbf{colour class} is the set of vertices that received one particular colour.
+\end{defn}
+
+Maps: each region becomes a vertex, and two regions sharing a border (not just a point) are joined. This is the \textbf{dual graph}. The \textbf{Four Colour Theorem}: every planar graph has $\chi\le 4$.
+
+\subsection{The two halves of every answer}
+
+\begin{exam}[: the rule that loses the most marks]
+To prove $\chi(G)=k$ you must show \textbf{both}:
+\begin{enumerate}
+\item \textbf{Upper half} ($\chi\le k$): an actual colouring with $k$ colours. Write the colour classes.
+\item \textbf{Lower half} ($\chi\ge k$): a reason why $k-1$ colours cannot work.
+\end{enumerate}
+Answers with only one half get half marks.
+\end{exam}
+
+\subsection{Values to know}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.5cm}l>{\raggedright\arraybackslash}p{6.5cm}}
+\toprule
+Graph & $\chi$ & Reason\\
+\midrule
+$K_n$ & $n$ & every pair adjacent, so all colours differ\\
+Bipartite with at least one edge (incl.\ $K_{m,n}$, trees, $Q_n$) & $2$ & colour each side\\
+$C_n$, $n$ even & $2$ & alternate\\
+$C_n$, $n$ odd & $3$ & alternating fails when you close the cycle\\
+$W_n$, $n$ even / odd & $3$ / $4$ & rim needs 2 / 3, hub needs a new colour\\
+Planar & $\le4$ & Four Colour Theorem\\
+Graph with no edges & $1$ &\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proofbox}[: $G$ is bipartite $\iff$ $G$ is 2-colourable (2024, 4 marks)]
+($\Rightarrow$) Let $(X,Y)$ be a bipartition. Colour every vertex of $X$ red and every vertex of $Y$ blue. Every edge joins $X$ to $Y$, so its ends have different colours. This is a proper 2-colouring.\\
+($\Leftarrow$) Take a proper 2-colouring. Let $X$ = red vertices, $Y$ = blue vertices. These are disjoint and cover $V$. An edge inside $X$ would join two reds, impossible; likewise inside $Y$. So every edge joins $X$ and $Y$: $(X,Y)$ is a bipartition. $\blacksquare$
+\end{proofbox}
+
+\subsection{Lower bounds: why fewer colours fail}
+
+\begin{defn}
+A \textbf{clique} is a set of vertices that are pairwise adjacent. $\omega(G)$ = size of a largest clique.\\
+An \textbf{independent set} is a set of vertices with no edge between any two of them. $\alpha(G)$ = size of a largest independent set (the \textbf{independence number}).\\
+Note: $\alpha(G)=\omega(\overline G)$.
+\end{defn}
+
+Three lower bounds:
+\begin{enumerate}
+\item $\chi(G)\ge\omega(G)$: the vertices of a clique all need different colours.
+\item $\chi(G)\ge n/\alpha(G)$ (proof below).
+\item An odd cycle anywhere $\Rightarrow\chi\ge3$.
+\end{enumerate}
+
+\begin{proofbox}[: $\chi(G)\ge n/\alpha(G)$ (2024, 3 marks)]
+Take a proper colouring of $G$ with $k=\chi(G)$ colours and colour classes $V_1,\dots,V_k$. Within a colour class no two vertices are adjacent (they have the same colour), so each $V_i$ is an independent set and $|V_i|\le\alpha(G)$. The classes partition $V$, so
+\[n=|V_1|+\dots+|V_k|\le k\,\alpha(G),\qquad\text{hence}\qquad \chi(G)=k\ge\frac{n}{\alpha(G)}.\ \blacksquare\]
+\end{proofbox}
+
+\begin{trap}[: maximal vs maximum]
+\textbf{Maximal}: you cannot add anything (no bigger set contains it). \textbf{Maximum}: the largest possible size. In the path $a-b-c$, $\{b\}$ is a maximal independent set (adding $a$ or $c$ breaks it) but $\{a,c\}$ is the maximum one. The same distinction applies to cliques and matchings.
+\end{trap}
+
+\subsection{Upper bounds: greedy colouring}
+
+\textbf{Greedy algorithm.} Fix an order of the vertices $v_1,\dots,v_n$. For $i=1,\dots,n$ give $v_i$ the smallest colour number not used by its already-coloured neighbours.
+
+Each vertex has at most $\Delta$ neighbours (where $\Delta$ is the largest degree), so at most $\Delta$ colours are blocked and colour $\le\Delta+1$ is always available:
+\[\chi(G)\le\Delta(G)+1.\]
+Ordering by non-increasing degree $d_1\ge d_2\ge\dots\ge d_n$, vertex $v_i$ has at most $\min(d_i,i-1)$ earlier neighbours, giving
+\[\chi(G)\le 1+\max_i\min(d_i,\,i-1).\]
+Greedy may use more colours than necessary under a bad order; it gives an upper bound, not $\chi$ itself.
+
+\subsection{Worked example: $\chi(W_5)=4$}
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \i/\c in {1/c2,2/c3,3/c2,4/c3,5/c4} \node[v,\c] (r\i) at ({90-72*(\i-1)}:1.4) {\i};
+\node[v,c1] (h) at (0,0) {h};
+\draw[e] (r1)--(r2)--(r3)--(r4)--(r5)--(r1); \foreach \i in {1,...,5} \draw[e] (h)--(r\i);
+\node[anchor=west,align=left] at (2.2,0) {hub $h$: colour 1 (red)\\ rim 1,2,3,4,5: colours 2,3,2,3,4};
+\end{tikzpicture}
+\end{center}
+
+\begin{ex}
+\textbf{Upper:} the figure is a proper colouring with 4 colours.\\
+\textbf{Lower:} the largest clique is a triangle, which only gives $\chi\ge3$; $\alpha=2$, $n=6$ gives $\chi\ge3$. Neither is enough. The real argument: $h$ is adjacent to every rim vertex, so no rim vertex can use $h$'s colour. If 3 colours sufficed, the rim $C_5$ would be properly coloured with the remaining 2 colours. But $C_5$ is an odd cycle, which needs 3. Contradiction, so $\chi\ge4$. Hence $\chi(W_5)=4$.
+\end{ex}
+
+\begin{trap}
+``The largest clique has 3 vertices, so $\chi=3$'' is wrong: $W_5$ has no $K_4$ yet needs 4 colours. The clique gives only a lower bound.
+\end{trap}
+
+\subsection{Critical graphs}
+
+\begin{defn}
+$G$ is \textbf{$k$-critical} if $\chi(G)=k$ and every proper subgraph has a smaller chromatic number (removing any vertex or edge drops $\chi$).
+\end{defn}
+Examples: $K_2$ is 2-critical, every odd cycle is 3-critical, $K_n$ is $n$-critical, $W_5$ is 4-critical.
+
+\begin{exam}
+2024 Q6b: ``For $G_4$, draw a $\chi(G_4)$-critical subgraph.'' Method: find $\chi(G_4)=k$ (both halves). Then find the smallest subgraph that still needs $k$ colours: usually a $K_k$, an odd cycle (for $k=3$) or an odd wheel (for $k=4$). Draw it.
+\end{exam}
+
+\subsection{Combining graphs}
+\begin{itemize}
+\item Disjoint union $G_1+G_2$: $\chi=\max(\chi(G_1),\chi(G_2))$.
+\item Join $G_1\vee G_2$ (add every edge between them): no colour can be shared, so $\chi=\chi(G_1)+\chi(G_2)$.
+\end{itemize}
+
+\subsection{Modelling: scheduling}
+
+\begin{notebook}[: scheduling as colouring]
+\textbf{Model.} Vertices = exams / meetings / committees / events. Edge $uv$ if they \textbf{cannot} happen at the same time (a shared student or member). Colours = time slots. A proper colouring is a clash-free timetable; the minimum number of slots is $\chi$.\\
+\textbf{Answer format.}
+\begin{enumerate}
+\item Say what vertices and edges are.
+\item Draw the conflict graph.
+\item Give a colouring with $k$ colours (list: slot 1 = \{\dots\}, slot 2 = \{\dots\}).
+\item Give the lower bound: a clique of size $k$ (or an odd cycle / odd wheel argument).
+\item Conclude: minimum = $k$.
+\end{enumerate}
+\end{notebook}
+
+\begin{ex}[: 2022 Part B Q1, committees]
+D1 has committees $\{A1,A2,A3\},\{A2,A3,A4\},\{A1,A5,A3\},\{A4,A5,A3\},\{A2,A5,A3\}$. Every one of the five contains $A3$, so all five pairwise share a member: they form $K_5$ and need 5 different times.\\
+D2: $C_1=\{B1,B2,B3\}, C_2=\{B2,B3,B4\}, C_3=\{B3,B4,B5\}, C_4=\{B4,B5,B6\}, C_5=\{B5,B6,B1\}, C_6=\{B6,B1,B2\}$. $C_i$ shares members with $C_{i\pm1}$ and $C_{i\pm2}$ but not with $C_{i+3}$ (e.g.\ $C_1\cap C_4=\emptyset$). So the conflict graph is $K_6$ minus the perfect matching $\{C_1C_4, C_2C_5, C_3C_6\}$. Colour $\{C_1,C_4\},\{C_2,C_5\},\{C_3,C_6\}$: 3 slots. Lower bound: $C_1,C_2,C_3$ pairwise share $B3$: a triangle. So D2 needs 3.\\
+Meetings of only one department at a time: D1's and D2's slots cannot overlap, so total $5+3=\mathbf{8}$ meeting times. (In graph terms: the join of the two conflict graphs, $\chi=5+3$.)
+\end{ex}
+
+\subsection{Modelling: register allocation (2024 Part B, 8 marks)}
+
+\begin{idea}
+A variable is \textbf{live} from the line where it gets its value until the last line that reads it. Two variables live at the same moment cannot share one CPU register.
+\end{idea}
+
+\begin{notebook}[: register allocation]
+\begin{enumerate}
+\item For each variable write its live range: [line of assignment, line of last use].
+\item Build the \textbf{interference graph}: vertex per variable; edge if live ranges overlap (in class, sharing an endpoint line counts as overlap).
+\item Registers needed $=\chi$(interference graph).
+\item Lower bound: find a line where $k$ variables are live simultaneously: they form a clique $K_k$.
+\item Upper bound: colour greedily in order of start line. (Interval graphs are coloured optimally this way.)
+\end{enumerate}
+\end{notebook}
+
+\begin{ex}[: the 2024 code]
+\begin{verbatim}
+ 3 a = 1;      4 b = 2;      5 c = a + b;   6 d = b + c;
+ 7 e = c + d;  8 f = c + a;  9 g = a - d;
+\end{verbatim}
+Live ranges (assignment to last use): $a$: 3--9, $b$: 4--6, $c$: 5--8, $d$: 6--9, $e$: 7--7, $f$: 8--8, $g$: 9--9.\\
+At line 7: $a$, $c$, $d$ are live and $e$ is being written; at line 6: $a,b,c,d$ all live (line 6 reads $b,c$ and writes $d$). So $\{a,b,c,d\}$ is a $K_4$: at least 4 registers.\\
+Colouring: $a\to R1$, $b\to R2$, $c\to R3$, $d\to R4$, $e\to R2$ ($b$ dead after line 6), $f\to R2$ ($e$ dead after 7), $g\to R3$ ($c$ dead after 8). Check every overlapping pair has different registers. \textbf{4 registers.}\\
+(If your class convention ends a range one line earlier, the counts may shift; state the convention you use. The past-paper key also gives 4.)
+\end{ex}
+
+\subsection{Clique modelling (2023 Part B Q2)}
+
+Some problems need a \emph{largest clique} rather than a colouring. 2023: six events with original start times and new lengths must stay in order; keep as many original start times as possible. Make $v_i v_j$ ($i<j$) an edge when events $i$ and $j$ can \emph{both} keep their original times, i.e.\ when events $i,\dots,j-1$ fit between the two original start times:
+\[L_i+L_{i+1}+\dots+L_{j-1}\ \le\ s_j-s_i .\]
+If every pair in a set satisfies this, consecutive kept events leave enough room for the events between them, so the whole set can keep its times: it is a clique. The \textbf{largest clique} gives the most unchanged events (fewest changes). The boundary rules (start $\ge$ 8:00, end $\le$ 17:00) can be handled by adding dummy events at 8:00 and 17:00 that must be in the clique. Then place the remaining events back-to-back in the gaps and give the schedule as a table.
+
+\begin{practice}
+\begin{enumerate}
+\item $\chi(K_{4,7})$, $\chi(C_9)$, $\chi(W_6)$, $\chi(Q_3)$?
+\item A graph on 10 vertices has $\alpha=3$. Lower bound on $\chi$?
+\item Six exams with clashes $AB, AC, BC, CD, DE, EF, DF$. Fewest slots?
+\item True or false: $\chi(K_7)=6$. (2021)
+\end{enumerate}
+\sol
+1) $2$; $3$; $3$; $2$.
+2) $\chi\ge10/3$, so $\chi\ge4$.
+3) Triangles $ABC$ and $DEF$ need 3 colours each. $A1,B2,C3,D1,E2,F3$ works ($CD$ is $3$--$1$). Answer 3.
+4) False: $\chi(K_7)=7$.
+\end{practice}
+
+\newpage

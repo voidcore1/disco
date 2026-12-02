@@ -1,0 +1,104 @@
+\section{Matching and edge colouring}\label{sec:match}
+
+\subsection{Matchings}
+
+\begin{idea}
+Pair things up: workers with jobs, students with projects, dancers with partners. Each person gets at most one partner. A matching is a choice of edges with no vertex used twice.
+\end{idea}
+
+\begin{defn}
+A \textbf{matching} $M$ is a set of edges no two of which share an endpoint. A vertex touched by $M$ is \textbf{$M$-saturated}.
+\begin{itemize}
+\item \textbf{Maximal} matching: no edge can be added. \textbf{Maximum} matching: largest possible size. (Maximum $\Rightarrow$ maximal, not conversely.)
+\item \textbf{Perfect} matching: every vertex is saturated (so $n$ must be even).
+\item In a bipartite graph with sides $X,Y$, a \textbf{complete matching from $X$ to $Y$} saturates every vertex of $X$ (2024 asked for this definition in one sentence).
+\end{itemize}
+\end{defn}
+
+\textbf{Augmenting paths.} An \textbf{$M$-alternating path} uses edges alternately outside and inside $M$. It is \textbf{$M$-augmenting} if it starts and ends at unsaturated vertices. Swapping its edges (outside $\leftrightarrow$ inside) gives a matching with one more edge.
+
+\begin{thm}[(Berge)]
+$M$ is a maximum matching $\iff$ there is no $M$-augmenting path.
+\end{thm}
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \n/\y in {A/3,B/2,C/1,D/0} \node[v] (\n) at (0,\y) {\n};
+\foreach \n/\y in {1/3,2/2,3/1,4/0} \node[v] (j\n) at (3,\y) {\n};
+\draw[e] (A)--(j1) (C)--(j2) (C)--(j3);
+\draw[h] (A)--(j2) (B)--(j1) (C)--(j4) (D)--(j3);
+\node[anchor=west,align=left] at (4,1.5) {A likes 1, 2. B likes 1. C likes 2, 3, 4. D likes 3.\\ Thick: a perfect matching A2, B1, C4, D3.};
+\end{tikzpicture}
+\end{center}
+
+\begin{ex}[: growing a matching]
+Start with $M=\{A1, C3\}$. It is \emph{maximal}: B's only job 1 is taken, D's only job 3 is taken. But it is not maximum.\\
+Augmenting path B--1--A--2 (B1 $\notin M$, 1A $\in M$, A2 $\notin M$; B and 2 unsaturated). Swap: $M=\{B1, A2, C3\}$.\\
+Augmenting path D--3--C--4. Swap: $M=\{B1,A2,D3,C4\}$, perfect, hence maximum.
+\end{ex}
+
+\begin{trap}
+``No edge can be added'' proves only \emph{maximal}. To prove \emph{maximum}: show it is perfect, or that no augmenting path exists, or give a matching-size upper bound (e.g.\ a vertex cover of the same size).
+\end{trap}
+
+\begin{thm}[(Hall's marriage theorem)]
+A bipartite graph with sides $X,Y$ has a complete matching from $X$ to $Y$ $\iff$ $|N(S)|\ge|S|$ for every subset $S\subseteq X$.
+\end{thm}
+(Any $k$ people together like at least $k$ jobs.) To show \textbf{no}: exhibit one $S$ with $|N(S)|<|S|$ and state both numbers. Example: A likes 1; B likes 1, 2; C likes 2; D likes 1--4. $S=\{A,B,C\}$ has $N(S)=\{1,2\}$: $2<3$, so no complete matching. To show \textbf{yes}: write the matching.
+
+\textbf{Covers.} A \textbf{vertex cover} is a set of vertices touching every edge; an \textbf{edge cover} is a set of edges touching every vertex. In bipartite graphs (König) max matching size = min vertex cover size.
+
+\textbf{Minimum-weight perfect matching} (2023, 1 mark): list the perfect matchings of the small graph and add their weights; pick the smallest.
+
+\begin{notebook}[: matching to schedule two courses per semester (2021 Part B Q3b)]
+Courses with prerequisites form a DAG; two instructors means at most two courses per semester. Build $G'$ on the courses with an edge $uv$ when $u$ and $v$ are \textbf{incomparable} (neither is a prerequisite, direct or indirect, of the other), so they may share a semester. A maximum matching in $G'$ pairs up as many courses as possible; pairs share a semester, unmatched courses go alone. Order the semesters by a topological sort of the pairs (check every arrow points forward). Number of semesters $= n-|M|$ when the pairs can be ordered consistently.
+\end{notebook}
+
+\subsection{Edge colouring}
+
+\begin{defn}
+A \textbf{proper edge colouring} colours the \emph{edges} so that edges sharing an endpoint get different colours. Equivalently, each colour class is a matching. The \textbf{chromatic index} $\chi'(G)$ is the least number of colours (for loopless graphs).
+\end{defn}
+
+\begin{itemize}
+\item \textbf{Lower bound} $\chi'\ge\Delta$: the $\Delta$ edges at a vertex of maximum degree all meet there.
+\item \textbf{Second lower bound} $\chi'\ge\lceil |E|/\lfloor n/2\rfloor\rceil$: a matching has at most $\lfloor n/2\rfloor$ edges.
+\item Bipartite graphs: $\chi'=\Delta$. Even cycles: 2. Odd cycles: 3.
+\item $K_n$: $\chi'=n-1$ for even $n$, $n$ for odd $n$.
+\item Vizing: a simple graph has $\chi'\in\{\Delta,\Delta+1\}$. (So 2023 Q22, ``draw a graph with maximum degree 4 and chromatic index 7'', is impossible for simple graphs, which have $\chi'\le5$; even multigraphs have $\chi'\le\lfloor3\Delta/2\rfloor=6$ by Shannon's theorem. Say so and justify.)
+\end{itemize}
+
+\textbf{Greedy edge colouring} (2023 Q25, 4 marks): take the edges in the stated order (e.g.\ increasing weight, ties broken as instructed) and give each the smallest colour not already used by an edge sharing one of its endpoints. List every edge with its colour.
+
+\begin{ex}[: 2018 Part B Q6, round-robin weeks (10 marks)]
+Teams A--G must play the 13 matches AB, AC, AG, BC, BD, BF, CD, CE, DE, DF, EF, EG, FG; no team plays twice in a week.\\
+\textbf{Model:} teams = vertices, matches = edges, weeks = colours; a week is a matching; minimum weeks $=\chi'$.\\
+\textbf{Lower bound:} with 7 teams at most 3 matches fit in one week (a matching on 7 vertices has $\le3$ edges). $13/3>4$, so at least \textbf{5} weeks. (The degree bound only gives $\Delta=4$.)\\
+\textbf{Schedule with 5 weeks:}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Week 1 & AB, CD, EF\\
+Week 2 & AC, BD, FG\\
+Week 3 & AG, BC, DE\\
+Week 4 & BF, CE\\
+Week 5 & DF, EG\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 13 matches appear once and no team appears twice in a week. \textbf{Answer: 5 weeks.}
+\end{ex}
+
+\begin{ex}[: 2023 Q23, domino tiling]
+\emph{Can a $6\times6$ board be tiled with dominoes so that every internal grid line is crossed by at least one domino?} \textbf{No.} There are $5+5=10$ internal lines. A line splits the board into two parts of $6k$ squares each (even). Dominoes not crossing the line cover an even number of squares on each side, so the number of dominoes crossing it is even, hence at least 2. That needs $10\times2=20$ crossings, but each domino crosses exactly one line and there are only $36/2=18$ dominoes. Contradiction.
+\end{ex}
+
+\begin{practice}
+\begin{enumerate}
+\item $\chi'(K_4)$? $\chi'(K_5)$? $\chi'(C_7)$?
+\item Six teams, everyone plays everyone. Fewest rounds?
+\end{enumerate}
+\sol 1) 3 (classes $\{12,34\},\{13,24\},\{14,23\}$); 5; 3. \quad 2) $\chi'(K_6)=5$.
+\end{practice}
+
+\newpage

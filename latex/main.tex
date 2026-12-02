@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.2em,topsep=0.3em}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small CS F222 Discrete Structures --- From Zero}
+\rhead{\small\nouppercase{\leftmark}}
+\cfoot{\thepage}
+
+% ---------- boxes ----------
+\tcbset{enhanced,breakable,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small}
+\newtcolorbox{idea}[1][]{colback=blue!3,colframe=blue!45!black,title={Intuition #1}}
+\newtcolorbox{defn}[1][]{colback=gray!4,colframe=black!70,title={Definition #1}}
+\newtcolorbox{thm}[1][]{colback=violet!4,colframe=violet!60!black,title={Theorem #1}}
+\newtcolorbox{ex}[1][]{colback=white,colframe=teal!60!black,title={Worked example #1}}
+\newtcolorbox{trap}[1][]{colback=red!3,colframe=red!60!black,title={Common mistake #1}}
+\newtcolorbox{exam}[1][]{colback=green!4,colframe=green!45!black,title={In the exam #1}}
+\newtcolorbox{proofbox}[1][]{colback=orange!4,colframe=orange!70!black,title={Proof to know by heart #1}}
+\newtcolorbox{practice}[1][]{colback=yellow!5,colframe=yellow!50!black,title={Practice #1}}
+\newtcolorbox{notebook}[1][]{colback=cyan!4,colframe=cyan!50!black,title={Copy into your Part B notebook #1}}
+
+\newcommand{\sol}{\par\smallskip\textbf{Solution.} }
+
+% ---------- tikz ----------
+\tikzset{
+  v/.style={circle,draw,thick,minimum size=6.5mm,inner sep=0pt,font=\small,fill=white},
+  e/.style={thick},
+  h/.style={line width=2.2pt,blue!70!black},
+  xe/.style={thick,dashed,gray},
+  d/.style={-{Stealth[length=2.6mm]},thick},
+  dh/.style={-{Stealth[length=2.6mm]},line width=2pt,blue!70!black},
+  w/.style={fill=white,inner sep=1pt,font=\footnotesize},
+  c1/.style={fill=red!35}, c2/.style={fill=blue!25}, c3/.style={fill=green!35}, c4/.style={fill=yellow!60},
+}
+
+\title{\textbf{Discrete Structures From Zero}\\[4pt]\large CS F222 Comprehensive Exam --- a complete beginner's course}
+\author{Built from Rosen 7e, your revision kit and every past paper (2018, 2021--2024)}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\tableofcontents
+\newpage
+
+\input{ch00}
+\input{ch01}
+\input{ch02}
+\input{ch03}
+\input{ch04}
+\input{ch05}
+\input{ch06}
+\input{ch07}
+\input{ch08}
+\input{ch09}
+\input{ch10}
+\input{ch11}
+\input{ch12}
+
+\end{document}

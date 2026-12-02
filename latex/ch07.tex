@@ -1,0 +1,166 @@
+\section{Euler and Hamilton; planar graphs}\label{sec:euler}
+
+\subsection{Euler: every edge once}
+
+\begin{idea}
+Can you draw the figure without lifting your pen and without retracing a line? That is an Euler question: use every \textbf{E}dge exactly once. (Hamilton is the other one: visit every vertex once.)
+\end{idea}
+
+\begin{defn}
+An \textbf{Euler circuit} is a simple circuit containing every edge of $G$. An \textbf{Euler path} is a simple path containing every edge.
+\end{defn}
+
+\begin{thm}
+Let $G$ be connected (isolated vertices are ignored), with at least two vertices.
+\begin{itemize}
+\item $G$ has an Euler circuit $\iff$ every vertex has \textbf{even} degree.
+\item $G$ has an Euler path but no Euler circuit $\iff$ \textbf{exactly two} vertices have odd degree; the path starts at one and ends at the other.
+\end{itemize}
+\end{thm}
+
+\textbf{Why.} Each time the walk passes \emph{through} a vertex it uses one edge in and one edge out: 2 at a time. So every vertex except the start and end gets an even number of edge-ends. In a circuit start = end, so all degrees are even. Conversely, with all degrees even you can always keep walking until you come back, and splice in extra loops (the algorithm below).
+
+Directed version: an Euler circuit exists iff the digraph is (weakly) connected and $\deg^-(v)=\deg^+(v)$ for every $v$. Euler path: one vertex has out $=$ in $+1$ (the start), one has in $=$ out $+1$ (the end), all others balanced.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Graph & Euler circuit iff & Hamilton circuit iff\\
+\midrule
+$K_n$ & $n$ odd & $n\ge3$\\
+$K_{m,n}$ & $m$ and $n$ both even & $m=n\ge2$\\
+$Q_n$ & $n$ even & $n\ge2$\\
+$C_n$ & always & always\\
+\bottomrule
+\end{tabular}
+\end{center}
+$K_{m,n}$ has an Euler path but no circuit iff one side has size 2 and the other is odd (or $K_{1,1}$, $K_{1,2}$).
+
+\begin{notebook}[: finding an Euler circuit (2018, 5 marks: ``use a systematic method and express it as an algorithm'')]
+\textbf{Hierholzer's algorithm.}
+\begin{enumerate}
+\item Check every degree is even (and $G$ connected). Otherwise there is no Euler circuit.
+\item Start at any vertex $v$. Walk along unused edges, marking them used, until you return to $v$ (you cannot get stuck elsewhere because degrees are even). Call this circuit $C$.
+\item While some vertex $u$ on $C$ still has unused edges: from $u$ walk a new circuit $C'$ of unused edges back to $u$, and splice $C'$ into $C$ at $u$.
+\item Output $C$. Check: it lists exactly $|E|$ edges, none repeated.
+\end{enumerate}
+(Fleury's alternative: from the current vertex, never cross a bridge of the remaining graph unless there is no other choice.)
+\end{notebook}
+
+\subsection{Hamilton: every vertex once}
+
+\begin{defn}
+A \textbf{Hamilton circuit} visits every vertex exactly once and returns to the start. A \textbf{Hamilton path} visits every vertex exactly once.
+\end{defn}
+
+There is \textbf{no simple test}. You prove ``yes'' by writing one down, and ``no'' with an argument.
+
+\begin{exam}[: the four ``no'' arguments]
+\begin{enumerate}
+\item A vertex of degree 1 $\Rightarrow$ no Hamilton circuit (you can enter it but never leave).
+\item A vertex of degree 2 $\Rightarrow$ both its edges are in every Hamilton circuit. Force these edges; if some vertex is then forced to use 3 edges, or a circuit closes before visiting everyone, there is none.
+\item A cut vertex $\Rightarrow$ no Hamilton circuit (you would pass through it twice).
+\item Bipartite with sides of different sizes $\Rightarrow$ no Hamilton circuit: a Hamilton circuit alternates sides, so it needs equally many vertices on each side. (A Hamilton \emph{path} needs sizes differing by at most 1.)
+\end{enumerate}
+\end{exam}
+
+\begin{thm}[(sufficient conditions; they only ever prove ``yes'')]
+Let $G$ be simple with $n\ge3$ vertices.
+\textbf{Dirac}: if $\deg(v)\ge n/2$ for every $v$, $G$ has a Hamilton circuit.
+\textbf{Ore}: if $\deg(u)+\deg(v)\ge n$ for every pair of \emph{non-adjacent} $u,v$, $G$ has a Hamilton circuit.
+\end{thm}
+
+\begin{trap}
+Failing Dirac or Ore proves nothing: $C_6$ fails Dirac (degrees 2 $<3$) yet is itself a Hamilton circuit.
+\end{trap}
+
+\begin{ex}[: 2021, ``$K_{3,4}$ has a Hamilton path'']
+Sides $\{a_1,a_2,a_3\}$ and $\{b_1,\dots,b_4\}$. A path alternating sides can have 4 $b$'s and 3 $a$'s: $b_1a_1b_2a_2b_3a_3b_4$. \textbf{True.} (No Hamilton circuit, since $3\ne4$.)
+\end{ex}
+
+\subsection{Planar graphs}
+
+\begin{idea}
+Can the graph be drawn on paper with \textbf{no edges crossing}? Circuit boards and road maps care. Note the word \emph{can}: a drawing with crossings proves nothing; $K_4$ is usually drawn with a crossing but can be redrawn without one.
+\end{idea}
+
+\begin{defn}
+$G$ is \textbf{planar} if it can be drawn in the plane with no crossings (a \textbf{planar representation}). Such a drawing splits the plane into \textbf{regions} (faces), including one unbounded outer region. The \textbf{degree of a region} is the number of edges on its boundary, an edge counted twice if the region touches it on both sides.
+\end{defn}
+
+\textbf{Region-degree handshake:} $\sum_{\text{regions}}\deg(R)=2e$, since every edge borders two regions (or the same region twice).
+
+\begin{thm}[(Euler's formula)]
+For a connected planar simple graph with $v$ vertices, $e$ edges and $r$ regions: $r=e-v+2$.
+\end{thm}
+\textbf{Why (sketch):} build the graph one edge at a time from a single vertex, staying connected. Adding an edge to a new vertex adds one vertex and no region; adding an edge between existing vertices closes a new region. Either way $r-e+v$ stays equal to its starting value $1-0+1=2$.
+
+\begin{proofbox}[: $e\le 3v-6$, and the non-planarity of $K_5$, $K_{3,3}$]
+\textbf{Claim.} A connected planar simple graph with $v\ge3$ has $e\le3v-6$.\\
+\textbf{Proof.} In a simple graph every region is bounded by at least 3 edges (no loops, no double edges; for $v\ge3$ connected). So $2e=\sum\deg(R)\ge3r$. By Euler, $r=e-v+2$, so $2e\ge3(e-v+2)$, i.e.\ $e\le3v-6$. $\blacksquare$\\
+\textbf{No triangles} (e.g.\ bipartite): every region has degree $\ge4$, so $2e\ge4r$, giving $e\le2v-4$.\\
+\textbf{$K_5$ is not planar:} $v=5$, $e=10>3\cdot5-6=9$.\\
+\textbf{$K_{3,3}$ is not planar:} bipartite, $v=6$, $e=9>2\cdot6-4=8$.\\
+Consequence: a connected planar simple graph has a vertex of degree $\le5$ (else $2e\ge6v$, contradicting $e\le3v-6$).
+\end{proofbox}
+
+\begin{trap}
+$e\le3v-6$ \emph{holding} does not prove planarity. It can only prove non-planarity (when it fails). To show planar, draw it without crossings.
+\end{trap}
+
+\begin{ex}[: past-paper numericals]
+\begin{itemize}
+\item 2023: connected simple planar, 6 vertices, 12 edges; show every region is bounded by 3 edges. $r=12-6+2=8$. $\sum\deg(R)=24$ and each $\deg(R)\ge3$, so $24\ge3\cdot8=24$: equality forces every region to have degree exactly 3.
+\item 2021: degrees 2, 2, 2, 3, 3, 4. Sum 16, so $e=8$; $r=8-6+2=4$.
+\item 2021: connected 4-regular planar with 8 regions. $e=4v/2=2v$; $8=2v-v+2$, so $v=6$.
+\item 2021: is $K_7$ planar? $21>3\cdot7-6=15$: no. Is $Q_4$ planar? Bipartite, $v=16$, $e=32>2\cdot16-4=28$: no. ($\chi(Q_4)=2$.)
+\item A connected planar simple graph with 20 vertices of degree 3: $e=30$, $r=12$.
+\end{itemize}
+\end{ex}
+
+\subsection{Kuratowski's theorem}
+
+\begin{defn}
+An \textbf{elementary subdivision} replaces an edge $uv$ by a path $u-w-v$ through a new vertex $w$. Graphs are \textbf{homeomorphic} if both can be obtained from the same graph by elementary subdivisions.
+\end{defn}
+
+\begin{thm}[(Kuratowski)]
+A graph is non-planar $\iff$ it contains a subgraph homeomorphic to $K_5$ or $K_{3,3}$.
+\end{thm}
+
+\begin{exam}[: 2024 Q6d, ``state Kuratowski and use it to show $G_6$ is not planar'']
+\begin{enumerate}
+\item State the theorem exactly as above.
+\item Find 6 vertices and split them into $\{a_1,a_2,a_3\}$ and $\{b_1,b_2,b_3\}$ so that each $a_i$ is joined to each $b_j$ by an edge or by a path through other vertices, with these 9 paths sharing no internal vertices. (Or 5 vertices pairwise joined this way, for $K_5$.)
+\item Delete the edges you don't use and smooth out the degree-2 vertices (reverse subdivisions). Draw the resulting $K_{3,3}$ and label it.
+\item Conclude: $G_6$ contains a subgraph homeomorphic to $K_{3,3}$, so it is not planar.
+\end{enumerate}
+The Petersen graph is the standard example (it contains a subdivided $K_{3,3}$).\\
+2024 Q6a also asked: ``if not planar, how many edges must be removed to make it planar?'' Give a lower bound from $e\le3v-6$ (at least $e-(3v-6)$ edges must go) and then show a drawing after removing that many.
+\end{exam}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+\foreach \i in {1,...,5} \node[v] (k\i) at ({90+72*(\i-1)}:1.2) {};
+\draw[e] (k1)--(k2) (k1)--(k3) (k1)--(k4) (k1)--(k5) (k2)--(k3) (k2)--(k4) (k2)--(k5) (k3)--(k4) (k3)--(k5) (k4)--(k5);
+\node at (0,-1.8) {$K_5$};
+\end{scope}
+\begin{scope}[xshift=4cm,yshift=-1cm]
+\foreach \i in {1,2,3} { \node[v] (a\i) at ({1.2*(\i-1)},2) {}; \node[v] (b\i) at ({1.2*(\i-1)},0) {}; }
+\foreach \i in {1,2,3} \foreach \j in {1,2,3} \draw[e] (a\i)--(b\j);
+\node at (1.2,-0.8) {$K_{3,3}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{practice}
+\begin{enumerate}
+\item $K_{4,6}$: Euler circuit? Hamilton circuit?
+\item A connected planar simple graph has 10 vertices and 24 edges. Possible?
+\item Does $W_5$ have an Euler circuit? An Euler path?
+\end{enumerate}
+\sol 1) Degrees 6 and 4, all even: yes. Sides differ: no. \quad 2) $3\cdot10-6=24$: allowed (every region a triangle). \quad 3) Rim vertices have degree 3 (five odd vertices): neither.
+\end{practice}
+
+\newpage

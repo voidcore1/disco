@@ -1,0 +1,142 @@
+\section{Relations}\label{sec:rel}
+
+\begin{idea}
+A relation records which things are related to which: ``is a parent of'', ``divides'', ``is born in the same month as'', ``is a prerequisite of''. Mathematically it is nothing more than \textbf{a set of ordered pairs}. A relation on a set is exactly a directed graph on that set (pair $(a,b)$ = arrow $a\to b$), so everything here can be pictured with arrows.
+\end{idea}
+
+\subsection{Definition and representations}
+
+\begin{defn}
+The \textbf{Cartesian product} $A\times B=\{(a,b):a\in A,b\in B\}$. A \textbf{relation from $A$ to $B$} is any subset $R\subseteq A\times B$; we write $a\,R\,b$ for $(a,b)\in R$. A \textbf{relation on $A$} is a subset of $A\times A$.
+\end{defn}
+
+Example on $A=\{1,2,3,4\}$: ``$a$ divides $b$'' is
+$R=\{(1,1),(1,2),(1,3),(1,4),(2,2),(2,4),(3,3),(4,4)\}$.
+
+Three ways to show a relation on a finite set:
+\begin{itemize}
+\item as a list of pairs (above);
+\item as a \textbf{zero-one matrix} $M_R$ with a 1 in row $a$, column $b$ iff $(a,b)\in R$;
+\item as a \textbf{digraph}: an arrow $a\to b$ for each pair; a loop at $a$ for $(a,a)$.
+\end{itemize}
+
+\subsection{The four properties}
+
+\begin{center}
+\begin{tabular}{>{\bfseries}l>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+Property & Definition & Picture & To disprove, show\\
+\midrule
+Reflexive & $(a,a)\in R$ for \textbf{every} $a\in A$ & loop at every vertex; all 1s on the diagonal & one $a$ with $(a,a)\notin R$\\
+Symmetric & $(a,b)\in R\Rightarrow(b,a)\in R$ & every arrow has a return arrow; $M_R=M_R^T$ & $(a,b)\in R$, $(b,a)\notin R$\\
+Antisymmetric & $(a,b),(b,a)\in R\Rightarrow a=b$ & never two opposite arrows between different vertices & $a\ne b$ with both pairs in $R$\\
+Transitive & $(a,b),(b,c)\in R\Rightarrow(a,c)\in R$ & every 2-step path has a direct shortcut & $(a,b),(b,c)\in R$, $(a,c)\notin R$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+``Divides'' on $\{1,2,3,4\}$: reflexive ($n\mid n$), not symmetric ($1\mid2$, $2\nmid1$), antisymmetric, transitive.
+
+Further words: \textbf{irreflexive}: no $(a,a)$ at all; \textbf{asymmetric}: $(a,b)\in R\Rightarrow(b,a)\notin R$ (equivalently antisymmetric and irreflexive).
+
+\begin{trap}
+\begin{itemize}
+\item Symmetric and antisymmetric are \textbf{not opposites}. $\{(1,1)\}$ is both; $\{(1,2),(2,1),(1,3)\}$ is neither.
+\item Not reflexive is not the same as irreflexive: $\{(1,1)\}$ on $\{1,2\}$ is neither reflexive nor irreflexive.
+\item ``If \dots then'' conditions are true when the ``if'' never happens: the empty relation is symmetric, antisymmetric and transitive.
+\item Transitivity checks include $a=c$: $(1,2),(2,1)\in R$ forces $(1,1)\in R$.
+\end{itemize}
+\end{trap}
+
+\begin{ex}[: 2023 Q27, which statements are true?]
+$A=\{a,b,c,d\}$, $R=\{(a,a),(b,a),(b,b),(b,c),(b,d),(c,a),(c,b),(c,c),(c,d),(d,d)\}$.\\
+Reflexive: yes (all four loops). Symmetric: no ($(b,a)\in R$, $(a,b)\notin R$). Antisymmetric: no ($(b,c),(c,b)$). Transitive: check every two-step path: $b\to c\to a$ needs $(b,a)$ \checkmark; $b\to c\to b$ needs $(b,b)$ \checkmark; $b\to c\to d$ needs $(b,d)$ \checkmark; $c\to b\to a$, $c\to b\to d$, $c\to b\to c$ need $(c,a),(c,d),(c,c)$ \checkmark; paths through loops are automatic. Yes.\\
+(a) equivalence relation: false (not symmetric). (b) irreflexive or asymmetric: false (has loops; has $bc,cb$). (c) transitive: \textbf{true}. (d) symmetric or asymmetric: false.
+\end{ex}
+
+\begin{ex}[: 2024 Q2a, draw relations on $\{a,b,c\}$]
+(i) Transitive, antisymmetric, not reflexive: $\{(a,b)\}$ (one arrow, no loops).\\
+(ii) Reflexive and antisymmetric, not transitive: $\{(a,a),(b,b),(c,c),(a,b),(b,c)\}$: $a\to b\to c$ but no $a\to c$.
+\end{ex}
+
+\begin{ex}[: 2018 Part B Q1, classify (E equivalence, T total order, P partial not total, S symmetric not transitive, N none)]
+\begin{enumerate}[label=(\alph*)]
+\item Times in a day at most 20 minutes apart: reflexive, symmetric, not transitive (10:00$\sim$10:15$\sim$10:30 but 10:00$\not\sim$10:30): \textbf{S}.
+\item $x$ is more than 20 minutes later than $y$: not reflexive, so not an order; not symmetric: \textbf{N} (it is irreflexive, asymmetric and transitive: a strict order).
+\item In a digraph, there is a path from $v$ to $w$: transitive (and reflexive if length-0 paths count), but in general neither symmetric nor antisymmetric (a 2-cycle gives both directions): \textbf{N}.
+\item In an undirected graph, there is a path from $v$ to $w$: reflexive (length-0 path), symmetric, transitive: \textbf{E}. Classes = connected components.
+\item Student $s$ is older and shorter than $t$: irreflexive, so neither E nor an order: \textbf{N}.
+\end{enumerate}
+\end{ex}
+
+\subsection{Counting relations on an $n$-element set}
+
+\begin{center}
+\begin{tabular}{ll>{\raggedright\arraybackslash}p{7.5cm}}
+\toprule
+Kind & Number & Reason\\
+\midrule
+All relations & $2^{n^2}$ & each of the $n^2$ pairs is in or out\\
+Reflexive & $2^{n^2-n}$ & diagonal forced in, the rest free\\
+Symmetric & $2^{n(n+1)/2}$ & choose the diagonal ($n$) and each unordered pair ($\binom n2$)\\
+Antisymmetric & $2^n\,3^{n(n-1)/2}$ & diagonal free; each pair $\{a,b\}$: neither, $(a,b)$ only, or $(b,a)$ only\\
+Reflexive and symmetric & $2^{n(n-1)/2}$ & diagonal forced; each unordered pair free\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Combining relations}
+
+\begin{itemize}
+\item Relations are sets, so $R\cup S$, $R\cap S$, $R-S$ make sense.
+\item The \textbf{inverse} $R^{-1}=\{(b,a):(a,b)\in R\}$ (reverse every arrow).
+\item The \textbf{composite} $S\circ R=\{(a,c):\exists b,\ (a,b)\in R\text{ and }(b,c)\in S\}$: first $R$, then $S$.
+\item \textbf{Powers}: $R^1=R$, $R^{n+1}=R^n\circ R$. $(a,b)\in R^n$ iff there is a path of length $n$ from $a$ to $b$ in the digraph of $R$.
+\item $R$ is transitive $\iff R^n\subseteq R$ for all $n\ge1$.
+\item Matrices: $M_{S\circ R}=M_R\odot M_S$ (Boolean product: OR of ANDs).
+\end{itemize}
+
+\subsection{Closures}
+
+\begin{defn}
+The \textbf{closure} of $R$ with respect to a property $P$ is the \emph{smallest} relation that contains $R$ and has property $P$. You only ever \textbf{add} pairs.
+\end{defn}
+
+\begin{center}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{12cm}}
+\toprule
+Closure & How to get it\\
+\midrule
+Reflexive & $R\cup\Delta$, where $\Delta=\{(a,a):a\in A\}$\\
+Symmetric & $R\cup R^{-1}$\\
+Transitive $R^*$ & $R\cup R^2\cup\dots\cup R^n$ ($n=|A|$); i.e.\ $(a,b)\in R^*$ iff there is a path of length $\ge1$ from $a$ to $b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{notebook}[: Warshall's algorithm (transitive closure by hand)]
+For $k=1,2,\dots,n$ in turn: for every pair $(i,k)$ and every pair $(k,j)$ currently in the relation, add $(i,j)$. (``Allow $k$ as an intermediate stop.'') Show the relation (or matrix $W_k$) after each $k$.\\
+Matrix form: $W_k[i][j]=W_{k-1}[i][j]\ \lor\ (W_{k-1}[i][k]\land W_{k-1}[k][j])$: in row $i$, if column $k$ has a 1, OR row $k$ into row $i$.
+\end{notebook}
+
+\begin{ex}[: $A=\{1,2,3\}$, $R=\{(1,2),(2,3),(3,1)\}$]
+$k=1$: pairs into 1: $(3,1)$; out of 1: $(1,2)$. Add $(3,2)$.\\
+$k=2$: into 2: $(1,2),(3,2)$; out of 2: $(2,3)$. Add $(1,3)$, $(3,3)$.\\
+$k=3$: into 3: $(2,3),(1,3),(3,3)$; out of 3: $(3,1),(3,2),(3,3)$. Add $(2,1),(2,2),(1,1)$ (and $(1,2)$, $(2,3)$ already there).\\
+Result: all 9 pairs. Sensible: $R$ is a 3-cycle, so everyone reaches everyone, \textbf{including themselves}.
+\end{ex}
+
+\begin{trap}
+Self-pairs like $(1,1)$ arise from cycles and are the easiest to miss (this cost you marks in Quiz 3). $(a,a)\in R^*$ whenever $a$ lies on a cycle.
+\end{trap}
+
+\begin{practice}
+\begin{enumerate}
+\item $R=\{(1,2),(2,3)\}$ on $\{1,2,3\}$. Transitive? Transitive closure? Symmetric closure?
+\item How many reflexive relations on a 3-element set? Symmetric?
+\item On $\mathbb Z^+\times\mathbb Z^+$, $(p,q)R(r,s)$ iff $p+s=q+r$. Antisymmetric? (2021)
+\end{enumerate}
+\sol 1) No; $\{(1,2),(2,3),(1,3)\}$; $\{(1,2),(2,1),(2,3),(3,2)\}$. \quad 2) $2^6=64$; $2^6=64$. \quad 3) No: $(1,1)R(2,2)$ and $(2,2)R(1,1)$ with $(1,1)\ne(2,2)$. (It is an equivalence relation: $p+s=q+r\iff p-q=r-s$.)
+\end{practice}
+
+\newpage

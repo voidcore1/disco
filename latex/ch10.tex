@@ -1,0 +1,127 @@
+\section{Equivalence relations and partial orders}\label{sec:order}
+
+\subsection{Equivalence relations}
+
+\begin{idea}
+An equivalence relation means ``is the same as, in some respect'': same birthday, same remainder mod 3, same connected component. It chops the set into groups of mutually ``same'' things.
+\end{idea}
+
+\begin{defn}
+An \textbf{equivalence relation} is reflexive, symmetric and transitive. The \textbf{equivalence class} of $a$ is $[a]=\{x: x\,R\,a\}$.
+\end{defn}
+
+Example: $a\equiv b\pmod 3$ (3 divides $a-b$) on $\mathbb Z$. Classes: $[0]=\{\dots,-3,0,3,6,\dots\}$, $[1]=\{\dots,-2,1,4,\dots\}$, $[2]=\{\dots,-1,2,5,\dots\}$.
+
+\begin{thm}
+The equivalence classes of $R$ form a \textbf{partition} of $A$: they are non-empty, pairwise disjoint, and their union is $A$. Conversely, every partition gives an equivalence relation (``in the same block''). Moreover $[a]=[b]\iff a\,R\,b$, and two classes are either equal or disjoint.
+\end{thm}
+
+So the number of equivalence relations on an $n$-set equals the number of partitions (Bell numbers $1,1,2,5,15,52,\dots$ for $n=0,1,2,\dots$).
+
+\begin{ex}[: counting classes (past papers)]
+\begin{itemize}
+\item 2024: people related if born in the same month: \textbf{12} classes. Same week (of the year): \textbf{53} (a year has 52 full weeks plus one or two extra days, which fall in a 53rd week). State your convention.
+\item 2021: bit strings, $a\,R_7\,b$ iff $a=b$ or both have length $\ge7$ and agree in the first 7 bits. Strings of length $<7$ are alone in their class: $2^0+2^1+\dots+2^6=127$ finite classes. Strings of length $\ge7$ are grouped by their first 7 bits: $2^7=128$ infinite classes. Total \textbf{255} classes, of which \textbf{127} are finite.
+\end{itemize}
+\end{ex}
+
+\textbf{Equivalence closure} (smallest equivalence relation containing $R$): take the reflexive closure, then the symmetric closure, then the transitive closure. Shortcut: draw $R$ as an undirected graph; the classes are its connected components; the relation is all pairs inside each component.
+
+\begin{ex}[: 2021 Part B Q5b]
+$A=\{1,\dots,5\}$; $R$ has classes $\{1,2\},\{3,4\},\{5\}$; $S$ has classes $\{1\},\{2\},\{3\},\{4,5\}$. The smallest equivalence relation containing both joins 3--4 and 4--5: partition $\{1,2\},\{3,4,5\}$. The relation has $2^2+3^2=13$ pairs.\\
+Part (a), proved: $(R\cup S)^*$ (transitive closure) is reflexive (it contains $R$, which is reflexive), symmetric (the union of symmetric relations is symmetric, and the transitive closure of a symmetric relation is symmetric: reverse the path), and transitive by construction. Any equivalence relation containing $R$ and $S$ contains $R\cup S$ and is transitive, so it contains $(R\cup S)^*$. Hence it is the smallest.
+\end{ex}
+
+\begin{trap}
+When listing classes, every element appears in exactly one class. Count them at the end.
+\end{trap}
+
+\subsection{Partial orders}
+
+\begin{idea}
+A partial order means ``comes before or is equal to''. ``Partial'' because some pairs are simply not comparable: in divisibility, 2 and 3 are neither $2\mid3$ nor $3\mid2$.
+\end{idea}
+
+\begin{defn}
+A \textbf{partial order} is reflexive, \textbf{antisymmetric} and transitive. $(S,\preccurlyeq)$ is a \textbf{poset}. Elements $a,b$ are \textbf{comparable} if $a\preccurlyeq b$ or $b\preccurlyeq a$. If every pair is comparable it is a \textbf{total order} (chain). A total order in which every non-empty subset has a least element is a \textbf{well-order}.
+\end{defn}
+
+Examples: $\le$ on $\mathbb Z$ (total); divisibility on $\mathbb Z^+$; $\subseteq$ on subsets of a set. \textbf{Lexicographic order}: dictionary order on pairs or strings ($(a_1,a_2)<(b_1,b_2)$ if $a_1<b_1$, or $a_1=b_1$ and $a_2<b_2$).
+
+\subsection{Hasse diagrams}
+
+A tidy picture of a finite poset. Start from the digraph, then:
+\begin{enumerate}
+\item remove all loops;
+\item remove every arrow implied by transitivity (keep only \textbf{covers}: $b$ covers $a$ if $a\prec b$ with nothing in between);
+\item draw every arrow pointing upward and delete the arrowheads.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[v] (1) at (1.5,0) {1}; \node[v] (2) at (0.5,1.3) {2}; \node[v] (3) at (2.5,1.3) {3};
+\node[v] (4) at (0,2.6) {4}; \node[v] (6) at (2,2.6) {6}; \node[v,minimum size=7mm] (12) at (1,3.9) {12};
+\draw[e] (1)--(2) (1)--(3) (2)--(4) (2)--(6) (3)--(6) (4)--(12) (6)--(12);
+\node[anchor=west,align=left] at (3.6,2) {Divisors of 12 under ``divides''.\\ $1\mid4$ is implied by $1-2-4$: no direct line.};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Special elements}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{4.8cm}}
+\toprule
+Word & Meaning & In the Hasse diagram\\
+\midrule
+Maximal & nothing strictly above it & no line going up from it\\
+Minimal & nothing strictly below it & no line going down\\
+Greatest & above \textbf{every} element & the unique top reachable upward from all\\
+Least & below every element & the unique bottom\\
+Upper bound of $B$ & $u$ with $b\preccurlyeq u$ for all $b\in B$ ($u$ need not be in $B$) & \\
+Least upper bound (lub, join) & the smallest upper bound, if one exists & \\
+Greatest lower bound (glb, meet) & the largest lower bound, if one exists & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There can be several maximal elements, but at most one greatest. In the divisors of 12: greatest 12, least 1; for $\{4,6\}$: upper bounds $\{12\}$, lub $12$; lower bounds $\{1,2\}$, glb $2$.
+
+\begin{ex}[: 2021 Q23, poset $\{3,5,9,15,24,45\}$ under divisibility]
+Divisibilities: $3\mid9$, $3\mid15$, $3\mid24$, $3\mid45$, $5\mid15$, $5\mid45$, $9\mid45$, $15\mid45$.
+(a) maximal: $24, 45$. (b) minimal: $3,5$. (c) greatest: none (two maximal elements). (d) least: none.
+(e) upper bounds of $\{3,5\}$: $15,45$. (f) lub $\{3,5\}=15$. (g) lower bounds of $\{15,45\}$: $3,5,15$. (h) glb $\{15,45\}=15$.
+\end{ex}
+
+\begin{ex}[: 2021 quick ones]
+\begin{itemize}
+\item Natural numbers $\ge2$ under divisibility: minimal elements = the \textbf{primes} (nothing $\ge2$ properly divides a prime); \textbf{no maximal} elements ($n\mid2n$).
+\item $A=\{1,2,3,4,6,8,12\}$, $x\,R\,y$ iff $x/y=2^\alpha3^\beta$ with $\alpha,\beta\ge0$. Since every element is of the form $2^a3^b$, $x R y$ iff $y\mid x$. Reflexive, antisymmetric, transitive: a \textbf{partial order} (reverse divisibility). Hasse diagram: the divisibility diagram of these numbers turned upside down.
+\end{itemize}
+\end{ex}
+
+\begin{defn}
+A \textbf{lattice} is a poset in which \textbf{every pair} of elements has both a lub and a glb.
+\end{defn}
+
+Divisors of 12 is a lattice (lub $=$ lcm, glb $=$ gcd). Remove 1: in $\{2,3,4,6,12\}$ the pair $2,3$ has no lower bound at all, so it is \textbf{not} a lattice. To show ``not a lattice'' (2023 Q28): name one pair and say which bound is missing, or that its upper bounds have no least element (two incomparable minimal upper bounds).
+
+\subsection{Topological sort}
+
+A \textbf{topological sort} lists the elements of a finite poset in an order compatible with it: if $a\prec b$ then $a$ comes before $b$.
+
+\begin{notebook}[: topological sort (2021 Part B Q3a)]
+Repeat: choose a \textbf{minimal} element (in a DAG: a vertex with in-degree 0), output it, delete it with its arrows. (Kahn's algorithm, $O(n+m)$.) For course scheduling with prerequisites $u\to v$: output order = semester order with one course per semester; check every arrow points forward.
+\end{notebook}
+
+Divisors of 12: $1,2,3,4,6,12$ or $1,3,2,6,4,12$, etc.
+
+\begin{practice}
+\begin{enumerate}
+\item On $\{1,2,3\}$, $R=\{(1,1),(2,2),(3,3),(1,2),(2,1)\}$. Properties? Classes?
+\item Maximal and minimal elements of $\{2,3,4,6\}$ in the divisors-of-12 diagram?
+\item Is $(\{1,2,3,6,9,18\},\mid)$ a lattice?
+\end{enumerate}
+\sol 1) Equivalence relation (not antisymmetric); classes $\{1,2\},\{3\}$. \quad 2) Maximal $4,6$; minimal $2,3$. \quad 3) Yes: it is the set of divisors of 18, closed under gcd and lcm.
+\end{practice}
+
+\newpage

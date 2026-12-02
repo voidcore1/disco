@@ -1,0 +1,192 @@
+\section{Trees}\label{sec:trees}
+
+\begin{idea}
+A tree is the simplest connected graph: just enough edges to hold everything together, and not one more. Family trees, folder structures, arithmetic expressions and tournament brackets are all trees. Part A gives free marks every year here: prefix/postfix evaluation, $m$-ary counting, traversals.
+\end{idea}
+
+\subsection{Definition and basic facts}
+
+\begin{defn}
+A \textbf{tree} is a connected undirected graph with no simple circuit. A \textbf{forest} is a graph with no simple circuit (each component is a tree).
+\end{defn}
+
+\begin{thm}
+For a graph $T$ with $n$ vertices the following are equivalent:
+\begin{enumerate}
+\item $T$ is a tree;
+\item there is a \textbf{unique} simple path between any two vertices;
+\item $T$ is connected and has exactly $n-1$ edges;
+\item $T$ has no circuit and has exactly $n-1$ edges;
+\item $T$ is connected, and removing any edge disconnects it (every edge is a bridge);
+\item $T$ has no circuit, and adding any edge creates exactly one circuit.
+\end{enumerate}
+\end{thm}
+
+\textbf{Why $n-1$ edges} (induction on $n$): a tree with $n\ge2$ vertices has a leaf (follow a longest path; its end has no other neighbour, or there would be a longer path or a circuit). Remove the leaf and its edge: a tree with $n-1$ vertices, which by induction has $n-2$ edges. Put it back: $n-1$.
+
+\begin{exam}[: 2021, 3 marks]
+``A tree $T$ has 60 vertices. Removing an edge gives trees $T_1, T_2$ with $|V(T_1)|=|E(T_2)|$. Find their vertices and edges.''\\
+Removing one edge from a tree leaves two trees whose vertex counts add to 60. Let $|V(T_1)|=a$; then $|V(T_2)|=60-a$ and, being a tree, $|E(T_2)|=59-a$. The condition gives $a=59-a$, i.e.\ $2a=59$. That has no integer solution, so \textbf{no such edge exists}, and that is the answer: show the equations and conclude. (If the printed numbers differ, e.g.\ 61 vertices, the same equations give $a=30$: $T_1$ has 30 vertices and 29 edges, $T_2$ has 31 vertices and 30 edges.) The method is what earns the marks.
+\end{exam}
+
+\subsection{Rooted trees: the vocabulary}
+
+\begin{center}
+\begin{tikzpicture}[level distance=1.1cm,sibling distance=2.6cm]
+\node[v] {A}
+  child {node[v] {B} child {node[v] {D}} child {node[v] {E}} }
+  child {node[v] {C} child {node[v] {F}} child {node[v] {G}} };
+\node[anchor=west,align=left] at (3.2,-1.1) {Root A (level 0). B, C at level 1.\\ D, E, F, G are leaves at level 2. Height 2.\\ A, B, C are internal vertices.};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item A \textbf{rooted tree} picks one vertex as the root and directs every edge away from it. We draw the root at the top.
+\item Each non-root vertex $v$ has a unique \textbf{parent} (the vertex just above it); $v$ is a \textbf{child} of its parent. Vertices with the same parent are \textbf{siblings}.
+\item \textbf{Ancestors} of $v$: all vertices on the path from the root to $v$ (excluding $v$). \textbf{Descendants}: all vertices having $v$ as an ancestor.
+\item A \textbf{leaf} has no children; an \textbf{internal vertex} has at least one.
+\item The \textbf{subtree} at $v$: $v$ and all its descendants.
+\item \textbf{Level} of $v$: length of the path from the root. \textbf{Height}: the maximum level.
+\item \textbf{$m$-ary tree}: every internal vertex has at most $m$ children. \textbf{Full $m$-ary}: exactly $m$. $m=2$: \textbf{binary}. In an \textbf{ordered} tree children are ordered (left child, right child).
+\item \textbf{Balanced}: all leaves are at level $h$ or $h-1$.
+\end{itemize}
+
+\subsection{Counting in full $m$-ary trees}
+
+\begin{thm}
+A full $m$-ary tree with $i$ internal vertices has $n=mi+1$ vertices.
+\end{thm}
+\textbf{Why.} Every vertex except the root is a child of exactly one internal vertex, and each internal vertex has exactly $m$ children. So $n-1=mi$.
+
+Together with $n=i+\ell$ ($\ell$ = number of leaves) this gives everything:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Given & then & and\\
+\midrule
+$i$ & $n=mi+1$ & $\ell=(m-1)i+1$\\
+$n$ & $i=(n-1)/m$ & $\ell=\big((m-1)n+1\big)/m$\\
+$\ell$ & $i=(\ell-1)/(m-1)$ & $n=(m\ell-1)/(m-1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Do not memorise the table: write $n=mi+1$ and $n=i+\ell$ and solve.
+
+\begin{ex}[: 2024 Part A]
+\emph{Full 5-ary tree with 401 leaves.} $i=(\ell-1)/(m-1)=400/4=100$, $n=5\cdot100+1=501$.\\
+\emph{Height of a full, balanced binary tree with 64 leaves.} A binary tree of height $h$ has at most $2^h$ leaves; balanced and full with $64=2^6$ leaves means all leaves at level 6: $h=6$.
+\end{ex}
+
+\begin{thm}
+An $m$-ary tree of height $h$ has at most $m^h$ leaves. So a tree with $\ell$ leaves has $h\ge\lceil\log_m\ell\rceil$, with equality if it is full and balanced.\\
+A binary tree of height $h$ has at most $2^{h+1}-1$ vertices (proof by structural induction in Chapter \ref{sec:ind}).
+\end{thm}
+
+\subsection{Traversals}
+
+A \textbf{traversal} visits every vertex once in a fixed order. The name says when the root is visited.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Order & Rule (apply recursively in every subtree) & Tree above\\
+\midrule
+\textbf{Preorder} & root, then subtrees left to right & A B D E C F G\\
+\textbf{Inorder} & first subtree, root, remaining subtrees & D B E A F C G\\
+\textbf{Postorder} & subtrees left to right, then root & D E B F G C A\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{A quick way to read them off a drawing.} Walk around the outside of the tree anticlockwise starting at the root, hugging every edge. Preorder lists each vertex the first time you pass it; postorder the last time; inorder (binary) when you pass underneath it.
+
+\begin{trap}
+Inorder with a single child: in Rosen's definition the only child is the ``first subtree'', so the child comes \emph{before} the parent. In a binary tree where the single child is a right child, it comes after.
+\end{trap}
+
+\subsection{Rebuilding a tree from two traversals (2024 Part B)}
+
+\begin{notebook}[: tree from postorder + inorder]
+\begin{enumerate}
+\item The \textbf{last} vertex of postorder is the root (with preorder: the \textbf{first}).
+\item Find the root in the inorder list: everything to its left forms the left subtree, everything to its right the right subtree.
+\item Split the postorder list into the same two groups (same sizes, order kept) and repeat on each group.
+\end{enumerate}
+\end{notebook}
+
+\begin{ex}[: 2024 Part B Q3a]
+Postorder: D, H, F, B, G, C, A, E. Inorder: D, F, H, E, B, A, G, C.
+\begin{itemize}
+\item Root = last of postorder = \textbf{E}. Inorder left of E: D, F, H. Right of E: B, A, G, C.
+\item Postorder splits into the first 3 (D, H, F) for the left part and the next 4 (B, G, C, A) for the right part.
+\item Left part: postorder D, H, F $\Rightarrow$ root F; inorder D, F, H $\Rightarrow$ left D, right H.
+\item Right part: postorder B, G, C, A $\Rightarrow$ root A; inorder B, A, G, C $\Rightarrow$ left B, right \{G, C\}.
+\item \{G, C\}: postorder G, C $\Rightarrow$ root C; inorder G, C $\Rightarrow$ G is the left child of C.
+\end{itemize}
+Tree: E has left child F (children D, H) and right child A (left B, right C; C has left child G).\\
+Check postorder: D H F | B G C A | E. \checkmark
+\end{ex}
+
+\subsection{Expression trees, prefix and postfix}
+
+An arithmetic expression is a binary tree: internal vertices are operators, leaves are numbers or variables. $\uparrow$ means ``to the power''.
+
+\begin{center}
+\begin{tikzpicture}[level distance=1cm,level 1/.style={sibling distance=3.2cm},level 2/.style={sibling distance=1.6cm},level 3/.style={sibling distance=0.9cm}]
+\node[v] {$+$}
+  child {node[v] {$\uparrow$} child {node[v] {$+$} child {node[v]{x}} child{node[v]{y}}} child {node[v] {2}}}
+  child {node[v] {$/$} child {node[v] {$-$} child {node[v]{x}} child{node[v]{4}}} child {node[v] {3}}};
+\node[anchor=west] at (3.6,-1.5) {$((x+y)\uparrow2)+((x-4)/3)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item \textbf{Prefix} (Polish) notation = preorder: \texttt{+ $\uparrow$ + x y 2 / - x 4 3}
+\item \textbf{Postfix} (reverse Polish) = postorder: \texttt{x y + 2 $\uparrow$ x 4 - 3 / +}
+\item \textbf{Infix} = inorder with full brackets.
+\end{itemize}
+Prefix and postfix need no brackets: the order alone fixes the expression. To convert infix to prefix/postfix: \textbf{draw the tree first}, then read it off.
+
+\begin{notebook}[: evaluating postfix and prefix]
+\textbf{Postfix: scan left to right with a stack.} Operand: push. Operator: pop two values; the \textbf{first popped is the right operand}, the second popped the left. Push the result.\\
+\textbf{Prefix: scan right to left with a stack.} Operand: push. Operator: pop two; the \textbf{first popped is the left operand}. Push the result.
+\end{notebook}
+
+\begin{ex}[: 2024 Part A, three free questions]
+\textbf{(a) Prefix of} $((H*((((A+((B+C)*D))*F)*G)*E))+J)$. Work outside in: the main operator is the last $+$.
+\[+\ \ast\ H\ \ast\ \ast\ \ast\ +\ A\ \ast\ +\ B\ C\ D\ F\ G\ E\ J\]
+(Check by counting: 9 operands, 8 operators.)\\[4pt]
+\textbf{(c) Postfix} \texttt{5 2 1 - - 3 1 4 + + *}: push 5, 2, 1. $-$: $2-1=1$ (stack 5 1). $-$: $5-1=4$. Push 3, 1, 4. $+$: $1+4=5$ (stack 4 3 5). $+$: $3+5=8$ (stack 4 8). $\ast$: $32$. \textbf{Answer 32.}\\[4pt]
+\textbf{(d) Prefix} \texttt{* / 9 3 + * 2 4 - 7 6}: from the right push 6, 7. $-$: $7-6=1$ (first popped 7 is left). Push 4, 2. $\ast$: $2\cdot4=8$. $+$: $8+1=9$. Push 3, 9. $/$: $9/3=3$. $\ast$: $3\cdot9=27$. \textbf{Answer 27.}
+\end{ex}
+
+\begin{ex}[: 2023 Part A Q20]
+(a) Prefix \texttt{+ * 2 * * * + 3 * + 2 1 3 4 2 2 2}. Right to left: push 2, 2, 2, 4, 3, 1, 2. $+$: $2+1=3$. $\ast$: $3\cdot3=9$. Push 3. $+$: $3+9=12$. $\ast$: $12\cdot4=48$. $\ast$: $48\cdot2=96$. $\ast$: $96\cdot2=192$. Push 2. $\ast$: $2\cdot192=384$. $+$: $384+2=386$. \textbf{386.}\\
+(b) Postfix \texttt{2 4 3 2 + 2 * + 3 * 1 * 2 * * 7 +}. Push 2, 4, 3, 2. $+$: 5. Push 2. $\ast$: 10. $+$: $4+10=14$. Push 3. $\ast$: 42. Push 1. $\ast$: 42. Push 2. $\ast$: 84. $\ast$: $2\cdot84=168$. Push 7. $+$: \textbf{175.}
+\end{ex}
+
+\subsection{Counting binary trees: $b(n)$ (2022 Part B)}
+
+$b(n)$ = number of different binary trees with $n$ nodes (a binary tree is empty, or a root with a left and a right binary subtree). Choose the root; the other $n-1$ nodes split into a left subtree with $k$ nodes and a right subtree with $n-1-k$:
+\[b(0)=1,\qquad b(n)=\sum_{k=0}^{n-1} b(k)\,b(n-1-k)\quad(n\ge1).\]
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+$n$ & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+$b(n)$ & 1 & 1 & 2 & 5 & 14 & 42 & 132\\
+\bottomrule
+\end{tabular}
+\end{center}
+$b(3)=b(0)b(2)+b(1)b(1)+b(2)b(0)=2+1+2=5$. $b(4)=5+2+2+5=14$. $b(5)=14+5+4+5+14=42$. $b(6)=42+14+10+10+14+42=132$. These are the \textbf{Catalan numbers}.
+
+\begin{practice}
+\begin{enumerate}
+\item Evaluate postfix \texttt{5 1 2 + 4 * + 3 -}.
+\item A full binary tree has 15 leaves. How many vertices?
+\item Inorder B A C, postorder B C A. Preorder?
+\item Write the prefix and postfix forms of $(a+b)\ast(c-d)$.
+\end{enumerate}
+\sol 1) $3$, $12$, $17$, $14$. \quad 2) $i=14$, $n=29$. \quad 3) A B C. \quad 4) \texttt{* + a b - c d}; \texttt{a b + c d - *}.
+\end{practice}
+
+\newpage

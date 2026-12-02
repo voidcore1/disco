@@ -1,0 +1,177 @@
+\section{Shortest paths}\label{sec:sp}
+
+\begin{idea}
+Every edge carries a number (its \textbf{weight}): distance, travel time, cost. The \textbf{length} of a path is the sum of its weights. We want, from one start vertex $s$, the shortest path to every other vertex. Two algorithms: \textbf{Dijkstra} (fast, needs all weights $\ge0$) and \textbf{Bellman--Ford} (slower, allows negative weights and detects negative cycles). Asked in every paper, often as the 10--11 mark Part B question.
+\end{idea}
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.25]
+\node[v] (A) at (0,1) {A}; \node[v] (B) at (1.8,2) {B}; \node[v] (C) at (1.8,0) {C};
+\node[v] (D) at (3.8,2) {D}; \node[v] (E) at (3.8,0) {E}; \node[v] (F) at (5.6,1) {F};
+\draw[e] (A)--node[w]{4}(B) (A)--node[w]{3}(C) (B)--node[w]{2}(C) (B)--node[w]{5}(D) (C)--node[w,pos=0.3]{7}(D)
+ (C)--node[w]{6}(E) (D)--node[w]{1}(E) (D)--node[w]{3}(F) (E)--node[w]{2}(F);
+\node at (2.8,-0.8) {Graph $W$ (used again in Chapter \ref{sec:span})};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Dijkstra's algorithm}
+
+\textbf{Idea.} Grow a ``cloud'' of vertices whose shortest distance is \emph{final}. Every vertex carries a label $d(v)$ = the shortest distance found so far.
+
+\begin{notebook}[: Dijkstra]
+\begin{enumerate}
+\item $d(s)=0$; $d(v)=\infty$ for all other $v$. The cloud $S$ is empty.
+\item Choose the vertex $u\notin S$ with the \textbf{smallest} label. Add $u$ to $S$; $d(u)$ is now final.
+\item \textbf{Relax} every edge $u\to z$ with $z\notin S$: if $d(u)+w(u,z)<d(z)$, set $d(z)=d(u)+w(u,z)$ and $\mathrm{pred}(z)=u$.
+\item Repeat 2--3 until every vertex is in $S$ (or the target enters $S$).
+\end{enumerate}
+Write a table: one row per round, one column per vertex, plus a ``what changed'' column. Record predecessors. Time $O(n^2)$ with a simple array.
+\end{notebook}
+
+\textbf{Why it is correct.} When $u$ has the smallest label outside $S$, consider any other path from $s$ to $u$. It must leave $S$ at some first vertex $y\notin S$, and $d(y)\ge d(u)$ because $u$ was the smallest. All remaining edges have weight $\ge0$, so that path has length $\ge d(y)\ge d(u)$. No path beats $d(u)$.
+
+\begin{ex}[: Dijkstra on $W$ from A]
+\begin{center}
+\begin{tabular}{lccccc>{\raggedright\arraybackslash}p{6.2cm}}
+\toprule
+Added to $S$ & B & C & D & E & F & What changed\\
+\midrule
+start & $\infty$ & $\infty$ & $\infty$ & $\infty$ & $\infty$ & $d(A)=0$\\
+A (0) & 4 & 3 & $\infty$ & $\infty$ & $\infty$ & B $=0+4$, C $=0+3$\\
+C (3) & 4 & $\checkmark$ & 10 & 9 & $\infty$ & C$\to$B: $3+2=5>4$ keep; D $=3+7$; E $=3+6$\\
+B (4) & $\checkmark$ & & 9 & 9 & $\infty$ & B$\to$D: $4+5=9<10$ update\\
+D (9) & & & $\checkmark$ & 9 & 12 & tie D/E, chose D. D$\to$E: $10>9$ keep; F $=12$\\
+E (9) & & & & $\checkmark$ & 11 & E$\to$F: $9+2=11<12$ update\\
+F (11) & & & & & $\checkmark$ & done\\
+\bottomrule
+\end{tabular}
+\end{center}
+Final: B 4 (A--B), C 3 (A--C), D 9 (A--B--D), E 9 (A--C--E), F 11 (A--C--E--F). The predecessor edges A--B, A--C, B--D, C--E, E--F form the \textbf{shortest-path tree}.
+\end{ex}
+
+\begin{trap}
+\begin{itemize}
+\item Always pick the smallest label among \emph{all} vertices outside the cloud, not just the neighbours of the last vertex.
+\item ``The program stopped after 3 rounds; give the labels'' (2021 and 2023, 3 marks each): run exactly 3 rounds (3 vertices added to $S$, with their relaxations) and report every label at that moment, including $\infty$s.
+\end{itemize}
+\end{trap}
+
+\subsection{Variants that have been asked}
+
+\textbf{(a) Halt time at vertices (2018, 10 marks).} Passing through vertex $u$ costs an extra waiting time $q(u)$ before leaving it. Fix: when relaxing $u\to z$, use $d(u)+q(u)+w(u,z)$ (for the source use $q(s)$ only if the question says you wait there too). Everything else is unchanged.
+
+\begin{ex}[: the 2018 graph (as read from the scan)]
+Edges: A$\to$B 10, A$\to$C 5, C$\to$B 4, B$\to$D 3, C$\to$D 7, C$\to$E 9, D$\to$E 4, D$\to$G 6, D$\to$F 14, D$\to$H 5, E$\to$H 6, H$\to$G 2, G$\to$F 2, F$\to$I 5, G$\to$I 6, H$\to$I 7. Halts: A 0, B 1, C 1, D 2, E 1, F 0, G 3, H 2, I 0.
+\begin{center}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{11cm}}
+\toprule
+Added & Relaxations (label = $d(u)+q(u)+w$)\\
+\midrule
+A (0) & B $=10$, C $=5$\\
+C (5) & B: $5+1+4=10$ (tie, keep); D $=5+1+7=13$; E $=5+1+9=15$\\
+B (10) & D: $10+1+3=14>13$ keep\\
+D (13) & E: $13+2+4=19>15$ keep; G $=21$; F $=29$; H $=13+2+5=20$\\
+E (15) & H: $15+1+6=22>20$ keep\\
+H (20) & G: $20+2+2=24>21$ keep; I $=20+2+7=29$\\
+G (21) & F: $21+3+2=26<29$ update; I: $21+3+6=30>29$ keep\\
+F (26) & I: $26+0+5=31>29$ keep\\
+I (29) & done\\
+\bottomrule
+\end{tabular}
+\end{center}
+Shortest A to I: $29$, path A$\to$C$\to$D$\to$H$\to$I.
+\end{ex}
+
+\textbf{(b) Heaviest truck / bottleneck path (2021 Part B, 10 marks).} Each road has a weight limit; a route carries the \emph{smallest} limit along it; we want the route with the \emph{largest} such minimum. Change three things:
+\begin{itemize}
+\item Initialise $d(s)=\infty$, all others $0$ (meaning ``no truck yet'').
+\item Pick the vertex outside $S$ with the \textbf{largest} label.
+\item Relax with $d(z)=\max\big(d(z),\ \min(d(u),w(u,z))\big)$.
+\end{itemize}
+The same correctness argument works because extending a route can never increase its bottleneck.
+
+\textbf{(c) Fewest edges.} Use BFS, or give every edge weight 1.
+
+\textbf{(d) Optimal substructure.} Every part of a shortest path is itself a shortest path. That is why predecessor pointers suffice to rebuild the paths.
+
+\subsection{Why Dijkstra fails with a negative edge}
+
+\begin{center}
+\begin{tikzpicture}
+\node[v] (s) at (0,0) {s}; \node[v] (a) at (2.2,1) {a}; \node[v] (b) at (2.2,-1) {b};
+\draw[d] (s)--node[w]{2}(a); \draw[d] (s)--node[w]{3}(b); \draw[d] (b)--node[w]{$-2$}(a);
+\node[anchor=west,align=left] at (3.2,0) {Acyclic, 3 vertices (exactly what 2024 Q2c asked).\\ Dijkstra finalises $a$ at 2 (smallest label), then $b$ at 3.\\ But s$\to$b$\to$a has length $3-2=1<2$.\\ $a$ is already final and never revisited: wrong answer.};
+\end{tikzpicture}
+\end{center}
+
+The correctness proof used ``the remaining edges have weight $\ge0$''; a negative edge breaks exactly that step.
+
+\subsection{Bellman--Ford}
+
+\textbf{Idea.} Trust no label early: relax \emph{every} edge, again and again. A shortest path uses at most $n-1$ edges, and after round $k$ every shortest path with at most $k$ edges is correct. So $n-1$ rounds suffice. One extra pass detects negative cycles.
+
+\begin{notebook}[: Bellman--Ford]
+\begin{verbatim}
+BellmanFord(G, w, s):
+    d[s] = 0;  d[v] = infinity for all v != s
+    repeat |V| - 1 times:                 # rounds
+        for each edge (u, v) in the FIXED order:
+            if d[u] + w(u,v) < d[v]:
+                d[v] = d[u] + w(u,v);  pred[v] = u
+    for each edge (u, v):                 # final check
+        if d[u] + w(u,v) < d[v]: return "negative cycle"
+    return d, pred
+\end{verbatim}
+Table: one row per round, one column per vertex, plus the working. Within a round, use labels as soon as they change. Stop early only if a whole round changes nothing. Time $O(nm)$.
+\end{notebook}
+
+\begin{center}
+\begin{tikzpicture}
+\node[v] (s) at (0,0) {s}; \node[v] (a) at (2.4,1.2) {a}; \node[v] (b) at (2.4,-1.2) {b}; \node[v] (c) at (4.8,0) {c};
+\draw[d] (s)--node[w]{4}(a); \draw[d] (s)--node[w]{6}(b); \draw[d] (a)--node[w]{3}(c);
+\draw[d] (b)--node[w]{$-3$}(a); \draw[d] (b)--node[w]{4}(c);
+\end{tikzpicture}
+\end{center}
+
+\begin{ex}[: edge order s$\to$a, s$\to$b, a$\to$c, b$\to$a, b$\to$c; $|V|-1=3$ rounds]
+\begin{center}
+\begin{tabular}{lcccc>{\raggedright\arraybackslash}p{7cm}}
+\toprule
+After & s & a & b & c & Working\\
+\midrule
+start & 0 & $\infty$ & $\infty$ & $\infty$ &\\
+round 1 & 0 & 3 & 6 & 7 & s$\to$a: 4; s$\to$b: 6; a$\to$c: $4+3=7$; b$\to$a: $6-3=3<4$; b$\to$c: $10>7$ no\\
+round 2 & 0 & 3 & 6 & 6 & a$\to$c: $3+3=6<7$ (round 1 used the old $a=4$)\\
+round 3 & 0 & 3 & 6 & 6 & no change\\
+check & & & & & no edge improves: no negative cycle\\
+\bottomrule
+\end{tabular}
+\end{center}
+Answer: $a=3$ (s--b--a), $b=6$ (s--b), $c=6$ (s--b--a--c). Round 2 mattered because $a$ improved \emph{after} $a\to c$ had been processed.
+\end{ex}
+
+\begin{defn}
+A \textbf{negative cycle} is a cycle whose total weight is negative. Going around it again always lowers the distance, so shortest paths are undefined for vertices reachable through it. Bellman--Ford reports one if some edge can still be relaxed after $n-1$ rounds.
+\end{defn}
+
+\begin{trap}
+State the edge order; show every round; do the final check. In 2021 Part B Q8 the questions were exactly: how many edges are relaxed in pass 1; in which pass is a given edge first relaxed; which vertices are updated more than once in one pass; is there a negative cycle. You can only answer these if you process edges in the stated order and record every update.
+\end{trap}
+
+\begin{exam}
+2024 Part B Q4b (11 marks): Bellman--Ford on an acyclic digraph from $V_0$, ``showing all intermediate steps in a tabular format'' and the shortest path to each vertex. Marks are for: the table per round, the predecessors, the final paths, and the final check.
+\end{exam}
+
+\begin{practice}
+\begin{enumerate}
+\item In $W$ change A--C to weight 1. New distance A to F, and the path?
+\item Run the bottleneck version on a triangle $s$--$a$ 5, $a$--$t$ 3, $s$--$t$ 2. Heaviest truck from $s$ to $t$?
+\item Why can Bellman--Ford stop after $|V|-1$ rounds?
+\end{enumerate}
+\sol
+1) C$=1$, B$=3$, E$=7$, D$=8$, F$=\min(7+2,8+3)=9$ via A--C--E--F.
+2) Route $s$--$a$--$t$ carries $\min(5,3)=3$; direct carries 2. Answer 3.
+3) A shortest path (with no negative cycle) never repeats a vertex, so it has at most $|V|-1$ edges; after round $k$ all shortest paths with $\le k$ edges are found.
+\end{practice}
+
+\newpage

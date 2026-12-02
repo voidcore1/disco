@@ -1,0 +1,327 @@
+\section{Graphs: the basic language}\label{sec:basics}
+
+\subsection{What a graph is}
+
+\begin{idea}
+A graph is a picture of \emph{things} and \emph{connections between them}. Cities and roads. People and friendships. Exams and ``some student takes both''. Web pages and links. Once a problem is drawn as dots and lines, one set of tools (this course) solves all of them. That is why Part B always starts with ``model this as a graph''.
+\end{idea}
+
+\begin{defn}
+A \textbf{graph} $G=(V,E)$ consists of a non-empty set $V$ of \textbf{vertices} (also called nodes; drawn as dots) and a set $E$ of \textbf{edges} (drawn as lines). Each edge joins two vertices, called its \textbf{endpoints}.
+\end{defn}
+
+Words you will see everywhere:
+\begin{itemize}
+\item If edge $e$ joins $u$ and $v$, then $u$ and $v$ are \textbf{adjacent} (they are \textbf{neighbours}), and $e$ is \textbf{incident} with $u$ and with $v$. We write the edge as $uv$ or $\{u,v\}$.
+\item The \textbf{neighbourhood} $N(v)$ is the set of all neighbours of $v$.
+\item $n$ or $|V|$ usually means the number of vertices; $m$, $e$ or $|E|$ the number of edges.
+\end{itemize}
+
+\subsection{Kinds of graph}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Name & Loops? & Several edges between the same pair? & Directions?\\
+\midrule
+\textbf{Simple graph} & no & no & no\\
+Multigraph & no & yes & no\\
+Pseudograph & yes & yes & no\\
+\textbf{Directed graph (digraph)} & yes & no (simple digraph) & yes\\
+Directed multigraph & yes & yes & yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A \textbf{loop} is an edge from a vertex to itself. In a \textbf{directed graph} each edge is an \emph{ordered} pair $(u,v)$, drawn as an arrow from $u$ (the \textbf{tail} or initial vertex) to $v$ (the \textbf{head} or terminal vertex). One-way streets are directed; two-way streets are undirected.
+
+\begin{trap}
+If a question just says ``graph'', assume \textbf{simple and undirected}. Write that assumption down in your answer (``assume $G$ is simple''): the 2024 paper explicitly gives credit for stated assumptions.
+\end{trap}
+
+\subsection{Degree and the handshake theorem}
+
+\begin{defn}
+The \textbf{degree} $\deg(v)$ of a vertex is the number of edge-ends at $v$. A loop counts \textbf{twice}. A vertex of degree $0$ is \textbf{isolated}; a vertex of degree $1$ is \textbf{pendant}.\\
+In a digraph: the \textbf{in-degree} $\deg^-(v)$ is the number of arrows coming in, the \textbf{out-degree} $\deg^+(v)$ the number going out.
+\end{defn}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\node[v] (a) at (0,1.5) {a}; \node[v] (b) at (1.8,1.5) {b}; \node[v] (c) at (3.6,1.5) {c};
+\node[v] (d) at (0,0) {d}; \node[v] (e) at (1.8,0) {e}; \node[v] (f) at (3.6,0) {f};
+\draw[e] (a)--(b) (a)--(d) (b)--(d) (b)--(e) (b)--(c) (c)--(e);
+\node[align=left,anchor=west] at (4.6,0.75) {$\deg$: a 2, b 4, c 2, d 2, e 2, f 0.\\ Sum $=12$, edges $=6$. $12=2\times 6$.};
+\end{tikzpicture}
+\end{center}
+
+\begin{thm}[(Handshake theorem)]
+In every undirected graph, $\displaystyle\sum_{v\in V}\deg(v)=2|E|$.
+\end{thm}
+
+\textbf{Why it is true.} Count edge-ends. Every edge has exactly two ends, and each end adds $1$ to the degree of the vertex it sits at. So each edge adds exactly $2$ to the total, and the total is $2|E|$. (A loop has both ends at the same vertex, which is why it adds 2 to that vertex.)
+
+\begin{proofbox}[: odd-degree vertices come in pairs]
+\textbf{Claim.} Every graph has an even number of vertices of odd degree.\\
+\textbf{Proof.} Split the degree sum into the even-degree vertices and the odd-degree vertices: $2|E| = \sum_{\text{even}}\deg(v) + \sum_{\text{odd}}\deg(v)$. The left side is even and the first sum is even, so the second sum is even. A sum of odd numbers is even only if there is an even number of them. $\blacksquare$
+\end{proofbox}
+
+For digraphs: $\sum \deg^-(v)=\sum\deg^+(v)=|E|$, because every arrow has exactly one tail and one head.
+
+\begin{ex}[: using the handshake theorem]
+\begin{enumerate}
+\item \emph{Is there a graph with degrees $3,3,3,1,1$?} The sum is $11$, odd. Impossible.
+\item \emph{A graph has 10 edges and every vertex has degree 4. How many vertices?} $4n = 2\cdot 10$, so $n=5$.
+\item \emph{Is there a 3-regular graph on 11 vertices?} (2021, 3 marks.) It would have degree sum $33$, which is odd. No such graph exists.
+\end{enumerate}
+\end{ex}
+
+\subsection{Special graphs you must recognise}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\begin{scope}
+\node[v] (1) at (0,1.6) {}; \node[v] (2) at (1.6,1.6) {}; \node[v] (3) at (1.6,0) {}; \node[v] (4) at (0,0) {};
+\draw[e] (1)--(2)--(3)--(4)--(1) (1)--(3) (2)--(4);
+\node at (0.8,-0.7) {$K_4$};
+\end{scope}
+\begin{scope}[xshift=3.2cm]
+\foreach \i in {1,...,5} \node[v] (p\i) at ({90+72*(\i-1)}:1) {};
+\draw[e] (p1)--(p2)--(p3)--(p4)--(p5)--(p1);
+\node at (0,-1.6) {$C_5$};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\foreach \i in {1,...,5} \node[v] (q\i) at ({90+72*(\i-1)}:1) {};
+\node[v] (h) at (0,0) {};
+\draw[e] (q1)--(q2)--(q3)--(q4)--(q5)--(q1); \foreach \i in {1,...,5} \draw[e] (h)--(q\i);
+\node at (0,-1.6) {$W_5$};
+\end{scope}
+\begin{scope}[xshift=8.4cm,yshift=-0.6cm]
+\node[v] (x1) at (0,0.4) {}; \node[v] (x2) at (0,1.6) {};
+\node[v] (y1) at (2,0) {}; \node[v] (y2) at (2,1) {}; \node[v] (y3) at (2,2) {};
+\foreach \a in {x1,x2} \foreach \b in {y1,y2,y3} \draw[e] (\a)--(\b);
+\node at (1,-0.6) {$K_{2,3}$};
+\end{scope}
+\begin{scope}[xshift=12cm,yshift=-0.7cm,scale=0.9]
+\node[v,font=\tiny] (000) at (0,0) {000}; \node[v,font=\tiny] (100) at (1.8,0) {100};
+\node[v,font=\tiny] (010) at (0,1.8) {010}; \node[v,font=\tiny] (110) at (1.8,1.8) {110};
+\node[v,font=\tiny] (001) at (0.7,0.7) {001}; \node[v,font=\tiny] (101) at (2.5,0.7) {101};
+\node[v,font=\tiny] (011) at (0.7,2.5) {011}; \node[v,font=\tiny] (111) at (2.5,2.5) {111};
+\draw[e] (000)--(100) (000)--(010) (000)--(001) (100)--(110) (100)--(101) (010)--(110) (010)--(011) (001)--(101) (001)--(011) (110)--(111) (101)--(111) (011)--(111);
+\node at (1.25,-0.6) {$Q_3$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Graph & Vertices & Edges & Degrees\\
+\midrule
+$K_n$, complete graph: every pair joined & $n$ & $\binom n2=\frac{n(n-1)}2$ & all $n-1$\\
+$C_n$, cycle ($n\ge 3$): a ring & $n$ & $n$ & all $2$\\
+$W_n$, wheel: $C_n$ plus a hub joined to all & $n+1$ & $2n$ & hub $n$, rim $3$\\
+$Q_n$, hypercube: bit strings of length $n$, & $2^n$ & $n2^{n-1}$ & all $n$\\
+\quad edge if they differ in exactly one bit & & &\\
+$K_{m,n}$, complete bipartite: every one of $m$ & $m+n$ & $mn$ & $n$ on the left,\\
+\quad joined to every one of $n$ & & & $m$ on the right\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Do not memorise the edge counts: derive them with the handshake theorem. $Q_n$ has $2^n$ vertices each of degree $n$, so $|E| = n2^n/2 = n2^{n-1}$. A graph in which every vertex has degree $k$ is called \textbf{$k$-regular}.
+
+\begin{exam}
+2021 Part A Q2 (4 marks): ``For $C_n$, $W_n$, $K_n$, $Q_n$ give the number of vertices, edges and the degree of each vertex.'' That is exactly the table above.
+\end{exam}
+
+\subsection{Bipartite graphs}
+
+\begin{idea}
+A graph is bipartite if you can split the vertices into \textbf{two teams} so that every edge goes \textbf{between} the teams. Students and courses: an edge means ``this student takes this course''. A student is never joined to a student, a course never to a course.
+\end{idea}
+
+\begin{defn}
+$G$ is \textbf{bipartite} if $V$ can be split into two disjoint sets $X$ and $Y$ (each edge has one end in $X$ and one end in $Y$). The pair $(X,Y)$ is a \textbf{bipartition}.
+\end{defn}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+\foreach \i/\c in {1/c1,2/c2,3/c1,4/c2,5/c1,6/c2} \node[v,\c] (r\i) at ({90-60*(\i-1)}:1.1) {\i};
+\draw[e] (r1)--(r2)--(r3)--(r4)--(r5)--(r6)--(r1);
+\node at (0,-1.7) {$C_6$ coloured alternately};
+\end{scope}
+\begin{scope}[xshift=4cm,yshift=-1cm]
+\node[v,c1] (s1) at (0,2) {1}; \node[v,c1] (s3) at (0,1) {3}; \node[v,c1] (s5) at (0,0) {5};
+\node[v,c2] (s2) at (2,2) {2}; \node[v,c2] (s4) at (2,1) {4}; \node[v,c2] (s6) at (2,0) {6};
+\draw[e] (s1)--(s2)--(s3)--(s4)--(s5)--(s6)--(s1);
+\node at (1,-0.7) {same graph, teams side by side};
+\end{scope}
+\begin{scope}[xshift=9cm,yshift=-0.6cm]
+\node[v,c1] (t1) at (0.8,1.6) {a}; \node[v,c2] (t2) at (1.6,0.2) {b}; \node[v] (t3) at (0,0.2) {c?};
+\draw[e] (t1)--(t2)--(t3)--(t1);
+\node at (0.8,-0.5) {triangle: c is stuck};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{How to test any graph (the colouring method).} Colour any vertex red. Colour all its neighbours blue. Colour their uncoloured neighbours red. Keep alternating outwards. If some edge ever has the same colour at both ends, the graph is not bipartite. If everything gets coloured with no clash, the reds and blues are the two teams.
+
+\textbf{Why odd cycles are the obstacle.} Walking round a cycle the colours must alternate red, blue, red, blue, \dots. After an even number of steps you are back on red, matching the start. After an odd number of steps you arrive on blue at the red start: contradiction.
+
+\begin{thm}
+$G$ is bipartite $\iff$ $G$ contains no cycle of odd length.
+\end{thm}
+
+To \textbf{show} a graph is bipartite, write down $X$ and $Y$. To show it is \textbf{not}, point to one odd cycle (a triangle is enough).
+
+Facts: $C_n$ is bipartite iff $n$ is even. $K_n$ ($n\ge3$) is not bipartite. $Q_n$ is bipartite: strings with an even number of 1s on one side, odd on the other (each edge flips exactly one bit, so it changes the parity). Trees are bipartite (no cycles at all).
+
+\begin{proofbox}[: a bipartite graph on $n$ vertices has at most $n^2/4$ edges (2023, 4 marks)]
+\textbf{Feel it first.} With $n=6$: teams of $1$ and $5$ allow at most $1\cdot5=5$ edges; $2$ and $4$ allow $8$; $3$ and $3$ allow $9=36/4$. Balanced teams win.\\
+\textbf{Proof.} Let the sides have $a$ and $n-a$ vertices. Every edge joins one vertex of each side, and there are only $a(n-a)$ such pairs, so $|E|\le a(n-a)$. Now
+\[\frac{n^2}{4}-a(n-a) = a^2 - na + \frac{n^2}{4} = \left(a-\frac n2\right)^2 \ge 0,\]
+so $a(n-a)\le n^2/4$. Hence $|E|\le n^2/4$, with equality for $K_{n/2,n/2}$. $\blacksquare$
+\end{proofbox}
+
+\subsection{Subgraphs, complements, unions, degree sequences}
+
+\begin{itemize}
+\item A \textbf{subgraph} $H$ of $G$ uses some of $G$'s vertices and some of the edges between them. The subgraph \textbf{induced} by a vertex set $W$ keeps \emph{every} edge of $G$ with both ends in $W$.
+\item The \textbf{complement} $\overline G$ has the same vertices; $uv$ is an edge of $\overline G$ exactly when it is \emph{not} an edge of $G$. So $|E(G)|+|E(\overline G)|=\binom n2$.
+\item The \textbf{union} $G_1\cup G_2$ has vertex set $V_1\cup V_2$ and edge set $E_1\cup E_2$.
+\item The \textbf{degree sequence} lists the degrees in non-increasing order. A sequence is \textbf{graphic} if some simple graph has it. Quick ``no'' tests: odd sum; a degree $\ge n$; two vertices of degree $n-1$ together with a vertex of degree $0$.
+\end{itemize}
+
+\textbf{Havel--Hakimi test} (to decide if a sequence is graphic): remove the largest entry $d$, subtract $1$ from the next $d$ entries, re-sort, repeat. The sequence is graphic iff you reach all zeros without a negative number. Example: $3,3,2,2,2 \to 2,1,1,2 \to$ sort $2,2,1,1 \to 1,0,1 \to 1,1,0 \to 0,0$. Graphic.
+
+\subsection{Writing a graph as a table: matrices}
+
+\begin{center}
+\begin{tikzpicture}[baseline=(c.base)]
+\node[v] (a) at (0,1.2) {a}; \node[v] (b) at (1.6,1.2) {b}; \node[v] (c) at (0.8,0) {c}; \node[v] (d) at (2.4,0) {d};
+\draw[e] (a)--node[w,above]{$e_1$}(b) (a)--node[w,left]{$e_2$}(c) (b)--node[w,right]{$e_3$}(c) (c)--node[w,below]{$e_4$}(d);
+\end{tikzpicture}
+\qquad
+$A=\begin{array}{c|cccc} & a&b&c&d\\\hline a&0&1&1&0\\ b&1&0&1&0\\ c&1&1&0&1\\ d&0&0&1&0\end{array}$
+\qquad
+$M=\begin{array}{c|cccc} & e_1&e_2&e_3&e_4\\\hline a&1&1&0&0\\ b&1&0&1&0\\ c&0&1&1&1\\ d&0&0&0&1\end{array}$
+\end{center}
+
+\begin{defn}
+The \textbf{adjacency matrix} $A$ is the $n\times n$ table with $A_{ij}$ = the number of edges joining $v_i$ to $v_j$ (in a digraph: from $v_i$ to $v_j$).\\
+The \textbf{incidence matrix} $M$ is the $n\times m$ table with $M_{ij}=1$ if vertex $v_i$ is an endpoint of edge $e_j$, else $0$.\\
+An \textbf{adjacency list} lists each vertex's neighbours: a: b, c; b: a, c; c: a, b, d; d: c.
+\end{defn}
+
+What you can read off:
+\begin{itemize}
+\item For an undirected graph $A$ is \textbf{symmetric} ($A_{ij}=A_{ji}$). A digraph's usually is not (row = from, column = to).
+\item The diagonal of $A$ is zero exactly when there are no loops.
+\item \textbf{Row sum of $A$ = degree.} Each column of $M$ has exactly two 1s (one per endpoint).
+\end{itemize}
+
+\begin{exam}[: 2024 Part A, ``the product of the incidence matrix and its transpose is\dots'']
+Entry $(i,j)$ of $MM^T$ multiplies row $i$ of $M$ with row $j$ and adds: it counts edges incident to \emph{both} $v_i$ and $v_j$. For $i=j$ that is $\deg(v_i)$; for $i\ne j$ it is the number of edges joining $v_i$ and $v_j$. One-sentence answer: \textbf{$MM^T$ has the degrees on the diagonal and the adjacency matrix off the diagonal, i.e.\ $MM^T=D+A$.}
+\end{exam}
+
+\subsection{Counting walks with powers of $A$}
+
+\begin{idea}
+Put your finger on vertex $a$ and move along edges, one edge per step. In how many different ways can you be on $d$ after exactly $2$ steps? Each route is a \textbf{walk}. Vertices and edges may repeat (going $a\to b\to a$ is allowed).
+\end{idea}
+
+By hand in the graph above: from $a$ you first move to $b$ or $c$; from $b$ you can go to $a$ or $c$, from $c$ to $a$, $b$ or $d$. Only $a\to c\to d$ ends at $d$: one walk.
+
+The matrix does the same counting. Row $a$ of $A$ is $(0,1,1,0)$ (neighbours of $a$), column $d$ is $(0,0,1,0)$ (neighbours of $d$). Multiply position by position and add: $0+0+1+0=1$. Each position is a possible middle stop; it contributes 1 exactly when it is joined to both $a$ and $d$. That is matrix multiplication, so:
+
+\begin{thm}
+The $(i,j)$ entry of $A^r$ is the number of walks of length $r$ from $v_i$ to $v_j$.
+\end{thm}
+
+For our graph,
+$A^2=\begin{pmatrix}2&1&1&1\\1&2&1&1\\1&1&3&0\\1&1&0&1\end{pmatrix}$.
+Check: $(A^2)_{cd}=0$ because $d$'s only neighbour is $c$, so you cannot be at $d$ two steps after leaving $c$. The diagonal of $A^2$ is always the degrees (go out along an edge and straight back).
+
+\textbf{Triangles.} A triangle $a,b,c$ gives closed walks of length 3 from each of its 3 vertices in 2 directions, so
+\[\#\text{triangles} = \frac{\operatorname{trace}(A^3)}{6}.\]
+Here $(A^3)_{aa}=(2,1,1,1)\cdot(0,1,1,0)=2$, and similarly $2,2,0$ for $b,c,d$: trace $6$, one triangle.
+
+\textbf{Boolean product} (2021 Part A): same as matrix multiplication with 0/1 entries, but ``$+$'' is OR and ``$\times$'' is AND. It answers ``is there at least one walk?'' instead of ``how many?''. Note: the Boolean product with the identity matrix $I$ is commutative: $A\odot I=I\odot A=A$. (So the 2021 true/false statement ``$A\odot I$ is not commutative'' is \textbf{false}.)
+
+\begin{exam}
+2023 Part A Q13 (3 marks): ``number of paths of length 1, 2, 3, 4 from $V_1$ to $V_1$ and from $V_4$ to $V_3$''. Method: write $A$; compute only the needed row at each step: row $V_1$ of $A^{k+1}$ = (row $V_1$ of $A^k$) $\times A$. Read off the entries.
+\end{exam}
+
+\subsection{Isomorphism: the same graph drawn differently}
+
+\begin{idea}
+A graph is just ``who is joined to whom''. Where the dots sit and whether lines cross is not part of the graph. Two graphs are \textbf{isomorphic} if you can rename the vertices of one to get exactly the connections of the other.
+\end{idea}
+
+\begin{defn}
+$G_1=(V_1,E_1)$ and $G_2=(V_2,E_2)$ are \textbf{isomorphic} ($G_1\cong G_2$) if there is a bijection $f:V_1\to V_2$ such that $u,v$ are adjacent in $G_1$ $\iff$ $f(u),f(v)$ are adjacent in $G_2$. Such an $f$ is an \textbf{isomorphism}.
+\end{defn}
+
+\begin{center}
+\begin{tikzpicture}
+\node[v] (a) at (0,1.5) {a}; \node[v] (b) at (1.5,1.5) {b}; \node[v] (c) at (1.5,0) {c}; \node[v] (d) at (0,0) {d};
+\draw[e] (a)--(b)--(c)--(d)--(a);
+\node at (0.75,-0.7) {$G$: a square};
+\begin{scope}[xshift=4cm]
+\node[v] (1) at (0,1.5) {1}; \node[v] (2) at (1.5,1.5) {2}; \node[v] (3) at (1.5,0) {3}; \node[v] (4) at (0,0) {4};
+\draw[e] (1)--(3)--(2)--(4)--(1);
+\node at (0.75,-0.7) {$H$: looks like an X};
+\end{scope}
+\node[align=left,anchor=west] at (7,0.75) {$f$: a$\to$1, b$\to$3, c$\to$2, d$\to$4.\\ ab, bc, cd, da $\mapsto$ 13, 32, 24, 41:\\ exactly the edges of $H$. So $G\cong H$.};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Invariants} are properties that an isomorphism preserves: the number of vertices; the number of edges; the degree sequence; the number of cycles of each length (e.g.\ triangles); being connected; being bipartite; the degrees of a vertex's neighbours; the complement being isomorphic.
+
+\begin{exam}[: how to answer ``are these isomorphic?'' (2018, 5 marks)]
+\begin{enumerate}
+\item Compare vertex and edge counts. Different $\Rightarrow$ not isomorphic.
+\item Compare degree sequences. Different $\Rightarrow$ not isomorphic.
+\item Look for a structural difference: triangles, a 4-cycle, connectivity, bipartiteness, ``the degree-3 vertex is adjacent to a degree-1 vertex in $G$ but not in $H$''.
+\item If nothing differs, construct $f$: match vertices of equal degree, then their neighbours. Write $f$ and check every edge.
+\end{enumerate}
+\textbf{Not isomorphic:} one sentence naming one invariant that differs. \textbf{Isomorphic:} the map plus the edge check.
+\end{exam}
+
+\begin{trap}
+Equal degree sequences do \textbf{not} prove isomorphism. $C_6$ and two disjoint triangles both have six vertices of degree 2, but one is connected and the other is not. Only an explicit $f$ proves isomorphism.
+\end{trap}
+
+\begin{ex}[: counting non-isomorphic graphs (2023: 6 vertices, 4 edges)]
+Organise by how many vertices the edges actually touch (the rest are isolated).
+\begin{itemize}
+\item Touching 4 vertices (2 isolated): 4 edges on 4 vertices is the complement of 2 edges on 4 vertices. The 2 missing edges either share a vertex (complement: triangle with a tail, the ``paw'') or not (complement: $C_4$). \textbf{2 graphs.}
+\item Touching 5 vertices (1 isolated): connected ones are trees with 4 edges: the star $K_{1,4}$, the path $P_5$, the ``chair'' ($K_{1,3}$ with one arm extended). Disconnected: triangle + separate edge. \textbf{4 graphs.}
+\item Touching all 6: no cycle is possible (a triangle uses 3 edges on 3 vertices, leaving 1 edge for 3 vertices, so one would be isolated). So it is a forest with 2 components of sizes $(4,2)$ or $(3,3)$: path of 3 edges + edge, $K_{1,3}$ + edge, two paths of 2 edges. \textbf{3 graphs.}
+\end{itemize}
+Total: $\mathbf{9}$ (verified by computer).
+\end{ex}
+
+\begin{ex}[: 2024, ``draw all non-isomorphic subgraphs with 4 vertices and 2 edges'']
+Two edges either share an endpoint (a path $u-v-w$ plus a fourth vertex) or do not (two disjoint edges). So there are at most two shapes; draw each one that actually occurs in the given graph.
+\end{ex}
+
+\begin{practice}
+\begin{enumerate}
+\item How many edges have $K_7$, $Q_4$, $K_{3,5}$, $W_6$?
+\item Is there a simple graph with degree sequence $4,3,3,2,1$? With $3,3,3,3,2$?
+\item Is $C_7$ bipartite? Is $Q_4$?
+\item $G$ and $H$ both have degree sequence $3,3,2,2,2$; $G$ contains a triangle and $H$ does not. Isomorphic?
+\item A graph has 7 edges. What is the trace of $MM^T$?
+\end{enumerate}
+\sol
+1) $21$; $4\cdot 8=32$; $15$; $12$.
+2) Sum $13$ is odd: no. Sum $14$; Havel--Hakimi $3,3,3,3,2\to 2,2,2,2 \to 1,1,2\to$ sort $2,1,1\to 0,0$: yes.
+3) No (odd cycle). Yes.
+4) No: the number of triangles is an invariant.
+5) Trace = sum of degrees = $14$.
+\end{practice}
+
+\newpage

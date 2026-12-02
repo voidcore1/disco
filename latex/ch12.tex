@@ -1,0 +1,98 @@
+\section{Exam day: strategy, templates and checklists}\label{sec:exam}
+
+\subsection{Part B: the five-step answer}
+
+Every Part B question in five years was a story to model as a graph. Answer in this order:
+\begin{enumerate}
+\item \textbf{Model.} ``Vertices = \dots; an edge joins $u$ and $v$ when \dots; the weight of an edge is \dots.'' Write this sentence explicitly; it carries marks.
+\item \textbf{Name the problem}: colouring, edge colouring, shortest path, bottleneck path, MST, components, matching, topological sort, strong orientation, largest clique.
+\item \textbf{Run the algorithm} with the full table (Dijkstra, Bellman--Ford, Kruskal) or the full list of classes (colours, matching edges, components).
+\item \textbf{Justify optimality}: clique lower bound for colouring; ``no augmenting path'' or perfect for matching; final check for Bellman--Ford; cut property for MST.
+\item \textbf{Say when it fails / scales}: negative edges (Dijkstra), a bridge (one-way streets), odd degrees (Euler), complexity $O(n+m)$ or $O(n^2)$.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{4.6cm}l}
+\toprule
+Story (year) & Graph problem & Chapter\\
+\midrule
+Count objects in a picture (2024) & connected components, BFS & \ref{sec:conn}\\
+Registers for a program (2024) & colour the interference graph & \ref{sec:colour}\\
+Tree from postorder + inorder (2024) & recursive split & \ref{sec:trees}\\
+Kruskal, Bellman--Ford tables (2024, 2021) & MST, shortest paths & \ref{sec:span}, \ref{sec:sp}\\
+One-way streets (2023) & strong orientation, Robbins & \ref{sec:conn}\\
+Event rescheduling (2023) & largest clique & \ref{sec:colour}\\
+Committee meetings (2022) & vertex colouring (+ join) & \ref{sec:colour}\\
+BFS/DFS trees of $K_n$, $Q_n$ (2022) & search trees & \ref{sec:span}\\
+$b(n)$ binary trees (2022) & recurrence, Catalan & \ref{sec:trees}\\
+Recursive string sets (2022) & recursive definitions & \ref{sec:ind}\\
+Heaviest truck (2021) & bottleneck Dijkstra & \ref{sec:sp}\\
+Courses with prerequisites (2021) & topological sort + matching & \ref{sec:order}, \ref{sec:match}\\
+Equivalence closure (2021) & closures, partitions & \ref{sec:order}\\
+Halt times at cities (2018) & modified Dijkstra & \ref{sec:sp}\\
+Tournament weeks (2018) & edge colouring & \ref{sec:match}\\
+Euler circuit algorithm (2018) & Hierholzer & \ref{sec:euler}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Your handwritten Part B notebook, in priority order}
+\begin{enumerate}
+\item Bellman--Ford pseudocode and one full table.
+\item Dijkstra steps and table; halt-time and bottleneck variants; why it fails with a negative edge (3-vertex example).
+\item Colouring models: scheduling, register allocation, tournament (edge colouring); always give a clique / matching-size lower bound.
+\item Counting components: BFS pseudocode, $O(n+m)$.
+\item Kruskal and Prim tables; cut property; second-best MST.
+\item One-way streets: Robbins + DFS orientation + when it fails.
+\item Topological sort (Kahn); augmenting paths; Hall's condition.
+\item Tree from two traversals; $b(n)$ recurrence and values 1, 1, 2, 5, 14, 42, 132.
+\item BFS/DFS trees of $K_n$ and $Q_n$.
+\item Induction, strong induction and structural induction templates.
+\item Euler circuit algorithm (Hierholzer).
+\end{enumerate}
+
+\subsection{Short proofs to write from memory (Part A)}
+\begin{enumerate}
+\item Handshake theorem; odd-degree vertices come in pairs (Chapter \ref{sec:basics}).
+\item Bipartite $\Rightarrow|E|\le n^2/4$ (Chapter \ref{sec:basics}).
+\item More than $(n-1)(n-2)/2$ edges $\Rightarrow$ connected (Chapter \ref{sec:conn}).
+\item An edge is a bridge $\iff$ it lies on no cycle (Chapter \ref{sec:conn}).
+\item $\chi\ge n/\alpha$; bipartite $\iff$ 2-colourable (Chapter \ref{sec:colour}).
+\item $e\le3v-6$; $K_5$ and $K_{3,3}$ are not planar; regions all triangles when $e=3v-6$ (Chapter \ref{sec:euler}).
+\item Full $m$-ary: $n=mi+1$; branches $n-1$ and chords $e-n+1$; every edge is a branch of some spanning tree (Chapters \ref{sec:trees}, \ref{sec:span}).
+\item $|t|\le2^{H(t)+1}-1$; WFF parentheses; the empty set is unique (Chapter \ref{sec:ind}).
+\end{enumerate}
+
+\subsection{Part A checklist}
+\begin{itemize}
+\item MCQs: one wrong tick or one missed option can halve the mark. Tick only what you have checked.
+\item Before any graph answer, write: connected? simple? weights non-negative? Then write every degree before Euler, Hamilton, colouring or planarity.
+\item ``Disprove'' = one named counterexample.
+\item $\chi$, $\chi'$, maximum matching: give both halves (an example and why fewer is impossible).
+\item Lists (SCCs, equivalence classes, colour classes, Euler circuits): every element exactly once; count them at the end.
+\item Write neatly: the 2023 and 2024 instructions both promise bonus credit for neat papers and negative credit for illegible ones. State your assumptions.
+\end{itemize}
+
+\subsection{Formula sheet}
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{12cm}}
+\toprule
+Handshake & $\sum\deg v=2|E|$; digraph $\sum\deg^-=\sum\deg^+=|E|$\\
+$K_n$, $C_n$, $W_n$, $Q_n$, $K_{m,n}$ edges & $\binom n2$, $n$, $2n$, $n2^{n-1}$, $mn$\\
+Bipartite edges & $\le n^2/4$\\
+Connected forced & $|E|>(n-1)(n-2)/2$\\
+Walks & $(A^r)_{ij}$; triangles $=\operatorname{tr}(A^3)/6$; $MM^T=D+A$\\
+Trees & $|E|=n-1$; full $m$-ary $n=mi+1$, $n=i+\ell$; leaves $\le m^h$; binary nodes $\le2^{h+1}-1$\\
+Spanning tree & branches $n-1$, chords $e-n+1$; $K_n$ has $n^{n-2}$ spanning trees\\
+$b(n)$ & $\sum_{k} b(k)b(n-1-k)$: 1, 1, 2, 5, 14, 42, 132\\
+Colouring & $\omega\le\chi\le\Delta+1$; $\chi\ge n/\alpha$; $\chi'\ge\Delta$; $\chi'\ge\lceil|E|/\lfloor n/2\rfloor\rceil$\\
+Planar & $r=e-v+2$; $e\le3v-6$; no triangles $e\le2v-4$\\
+Euler & circuit: all even; path: exactly two odd\\
+Relations on $n$ elements & all $2^{n^2}$; reflexive $2^{n^2-n}$; symmetric $2^{n(n+1)/2}$; antisym.\ $2^n3^{\binom n2}$\\
+Closures & reflexive $R\cup\Delta$; symmetric $R\cup R^{-1}$; transitive $\bigcup_{k=1}^n R^k$ (Warshall)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{1em}
+\begin{center}\large Good luck. Model, run, justify, say when it fails.\end{center}

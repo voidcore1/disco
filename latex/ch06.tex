@@ -1,0 +1,146 @@
+\section{Spanning trees, BFS, DFS and minimum spanning trees}\label{sec:span}
+
+\begin{idea}
+A spanning tree is the \emph{skeleton} of a connected graph: keep every vertex, throw away edges until no circuit is left, but stay connected. ``Reinforce as few tunnels as possible but keep every building reachable'' (2023) is exactly ``find a spanning tree''. When edges have costs, the cheapest skeleton is the \textbf{minimum spanning tree}.
+\end{idea}
+
+\subsection{Spanning trees}
+
+\begin{defn}
+A \textbf{spanning tree} of a connected graph $G$ is a subgraph that is a tree and contains every vertex of $G$.
+\end{defn}
+
+\begin{thm}
+A graph has a spanning tree $\iff$ it is connected. A spanning tree of a graph with $n$ vertices has $n-1$ edges.
+\end{thm}
+\textbf{Why:} while there is a circuit, delete one of its edges. The graph stays connected (the rest of the circuit still links the two ends), and eventually no circuit remains.
+
+\begin{defn}
+Given a spanning tree $T$ of $G$ ($n$ vertices, $e$ edges): the edges of $T$ are \textbf{branches} ($n-1$ of them); the other edges of $G$ are \textbf{chords} ($e-n+1$ of them). Adding one chord to $T$ creates exactly one circuit, its \textbf{fundamental circuit}.
+\end{defn}
+
+\begin{proofbox}[: branches and chords (2023, 3 marks)]
+\textbf{(a) Every edge $e$ of a connected graph $G$ is a branch of some spanning tree.} Take any spanning tree $T$. If $e\in T$, done. Otherwise $T+e$ contains exactly one circuit, and it passes through $e$. Delete any \emph{other} edge $f$ of that circuit. $T+e-f$ is still connected (the circuit reconnects around $f$) and has $n-1$ edges, so it is a spanning tree containing $e$. $\blacksquare$\\
+\textbf{(b) ``Every edge is a chord of some spanning tree'' is false.} Counterexample: a bridge (e.g.\ the only edge of $K_2$, or any edge of a tree). Every spanning tree must contain a bridge, otherwise its two sides are disconnected. So a bridge is never a chord.
+\end{proofbox}
+
+\begin{exam}[: 2023 Part A quick ones]
+\begin{itemize}
+\item 7 buildings joined by tunnels; reinforce as few as possible but keep all connected: choose a \textbf{spanning tree}, i.e.\ reinforce $7-1=6$ tunnels (show which, using BFS/DFS on the figure).
+\item Can the same edge be in every minimum and every maximum spanning tree? \textbf{Yes}: a bridge is in every spanning tree, so in particular in every minimum and every maximum one.
+\item ``DFS and BFS produce identical spanning trees for graphs which \dots'': \textbf{are themselves trees} (the only spanning tree of a tree is itself).
+\item How many DFS numberings of $K_n$? Every vertex is adjacent to every other, so any order of the $n$ vertices is a possible DFS order: $\mathbf{n!}$.
+\end{itemize}
+\end{exam}
+
+\subsection{BFS and DFS}
+
+\begin{center}
+\begin{tikzpicture}
+\node[v] (a) at (0,0) {a}; \node[v] (b) at (1.6,1) {b}; \node[v] (c) at (1.6,-1) {c};
+\node[v] (d) at (3.2,2) {d}; \node[v] (e) at (3.6,0.6) {e}; \node[v] (f) at (3.6,-0.8) {f}; \node[v] (g) at (3.2,-2) {g};
+\draw[e] (a)--(b) (a)--(c) (b)--(d) (b)--(e) (c)--(f) (c)--(g) (d)--(e) (e)--(f) (f)--(g);
+\node at (1.8,-2.8) {Graph $H$ (9 edges)};
+\end{tikzpicture}
+\end{center}
+Adjacency lists in alphabetical order: a: b, c. \ b: a, d, e. \ c: a, f, g. \ d: b, e. \ e: b, d, f. \ f: c, e, g. \ g: c, f.
+
+\textbf{BFS (breadth-first search)} uses a \textbf{queue}. Visit the root. Then visit all its unvisited neighbours (level 1), then all unvisited neighbours of those in the order they joined the queue (level 2), and so on. Each newly found vertex hangs from the vertex that discovered it.
+
+\begin{ex}[: BFS on $H$ from a]
+Queue: [a]. Take a: discover b, c (tree edges ab, ac). Take b: discover d, e (bd, be). Take c: discover f, g (cf, cg). Take d, e, f, g: nothing new.\\
+Visit order a, b, c, d, e, f, g. Tree: ab, ac, bd, be, cf, cg. Levels: 0: a; 1: b, c; 2: d, e, f, g.\\
+BFS levels = the fewest edges from the root. BFS trees are short and wide.
+\end{ex}
+
+\textbf{DFS (depth-first search)} uses a \textbf{stack} (or recursion). From the current vertex move to its first unvisited neighbour, and keep going deeper. When stuck, \textbf{back up one vertex} and try that vertex's next unvisited neighbour.
+
+\begin{ex}[: DFS on $H$ from a]
+a $\to$ b (first unvisited) $\to$ d $\to$ e (d's neighbours: b visited, e new) $\to$ f (e: b, d visited, f new) $\to$ c (f's first neighbour) $\to$ g (c: a, f visited, g new). At g everything is visited; back up g, c, f, e, d, b, a, checking each for unvisited neighbours: none.\\
+Visit order (DFS numbering): a 1, b 2, d 3, e 4, f 5, c 6, g 7.\\
+Tree: ab, bd, de, ef, fc, cg (a path). The other edges ac, be, fg are \textbf{back edges}: each joins a vertex to one of its ancestors. In an undirected DFS every non-tree edge is a back edge.
+\end{ex}
+
+\begin{trap}
+Follow the stated order exactly. In DFS, when you back up, check each vertex on the way back for unvisited neighbours; do not jump straight to the root.
+\end{trap}
+
+\begin{exam}[: 2022 Part B Q4, BFS and DFS trees of $K_n$ and $Q_n$]
+\begin{itemize}
+\item $K_n$: \textbf{DFS tree is a path} (a Hamilton path): from each vertex the next vertex is always new. \textbf{BFS tree is a star} $K_{1,n-1}$: the root discovers every vertex at once.
+\item $Q_n$: \textbf{BFS} from $00\dots0$ puts the strings with exactly $k$ ones at level $k$: height $n$, with $\binom nk$ vertices at level $k$. \textbf{DFS} goes deep: on $Q_3$ in lexicographic order it visits 000, 001, 011, 010, 110, 100, 101, 111, a path through all 8 vertices (a Gray code). DFS trees of $Q_n$ are long and thin.
+\item \textbf{Ordering vertices}: the order in which BFS (or DFS) first visits the vertices is a numbering of the vertices; DFS order is used to orient edges (Chapter \ref{sec:conn}), to find bridges, and (finishing order) for topological sorting.
+\end{itemize}
+\end{exam}
+
+\subsection{Minimum spanning trees}
+
+\begin{defn}
+In a connected weighted graph, a \textbf{minimum spanning tree (MST)} is a spanning tree with the smallest possible total weight.
+\end{defn}
+
+\textbf{Cut property (why greedy works).} Split the vertices into two non-empty groups. The cheapest edge crossing between the groups belongs to some MST. (If an MST avoided it, adding it creates a circuit that crosses the split at least twice; swapping out the other crossing edge does not increase the weight.)
+
+\begin{notebook}[: Kruskal and Prim]
+\textbf{Kruskal.} Sort all edges by weight. Take them cheapest first; \textbf{add} an edge unless it makes a circuit with the edges already chosen (then \textbf{skip}, and write why). Stop at $n-1$ edges. Pieces may be scattered and join up later.\\
+\textbf{Prim.} Start at a vertex (or with the cheapest edge). Repeatedly add the cheapest edge with \textbf{exactly one end} in the current tree. The tree is always one piece. Stop at $n-1$ edges.\\
+Write-up: edges in the order chosen, weights, every skip with its reason, the total weight.
+\end{notebook}
+
+\begin{ex}[: Kruskal on $W$ (Chapter \ref{sec:sp}); 6 vertices, so 5 edges]
+\begin{center}
+\begin{tabular}{lcl}
+\toprule
+Edge & Weight & Decision\\
+\midrule
+DE & 1 & add\\
+BC & 2 & add\\
+EF & 2 & add\\
+AC & 3 & add\\
+DF & 3 & skip: D--E--F already joins D and F\\
+AB & 4 & skip: A--C--B already joins A and B\\
+BD & 5 & add: joins $\{A,B,C\}$ to $\{D,E,F\}$. 5 edges, stop.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Total $1+2+2+3+5=13$.
+\end{ex}
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.25]
+\node[v] (A) at (0,1) {A}; \node[v] (B) at (1.8,2) {B}; \node[v] (C) at (1.8,0) {C};
+\node[v] (D) at (3.8,2) {D}; \node[v] (E) at (3.8,0) {E}; \node[v] (F) at (5.6,1) {F};
+\draw[xe] (A)--node[w]{4}(B) (C)--node[w,pos=0.3]{7}(D) (C)--node[w]{6}(E) (D)--node[w]{3}(F);
+\draw[h] (A)--node[w]{3}(C) (B)--node[w]{2}(C) (B)--node[w]{5}(D) (D)--node[w]{1}(E) (E)--node[w]{2}(F);
+\node at (2.8,-0.8) {MST of $W$ (thick), weight 13};
+\end{tikzpicture}
+\end{center}
+
+\begin{ex}[: Prim on $W$, starting with DE]
+Tree $\{D,E\}$: leaving edges EF 2, DF 3, DB 5, EC 6, DC 7 $\Rightarrow$ EF.\\
+Tree $\{D,E,F\}$: DB 5, EC 6, DC 7 (DF now has both ends inside) $\Rightarrow$ DB.\\
+Tree $\{B,D,E,F\}$: BC 2, BA 4, EC 6, DC 7 $\Rightarrow$ BC. Tree $\{B,C,D,E,F\}$: CA 3, BA 4 $\Rightarrow$ CA. Total 13, same tree.
+\end{ex}
+
+\begin{trap}
+Prim cannot take BC (weight 2) at step 2: neither B nor C is in the tree yet. Only Kruskal takes far-away edges.
+\end{trap}
+
+\subsection{How many MSTs? Second-best MST}
+
+If all weights are distinct, the MST is unique. With ties, there may be several MSTs of the same total. To count them (2021, 4 marks): run Kruskal; whenever several equal-weight edges compete, count how many ways you can choose among them without forming a circuit, and multiply over the groups. Example: a 4-cycle with all weights 1 has 4 MSTs (leave out any one edge).
+
+Related counts: $C_n$ has $n$ spanning trees; $K_n$ has $n^{n-2}$ (Cayley's formula).
+
+\textbf{Second-best MST (2023, 3 marks).} Compute an MST $T$. For every non-tree edge $e=uv$: add $e$ to $T$ (creating one circuit) and remove the heaviest \emph{other} edge on the circuit, i.e.\ the heaviest edge on the $T$-path from $u$ to $v$. Among all these swaps take the one with the smallest total. That tree is a second-best spanning tree. (Time $O(nm)$ by finding each path with BFS/DFS in $T$.)
+
+\begin{practice}
+\begin{enumerate}
+\item A connected graph has 10 vertices and 15 edges. How many chords does any spanning tree have?
+\item BFS tree of $K_5$ from vertex 1?
+\item Which edges of $W$ are in every MST? (Weights are not all distinct.)
+\end{enumerate}
+\sol 1) $15-9=6$. 2) A star: 1 joined to 2, 3, 4, 5. 3) All five: DE, BC, EF, AC, BD. The ties never compete: both weight-2 edges are taken, and DF (weight 3) closes a circuit whichever order the 3s are taken in. BD is the unique cheapest edge between $\{A,B,C\}$ and $\{D,E,F\}$. So the MST of $W$ is unique.
+\end{practice}
+
+\newpage

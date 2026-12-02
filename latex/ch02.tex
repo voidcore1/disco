@@ -1,0 +1,148 @@
+\section{Connectivity}\label{sec:conn}
+
+\begin{idea}
+Connectivity answers ``can I get from here to there?'' and ``what breaks if one road (or one junction) is closed?''. In the last two papers this chapter, together with modelling, was worth about 18\% of the marks: counting objects in a picture (2024, 10 marks) and one-way streets (2023, 10 marks).
+\end{idea}
+
+\subsection{Walks, paths, circuits}
+
+\begin{defn}
+A \textbf{path} of length $k$ from $u$ to $v$ (Rosen's word; many books say \emph{walk}) is a sequence of $k$ edges $e_1,\dots,e_k$ such that $e_1$ starts at $u$, each edge starts where the previous one ended, and $e_k$ ends at $v$.
+\begin{itemize}
+\item It is \textbf{simple} if no edge is repeated.
+\item It is a \textbf{circuit} (or cycle) if it starts and ends at the same vertex and has length $\ge1$.
+\end{itemize}
+\end{defn}
+
+\begin{defn}
+An undirected graph is \textbf{connected} if there is a path between every pair of distinct vertices. A \textbf{connected component} is a maximal connected subgraph: a set of vertices that can all reach each other, together with their edges, such that no other vertex can be reached from them.
+\end{defn}
+
+Every vertex lies in exactly one component. An isolated vertex is a component on its own. ``Find the components'' (2023, 1.5 marks) means: list the vertex sets.
+
+\begin{trap}
+2023 asked: ``A connected component of a graph is a \underline{\hspace{2cm}}.'' Answer: a \emph{maximal} connected subgraph. The word \emph{maximal} matters: a connected piece of a component is not a component.
+\end{trap}
+
+\subsection{Cut vertices and cut edges}
+
+\begin{defn}
+A \textbf{cut vertex} (articulation point) is a vertex whose removal, together with its edges, increases the number of components.
+A \textbf{cut edge} or \textbf{bridge} is an edge whose removal increases the number of components.
+\end{defn}
+
+\begin{center}
+\begin{tikzpicture}
+\node[v] (a) at (0,1) {a}; \node[v] (b) at (0,-1) {b}; \node[v] (c) at (1.5,0) {c};
+\node[v] (d) at (3.5,0) {d}; \node[v] (e) at (5,1) {e}; \node[v] (f) at (5,-1) {f};
+\draw[e] (a)--(b)--(c)--(a) (d)--(e)--(f)--(d); \draw[h] (c)--(d);
+\node[anchor=west,align=left] at (6,0) {$cd$ is the only bridge.\\ $c$ and $d$ are the cut vertices.\\ Every other edge lies on a triangle.};
+\end{tikzpicture}
+\end{center}
+
+\begin{thm}
+An edge is a bridge $\iff$ it lies on no circuit.
+\end{thm}
+
+\textbf{Why.} If $uv$ lies on a circuit, delete it: you can still get from $u$ to $v$ the long way round the circuit, so nothing gets disconnected. Conversely, if deleting $uv$ leaves $u$ and $v$ still connected by some path, that path plus $uv$ is a circuit containing $uv$.
+
+\begin{exam}
+2024 Part A Q6c: ``Does $G_5$ have a cut edge? If yes write it and justify; otherwise why not?'' Full answer: either ``Yes, $xy$: removing it separates $\{\dots\}$ from $\{\dots\}$'', or ``No: every edge lies on a cycle, (name the cycles), so removing any one edge leaves its endpoints connected.''
+\end{exam}
+
+\subsection{Directed graphs: strong and weak connectivity}
+
+\begin{defn}
+A digraph is \textbf{strongly connected} if for every two vertices $u,v$ there is a directed path from $u$ to $v$ \emph{and} one from $v$ to $u$. It is \textbf{weakly connected} if it is connected when you ignore directions.
+The \textbf{strongly connected components} (SCCs) are the maximal strongly connected subgraphs.
+\end{defn}
+
+\begin{center}
+\begin{tikzpicture}
+\node[v] (a) at (0,1.2) {a}; \node[v] (b) at (1.8,1.2) {b}; \node[v] (c) at (0.9,0) {c};
+\node[v] (d) at (3.3,0) {d}; \node[v] (e) at (5,0) {e};
+\draw[d] (a)--(b); \draw[d] (b)--(c); \draw[d] (c)--(a); \draw[d] (c)--(d);
+\draw[d] (d) to[bend left=20] (e); \draw[d] (e) to[bend left=20] (d);
+\node[anchor=west,align=left] at (6,0.6) {SCCs: $\{a,b,c\}$ and $\{d,e\}$.\\ Weakly connected, not strongly:\\ from $d$ you can never return to $c$.};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Finding SCCs by hand.} Pick a vertex $v$. Find $\mathrm{Out}(v)$ = everything $v$ can reach, and $\mathrm{In}(v)$ = everything that can reach $v$. The SCC of $v$ is $\mathrm{Out}(v)\cap\mathrm{In}(v)$. Repeat with a vertex not yet placed. At the end check that every vertex is in exactly one SCC.
+
+\subsection{An edge count that forces connectivity}
+
+\begin{proofbox}[: more than $(n-1)(n-2)/2$ edges $\Rightarrow$ connected (2021 Part B, 5 marks)]
+\textbf{Claim.} A simple graph with $n$ vertices and more than $\frac{(n-1)(n-2)}2$ edges is connected.\\
+\textbf{Proof (by contradiction).} Suppose $G$ is not connected. Let $S$ be the vertex set of one component, $|S|=k$ with $1\le k\le n-1$, and $T$ the other $n-k$ vertices. No edge joins $S$ to $T$, so at least $k(n-k)$ of the $\binom n2$ possible edges are missing. Now
+\[k(n-k)-(n-1) = (k-1)(n-k-1)\ \ge\ 0,\]
+so $k(n-k)\ge n-1$ and
+\[|E| \le \binom n2-(n-1) = \frac{n(n-1)-2(n-1)}2=\frac{(n-1)(n-2)}2,\]
+contradicting the hypothesis. $\blacksquare$\\
+\textbf{The bound is sharp:} $K_{n-1}$ plus one isolated vertex has exactly $\frac{(n-1)(n-2)}2$ edges and is disconnected.
+\end{proofbox}
+
+The 2021 paper guided a different route: with components of sizes $n_1,\dots,n_k$ there are at most $\sum\binom{n_i}2$ edges, which is largest when one component has $n-k+1$ vertices and the rest are single vertices, giving $\binom{n-k+1}2=\frac{(n-k)(n-k+1)}2$. With $k\ge2$ components this is at most $\frac{(n-2)(n-1)}2$. Either proof earns the marks.
+
+\subsection{Modelling 1: counting objects = counting components (2024, 10 marks)}
+
+The story: a picture contains several separate shapes; design an algorithm \texttt{countObjects()} that counts them, for any number of shapes.
+
+\begin{notebook}[: counting objects]
+\textbf{Model.} Each black pixel (or each line segment / corner point of a shape) is a vertex. Two vertices are joined if they touch (state the rule: the 4 or 8 neighbouring pixels, or ``segments sharing an endpoint''). Each separate object is exactly one \textbf{connected component}, so
+\[\text{number of objects} = \text{number of connected components}.\]
+\textbf{Algorithm.}
+\begin{verbatim}
+int countObjects(G):
+    count = 0
+    mark every vertex unvisited
+    for each vertex v:
+        if v is unvisited:
+            count = count + 1
+            BFS(v)            # or DFS: marks the whole component of v
+    return count
+
+BFS(s): queue Q = [s]; mark s visited
+        while Q not empty:
+            u = Q.pop_front()
+            for each neighbour w of u:
+                if w unvisited: mark w visited; Q.push_back(w)
+\end{verbatim}
+\textbf{Why it is correct.} BFS from $s$ visits exactly the vertices reachable from $s$, i.e.\ $s$'s component. The counter increases once per component, at the first vertex of that component met by the loop.\\
+\textbf{Efficiency.} Each vertex is queued once and each edge examined twice: $O(n+m)$, linear, so it scales to any number of objects.
+\end{notebook}
+
+\subsection{Modelling 2: one-way streets = strong orientation (2023, 10 marks)}
+
+The story: make every street of a town one-way so that you can still drive from anywhere to anywhere.
+
+\textbf{Model.} Junctions are vertices, streets are edges. Choosing a direction for every edge is an \textbf{orientation}. We need an orientation that is strongly connected.
+
+\begin{thm}[(Robbins, 1939)]
+A connected graph has a strongly connected orientation $\iff$ it has no bridge.
+\end{thm}
+
+\textbf{Why a bridge kills it.} A bridge is the only link between its two sides. Once it is made one-way, one side can never reach the other.
+
+\begin{notebook}[: one-way streets]
+\begin{enumerate}
+\item Check the graph is connected and has no bridge (every edge on a cycle). If there is a bridge, \textbf{the approach fails}: that street must stay two-way (or the town is disconnected).
+\item Run DFS from any vertex, numbering vertices in the order visited.
+\item Direct every \textbf{tree edge} from parent to child (away from the root, increasing DFS number).
+\item Direct every other edge (\textbf{back edge}) from the later-visited vertex to the earlier one (descendant up to ancestor).
+\item Result: the root reaches everyone along tree edges; everyone climbs back to the root using back edges (possible because no edge is a bridge). So it is strongly connected.
+\end{enumerate}
+\textbf{Fails when:} the graph is disconnected, or has a bridge (e.g.\ a dead-end street, which is a pendant edge).
+\end{notebook}
+
+\begin{practice}
+\begin{enumerate}
+\item A simple graph has 8 vertices and 22 edges. Must it be connected?
+\item What is the largest number of edges a disconnected simple graph on 10 vertices can have?
+\item Can the graph in the bridge figure above be made one-way and strongly connected?
+\item In a tree, which edges are bridges?
+\end{enumerate}
+\sol
+1) $\frac{7\cdot6}2=21<22$: yes. 2) $\binom92=36$ ($K_9$ plus an isolated vertex). 3) No, $cd$ is a bridge. 4) All of them (a tree has no cycles).
+\end{practice}
+
+\newpage
