@@ -194,25 +194,70 @@ ol.steps li,ul li{margin:4px 0}
 
 <!-- ============ 2 ============ -->
 <h2 id="g2">2. Matrices &amp; isomorphism <span class="tag">~6%</span></h2>
-<h3>Three ways to store a graph</h3>
-<ul>
-<li><b>Adjacency list</b>: for each vertex, list its neighbours.</li>
-<li><b>Adjacency matrix</b> A: an n × n table, A[i][j] = number of edges from vertex i to vertex j. For a simple undirected graph it is 0/1, <b>symmetric</b>, with 0s on the diagonal. Row sum = degree.</li>
-<li><b>Incidence matrix</b>: rows = vertices, columns = edges, entry 1 if the vertex is an end of the edge. Every column has two 1s (a loop column has one).</li>
-</ul>
-<p>For the graph in §1 (order a b c d e f), row a of A is <code>0 1 0 1 0 0</code> (a is adjacent to b and d).</p>
+<p><b>Why this section exists:</b> a picture of a graph is just one drawing. This section answers two questions: how do you write a graph down as a table (so a computer, or an exam question, can use it), and how do you tell whether two different-looking drawings are secretly the same graph?</p>
+<p><b>What the exam asks</b> (from the past papers): "is G isomorphic to H?" (2018, 5 marks), "how many non-isomorphic graphs with 6 vertices and 4 edges?" (2023), "draw all non-isomorphic subgraphs with 4 vertices and 2 edges" (2024), "what is the incidence matrix times its transpose?" (2024), "count paths of length 1 to 4 from V1 to V1" (2023, 3 marks). All five are covered below.</p>
 
-<h3>Isomorphism: "the same graph, drawn differently"</h3>
-<p>G and H are <b>isomorphic</b> if you can rename G's vertices to H's vertices (a one-to-one correspondence f) so that u, v adjacent in G ⇔ f(u), f(v) adjacent in H. The picture can look completely different.</p>
-<p><b>To prove NOT isomorphic</b>, find one property (an <b>invariant</b>) that differs:</p>
-<ul><li>number of vertices, number of edges</li><li>degree sequence</li><li>number of cycles of a given length (e.g. triangles); whether it is bipartite; connected or not</li><li>degrees of neighbours (e.g. "in G the degree-3 vertex is next to two degree-1 vertices; in H it is not")</li></ul>
-<p><b>To prove isomorphic</b>, write the correspondence f explicitly (a → 1, b → 3, …) and check that every edge maps to an edge. Equal invariants alone never prove isomorphism.</p>
-<div class="box trap"><b class="h">Trap</b><p>Same degree sequence does not mean isomorphic. Example: C₆ and two separate triangles both have six vertices of degree 2. One is connected, the other is not.</p></div>
+<h3>The adjacency matrix: a graph as a table</h3>
+<div class="figs"><figure><div class="g" data-g='{"n":{"a":[20,20],"b":[120,20],"c":[70,95],"d":[170,95]},"e":[["a","b"],["a","c"],["b","c"],["c","d"]]}'></div><figcaption>A triangle a, b, c with d hanging off c.</figcaption></figure>
+<div class="tw" style="align-self:center"><table><tr><th></th><th class="m">a</th><th class="m">b</th><th class="m">c</th><th class="m">d</th><th>row sum</th></tr>
+<tr><th class="m">a</th><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">0</td><td>2 = deg a</td></tr>
+<tr><th class="m">b</th><td class="m">1</td><td class="m">0</td><td class="m">1</td><td class="m">0</td><td>2</td></tr>
+<tr><th class="m">c</th><td class="m">1</td><td class="m">1</td><td class="m">0</td><td class="m">1</td><td>3</td></tr>
+<tr><th class="m">d</th><td class="m">0</td><td class="m">0</td><td class="m">1</td><td class="m">0</td><td>1</td></tr></table></div></div>
+<p>Make a table with one row and one column per vertex. Put a <b>1</b> where the row vertex and column vertex are joined, <b>0</b> otherwise. That's the <b>adjacency matrix</b> A.</p>
+<p>Three things you can read off it straight away:</p>
+<ul><li><b>Symmetric</b> (mirror image across the diagonal): if a is joined to b, then b is joined to a. True for every undirected graph. A digraph's matrix usually isn't symmetric: row = "from", column = "to".</li><li><b>Zeros on the diagonal</b>: no loops. A loop at v puts a 1 at (v, v). A multigraph puts the number of edges in the cell.</li><li><b>Row sum = degree.</b> Each 1 in row c is one edge at c.</li></ul>
+<p>An <b>adjacency list</b> is the same information written as "a: b, c. b: a, c. c: a, b, d. d: c."</p>
 
-<h3>Counting walks with Aʳ</h3>
-<p>A <b>walk</b> of length r is a sequence of r edges, each starting where the last ended (vertices may repeat). <b>Fact: the (i, j) entry of Aʳ is the number of walks of length r from i to j.</b> Number of triangles in a simple graph = trace(A³) / 6 (each triangle is counted from each of its 3 vertices in 2 directions).</p>
+<h3>The incidence matrix</h3>
+<p>Rows = vertices, columns = <b>edges</b>. Put a 1 where the vertex is an end of the edge. With edges e₁ = ab, e₂ = ac, e₃ = bc, e₄ = cd:</p>
+<div class="tw"><table><tr><th></th><th class="m">e₁ ab</th><th class="m">e₂ ac</th><th class="m">e₃ bc</th><th class="m">e₄ cd</th></tr>
+<tr><th class="m">a</th><td class="m">1</td><td class="m">1</td><td class="m">0</td><td class="m">0</td></tr>
+<tr><th class="m">b</th><td class="m">1</td><td class="m">0</td><td class="m">1</td><td class="m">0</td></tr>
+<tr><th class="m">c</th><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">1</td></tr>
+<tr><th class="m">d</th><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">1</td></tr></table></div>
+<p>Every column has exactly two 1s, because every edge has two ends.</p>
+<div class="box exam"><b class="h">2024 Part A, 1 mark: incidence matrix M times its transpose</b><p>Entry (i, j) of M·Mᵀ multiplies row i by row j and adds up. That counts the edges that touch <b>both</b> i and j.</p><ul><li>When i = j: edges touching i, which is <b>deg(i)</b>.</li><li>When i ≠ j: edges joining i to j, which is the <b>adjacency entry</b>.</li></ul><p>One-sentence answer: <b>M·Mᵀ has the vertex degrees on the diagonal and the adjacency matrix off the diagonal</b> (M·Mᵀ = D + A).</p></div>
 
-<details><summary>Self-check §2</summary><p>G has degree sequence 3,3,2,2,2 and contains a triangle; H has the same degree sequence and no triangle. Isomorphic? <b>Answer:</b> No: the number of triangles is an invariant and differs.</p></details>
+<h3>Counting walks with A²,  A³, …</h3>
+<p>A <b>walk</b> of length r is r edges in a row, each starting where the last one ended. Vertices and edges may repeat.</p>
+<div class="box"><b class="h">The fact</b><p>The (i, j) entry of <b>Aʳ</b> = the number of walks of length r from i to j.</p></div>
+<p><b>Why, for r = 2:</b> a 2-step walk from i to j goes i → k → j for some middle vertex k. Row i times column j of A adds up A[i][k]·A[k][j] over all k, and each term is 1 exactly when both steps exist. So A²[i][j] counts the possible middle stops, i.e. the common neighbours of i and j.</p>
+<p>In the graph above: A²[a][d] = 1 (only a → c → d). A²[a][a] = 2 = deg a (a → b → a and a → c → a). <b>The diagonal of A² is always the degrees.</b></p>
+<p>Exam method (2023: "number of paths of length 1, 2, 3, 4 from V1 to V1"): write A, multiply to get A², A³, A⁴, and read the one entry. For a small graph you can also list the walks by hand, but multiplying is safer. Number of triangles = (sum of the diagonal of A³) / 6, because each triangle is a closed 3-step walk counted from 3 starting points in 2 directions.</p>
+<p><b>Boolean product</b> (2021): same as matrix multiplication with 0/1 entries, but "add" means OR (1 if any term is 1) and "multiply" means AND. It answers "is there at least one walk?" rather than "how many?".</p>
+
+<h3>Isomorphism: same graph, different drawing</h3>
+<p>Think of a graph as a list of who is connected to whom. The drawing (where the dots sit, whether lines cross) is not part of the graph. Two graphs are <b>isomorphic</b> if you can <b>rename</b> the vertices of one to get exactly the other's connections.</p>
+<div class="figs">
+<figure><div class="g" data-g='{"n":{"a":[20,20],"b":[110,20],"c":[110,110],"d":[20,110]},"e":[["a","b"],["b","c"],["c","d"],["d","a"]]}'></div><figcaption>G: a square a–b–c–d–a.</figcaption></figure>
+<figure><div class="g" data-g='{"n":{"1":[20,20],"2":[110,20],"3":[110,110],"4":[20,110]},"e":[["1","3"],["3","2"],["2","4"],["4","1"]]}'></div><figcaption>H: looks like an X with two sides. It's also a 4-cycle: 1–3–2–4–1.</figcaption></figure></div>
+<p>Rename a → 1, b → 3, c → 2, d → 4. G's edges ab, bc, cd, da become 13, 32, 24, 41, which are exactly H's edges. So G ≅ H. The renaming is called an <b>isomorphism</b>. It must be one-to-one (each vertex gets a different new name).</p>
+
+<h3>How to decide in the exam</h3>
+<ol class="steps">
+<li><b>Count vertices and edges.</b> Different, so not isomorphic. Done.</li>
+<li><b>Write each graph's degree sequence</b> (degrees sorted from high to low). Different, so not isomorphic. Done.</li>
+<li><b>Look for a structural difference:</b> one has a triangle and the other doesn't; one is connected and the other isn't; one is bipartite and the other isn't; the degree-3 vertex is next to a degree-1 vertex in one graph but not in the other.</li>
+<li><b>If everything matches, try to build the renaming.</b> Match vertices with the same degree first, then match their neighbours. Write the map and check every edge.</li>
+</ol>
+<div class="box"><b class="h">What to write</b><p><b>Not isomorphic:</b> one sentence naming one property that differs. "G has a triangle (a, b, c) and H has none, so G ≇ H."<br><b>Isomorphic:</b> the map (a → 1, b → 3, …) plus "edges ab, bc, … map to 13, 32, …, all edges of H".</p></div>
+<div class="figs">
+<figure><div class="g" data-g='{"n":{"1":[60,10],"2":[110,40],"3":[110,100],"4":[60,130],"5":[10,100],"6":[10,40]},"e":[["1","2"],["2","3"],["3","4"],["4","5"],["5","6"],["6","1"]]}'></div><figcaption>C₆: every degree is 2, connected.</figcaption></figure>
+<figure><div class="g" data-g='{"n":{"a":[40,15],"b":[70,70],"c":[10,70],"d":[140,15],"e":[170,70],"f":[110,70]},"e":[["a","b"],["b","c"],["c","a"],["d","e"],["e","f"],["f","d"]]}'></div><figcaption>Two triangles: every degree is 2, not connected.</figcaption></figure></div>
+<div class="box trap"><b class="h">Trap</b><p>Matching degree sequences does <b>not</b> prove isomorphic. These two both have six vertices of degree 2, but one is connected and the other isn't. Matching properties can only fail to rule it out; only an actual renaming proves it.</p></div>
+
+<h3>Counting non-isomorphic graphs (2023: 6 vertices, 4 edges)</h3>
+<p>Method: sort the cases by how many vertices the edges actually touch. The rest are isolated.</p>
+<div class="tw"><table><tr><th>Edges touch</th><th>Possible shapes</th><th>Count</th></tr>
+<tr><td>4 vertices (+2 isolated)</td><td>4-cycle C₄; triangle with one tail (the "paw")</td><td>2</td></tr>
+<tr><td>5 vertices (+1 isolated)</td><td>star K₁,₄; path of 4 edges; "chair" (star K₁,₃ with one arm extended); triangle + separate edge</td><td>4</td></tr>
+<tr><td>6 vertices (none isolated)</td><td>path of 3 edges + separate edge; star K₁,₃ + separate edge; two paths of 2 edges</td><td>3</td></tr></table></div>
+<p>Answer: <b>9</b> (checked by computer). Why the list is complete: 4 edges can't fill all 6 vertices if there's a cycle, and every edge needs 2 vertices, so you can't touch fewer than 4.</p>
+<p><b>2024: "all non-isomorphic subgraphs of G with 4 vertices and 2 edges".</b> Two edges either share a vertex (a path a–b–c plus one more vertex) or don't (two separate edges). So there are at most 2 shapes. Draw each one that G actually contains.</p>
+
+<details><summary>Self-check §2</summary><ol><li>G has degree sequence 3, 3, 2, 2, 2 and contains a triangle. H has the same degree sequence and no triangle. Isomorphic?</li><li>For the triangle-with-tail graph above, what is A²[b][d]? What is the diagonal of A²?</li><li>A graph has 7 edges. What is the sum of the diagonal of M·Mᵀ (M = incidence matrix)?</li></ol>
+<p><b>Answers:</b> 1) No. The number of triangles is preserved by renaming and it differs. 2) b → c → d is the only 2-step walk, so 1. The diagonal is the degrees: 2, 2, 3, 1. 3) The sum of the degrees = 2 × 7 = 14.</p></details>
 
 <!-- ============ 3 ============ -->
 <h2 id="g3">3. Connectivity <span class="tag">10%, 18% in 2023-24</span></h2>
