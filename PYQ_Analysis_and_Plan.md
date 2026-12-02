@@ -76,3 +76,23 @@ If exam is 9:00 not 9:30: drop the 7:15 block.
 9. Tree from postorder + inorder; b(n) = Σ b(k)·b(n−1−k) (Catalan: 1,1,2,5,14,42,132)
 10. BFS/DFS trees of Kn (path for DFS, star for BFS) and Qn
 11. Proof skeletons: induction, strong induction, structural induction
+
+## Re-verified weightage (2 Dec, 10 PM): every question re-classified by hand
+2018 and 2022 scans read directly; 2022 has no per-question marks, so 10 each assumed. 376 marks total (2018 40, 2021 135, 2022 40, 2023 81, 2024 80).
+
+| Topic | All 5 papers | Last 2 papers (2023-24, 161M) |
+|---|---|---|
+| Colouring (vertex + edge, cliques) | 57.0 / 15.2% | 32.5 / **20.2%** |
+| Shortest paths | 51.5 / 13.7% | 15.5 / 9.6% |
+| Relations / posets / closures | 46.2 / 12.3% | 6.2 / **3.9%** (mostly 2021) |
+| Induction / recursion | 39.0 / 10.4% | 11.0 / 6.8% |
+| Connectivity + modelling | 38.5 / 10.2% | 28.5 / **17.7%** |
+| Spanning trees, BFS/DFS, MST | 38.5 / 10.2% | 18.5 / 11.5% |
+| Trees, traversals, prefix/postfix | 28.6 / 7.6% | 15.6 / 9.7% |
+| Basics / isomorphism / counting | 23.7 / 6.3% | 8.7 / 5.4% |
+| Planarity | 17.5 / 4.7% | 7.0 / 4.3% |
+| Matching | 13.2 / 3.5% | 5.2 / 3.2% |
+| Sets / logic / misc proofs | 11.2 / 3.0% | 9.2 / 5.7% |
+| Euler / Hamilton | 11.0 / 2.9% | 3.0 / 1.9% |
+
+Conclusion: the earlier table was right to within about 1.5 points per topic. Corrections: relations 12% (not 11), trees 8% (not 9), sets/logic/misc 3% (not 1). Trend: relations fell sharply in the last two papers; colouring and connectivity/modelling rose.

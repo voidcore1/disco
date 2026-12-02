@@ -201,7 +201,7 @@ ol.steps li,ul li{margin:4px 0}
 <details><summary>Self-check §2</summary><p>G has degree sequence 3,3,2,2,2 and contains a triangle; H has the same degree sequence and no triangle. Isomorphic? <b>Answer:</b> No: the number of triangles is an invariant and differs.</p></details>
 
 <!-- ============ 3 ============ -->
-<h2 id="g3">3. Connectivity <span class="tag">~11% with modelling</span></h2>
+<h2 id="g3">3. Connectivity <span class="tag">10%, 18% in 2023-24</span></h2>
 <h3>Paths and circuits</h3>
 <ul>
 <li><b>Path</b> (Rosen's word for a walk): a sequence of edges going from u to v. <b>Simple path</b>: no edge repeated.</li>
@@ -242,7 +242,7 @@ ol.steps li,ul li{margin:4px 0}
 <p><b>Answers:</b> 1) (7·6)/2 = 21, and 22 &gt; 21, so yes. 2) No, cd is a bridge.</p></details>
 
 <!-- ============ 4 ============ -->
-<h2 id="g4">4. Vertex colouring <span class="tag">16%, every paper</span></h2>
+<h2 id="g4">4. Vertex colouring <span class="tag">15%, 20% in 2023-24</span></h2>
 <p>A <b>proper colouring</b> gives every vertex a colour so that <b>adjacent vertices get different colours</b>. The <b>chromatic number</b> χ(G) is the smallest number of colours that works. A <b>colour class</b> is the set of vertices with one colour.</p>
 <p>Why it matters: colouring is the maths of <b>conflicts</b>. Vertices are things, edges say "these two cannot share", colours are the resource (time slots, rooms, registers).</p>
 
@@ -307,7 +307,7 @@ ol.steps li,ul li{margin:4px 0}
 <p><b>Answers:</b> 1) 2; 3; 3. 2) χ ≥ 10/3, so χ ≥ 4. 3) Triangles ABC and DEF need 3 each; colour A1 B2 C3 D1 E2 F3: works (C–D is 3–1). Answer 3.</p></details>
 
 <!-- ============ 5 ============ -->
-<h2 id="g5">5. Shortest paths <span class="tag">13%, every paper</span></h2>
+<h2 id="g5">5. Shortest paths <span class="tag">14%, every paper</span></h2>
 <p>In a <b>weighted graph</b> every edge has a number (its <b>weight</b>: distance, time, cost). The <b>length</b> of a path is the sum of its weights. We want the shortest path from a start vertex s to every other vertex.</p>
 <div class="figs"><figure><div class="g" data-g='{"n":{"A":[30,90],"B":[140,25],"C":[140,155],"D":[260,25],"E":[260,155],"F":[370,90]},"e":[["A","B",4],["A","C",3],["B","C",2],["B","D",5],["C","D",7],["C","E",6],["D","E",1],["D","F",3],["E","F",2]]}'></div><figcaption>Graph W. Used for Dijkstra here and for Kruskal/Prim in §7.</figcaption></figure></div>
 
@@ -373,7 +373,7 @@ ol.steps li,ul li{margin:4px 0}
 <details><summary>Self-check §5</summary><p>In W, change the weight of A–C to 1. What is the new distance from A to F, and the path?</p><p><b>Answer:</b> C = 1, E = 1+6 = 7, F = 7+2 = 9. Path A–C–E–F, 9. (B becomes 1+2 = 3; D = 8 via B or C; D+3 = 11 &gt; 9, so F stays 9.)</p></details>
 
 <!-- ============ 6 ============ -->
-<h2 id="g6">6. Trees &amp; traversals <span class="tag">9% + free marks</span></h2>
+<h2 id="g6">6. Trees &amp; traversals <span class="tag">8% + free marks</span></h2>
 <h3>What a tree is</h3>
 <p>A <b>tree</b> is a connected graph with no simple circuit. A <b>forest</b> is a graph with no circuits (each component is a tree).</p>
 <div class="box"><b class="h">Facts about a tree with n vertices</b><ul><li>It has exactly <b>n − 1 edges</b>.</li><li>Between any two vertices there is <b>exactly one</b> simple path.</li><li>Every edge is a bridge. Adding any edge creates exactly one circuit.</li><li>Any connected graph with n vertices and n − 1 edges is a tree.</li></ul></div>
@@ -440,7 +440,7 @@ b: 1, 1, 2, 5, 14, 42, 132  (Catalan numbers)</div>
 <p><b>Answers:</b> 1) 1+2 = 3, 3*4 = 12, 5+12 = 17, 17−3 = 14. 2) i = l − 1 = 14, n = 29. 3) Root A, left B, right C: A B C.</p></details>
 
 <!-- ============ 7 ============ -->
-<h2 id="g7">7. Spanning trees &amp; MST <span class="tag">11%, every paper</span></h2>
+<h2 id="g7">7. Spanning trees &amp; MST <span class="tag">10%, 12% in 2023-24</span></h2>
 <p>A <b>spanning tree</b> of a connected graph G is a subgraph that is a tree and contains <b>every</b> vertex of G. You keep all vertices and throw away edges until no circuit is left. Every connected graph has one. For n vertices it has n − 1 edges.</p>
 <div class="box"><b class="h">Branches and chords</b><p>Given a spanning tree T of G (n vertices, e edges), edges in T are <b>branches</b> (n − 1 of them) and the other edges are <b>chords</b> (e − n + 1). Adding any one chord to T creates exactly one circuit, its <b>fundamental circuit</b>.</p></div>
 
@@ -528,7 +528,7 @@ b: 1, 1, 2, 5, 14, 42, 132  (Catalan numbers)</div>
 <details><summary>Self-check §10</summary><p>χ′(K₄)?</p><p><b>Answer:</b> 3. Classes {12, 34}, {13, 24}, {14, 23}. Δ = 3 so it can't be fewer.</p></details>
 
 <!-- ============ 11 ============ -->
-<h2 id="r1">11. Relations <span class="tag">11% with §12</span></h2>
+<h2 id="r1">11. Relations <span class="tag">12% overall, only 4% in 2023-24</span></h2>
 <p>For sets A and B, the <b>Cartesian product</b> A × B is the set of all ordered pairs (a, b). A <b>relation</b> from A to B is any subset R of A × B. We write a R b when (a, b) ∈ R. A relation <b>on A</b> is a subset of A × A. That's all: a relation is just a set of pairs.</p>
 <p>Example on A = {1, 2, 3, 4}: "a divides b" is R = {(1,1),(1,2),(1,3),(1,4),(2,2),(2,4),(3,3),(4,4)}.</p>
 <h3>The four properties (relation R on A)</h3>
@@ -653,7 +653,7 @@ n(T) = 1 + n(T₁) + n(T₂) ≤ 1 + (2^(h(T₁)+1) − 1) + (2^(h(T₂)+1) − 
 <p>Every Part B question has the same shape. Answer in this order:</p>
 <ol class="steps"><li><b>Model:</b> "Vertices = …, edge between u and v when …, weight = …". Write this sentence explicitly; it carries marks.</li><li><b>Name the problem:</b> colouring / shortest path / MST / components / matching / topological sort / strong orientation.</li><li><b>Run the algorithm</b> with the full table (Dijkstra, Bellman-Ford, Kruskal) or the colour classes.</li><li><b>Justify:</b> lower bound (clique) for colouring; "no augmenting path" or perfect for matching; final check for Bellman-Ford.</li><li><b>When it fails / limits:</b> negative edges (Dijkstra), bridge (one-way streets), odd degree (Euler).</li></ol>
 <div class="box"><b class="h">Your Part B notebook, in priority order</b><ol><li>Bellman-Ford pseudocode + table</li><li>Dijkstra table + halt-time + bottleneck variants + why it fails with negative edges</li><li>Colouring models: exams/committees, register allocation, tournament (edge colouring); always give a clique lower bound</li><li>Counting components (BFS from each unvisited vertex)</li><li>Kruskal and Prim tables</li><li>Strong orientation: Robbins + DFS method</li><li>Topological sort (Kahn); augmenting paths + Hall</li><li>Tree from postorder + inorder; b(n) recurrence and values</li><li>BFS/DFS trees of Kₙ and Qₙ</li><li>Induction, strong induction and structural induction templates</li></ol></div>
-<p>Skip entirely: groups/rings/fields, sets, logic, functions (about 1% combined). If you have spare minutes at the very end, the Full Revision doc pp. 1–6 covers them briefly.</p>
+<p>Skip groups/rings/fields. Sets, logic and functions are about 3% of marks, mostly one-off proofs. The one that appeared recently (2024 Part B, 4 marks): <b>the empty set is unique.</b> Proof: suppose ∅₁ and ∅₂ are both empty. ∅₁ ⊆ ∅₂, because there is no element of ∅₁ that could fail to be in ∅₂ (vacuously true). Likewise ∅₂ ⊆ ∅₁. Two sets that are subsets of each other are equal, so ∅₁ = ∅₂. ∎</p>
 </main>
 </div>
 
