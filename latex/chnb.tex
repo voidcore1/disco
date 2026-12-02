@@ -1,0 +1,318 @@
+\section{Your complete Part B notebook}\label{sec:nb}
+Every \emph{Write in your notebook} box from the whole course, in order, in one place. On the night before (or now), copy these \textbf{by hand}, one page per chapter heading, into your notebook. Printouts are not allowed in Part B, but your own handwriting is. Leave a margin on each page to add the past-paper answer you practised for that topic. Number the pages and write a one-line index on the first page (topic $\to$ page) so you can find anything in 10 seconds during the exam.
+\small
+\subsection*{Graphs: the basic language}
+\begin{notebook}[1: graphs and kinds of graph]
+$G=(V,E)$. Simple: no loops, no multiple edges. Multigraph: multi-edges. Pseudograph: loops too. Digraph: edge $(u,v)$ goes tail $u\to$ head $v$. Always write ``assume $G$ simple, undirected'' if not stated.
+\end{notebook}
+\begin{notebook}[2: degree]
+$\sum\deg(v)=2|E|$ (loop counts 2). Number of odd-degree vertices is even. Digraph: $\sum\deg^-=\sum\deg^+=|E|$. $k$-regular on $n$ vertices: $|E|=kn/2$, so $kn$ must be even (no 3-regular graph on 11 vertices).
+\end{notebook}
+\begin{notebook}[3: special graphs]
+$K_n$: $n$ v, $\frac{n(n-1)}2$ e, deg $n-1$. \ $C_n$: $n$ v, $n$ e, deg 2. \ $W_n$: $n+1$ v, $2n$ e, hub $n$, rim 3. \ $Q_n$: $2^n$ v, $n2^{n-1}$ e, deg $n$. \ $K_{m,n}$: $m+n$ v, $mn$ e, degrees $n$ and $m$.
+\end{notebook}
+\begin{notebook}[4: bipartite]
+Bipartite $\iff$ no odd cycle. Test: 2-colour outward from any vertex; a same-colour edge means no. Show yes: write $X$, $Y$. Show no: name an odd cycle. $C_n$ bipartite iff $n$ even; $Q_n$ yes (even/odd number of 1s); trees yes.\\ $|E|\le n^2/4$: sides $a,n-a$; $|E|\le a(n-a)$; $\frac{n^2}4-a(n-a)=(a-\frac n2)^2\ge0$.
+\end{notebook}
+\begin{notebook}[5: subgraphs and sequences]
+$|E(\overline G)|=\binom n2-|E(G)|$. Induced subgraph keeps all edges inside $W$. Havel--Hakimi: delete largest $d$, subtract 1 from the next $d$, re-sort, repeat; graphic iff all zeros. Not graphic if: odd sum, a degree $\ge n$, two of degree $n-1$ with one of degree 0.
+\end{notebook}
+\begin{notebook}[6: matrices]
+Adjacency $A$: $A_{ij}$ = edges $i$--$j$; symmetric if undirected; row sum = degree. Incidence $M$ ($n\times m$): each column has two 1s. $MM^T=D+A$ (degrees on the diagonal, adjacency off it). Boolean product: OR of ANDs; $A\odot I=I\odot A=A$.
+\end{notebook}
+\begin{notebook}[7: walks]
+$(A^r)_{ij}$ = number of walks of length $r$ from $i$ to $j$. Diagonal of $A^2$ = degrees. Triangles $=\mathrm{tr}(A^3)/6$. To get row $i$ of $A^{k+1}$: (row $i$ of $A^k$) $\times A$.
+\end{notebook}
+\begin{notebook}[8: isomorphism]
+Test in order: $|V|$, $|E|$, degree sequence, triangles / cycles, connected, bipartite, neighbours' degrees. Not iso: name ONE differing invariant. Iso: write $f$ and map every edge. Equal invariants never prove iso.\\ Count non-iso graphs: split by number of vertices the edges touch. 6 v, 4 e: $2+4+3=9$. Subgraphs with 4 v, 2 e: two shapes (path of 2 edges + vertex; two disjoint edges).
+\end{notebook}
+\subsection*{Connectivity}
+\begin{notebook}[9: paths and components]
+Path (walk): consecutive edges; simple: no repeated edge; circuit: closed. Connected: path between every pair. Component = MAXIMAL connected subgraph; each vertex in exactly one.
+\end{notebook}
+\begin{notebook}[10: cut edges]
+Cut vertex / bridge: removal increases the number of components. Edge is a bridge $\iff$ it lies on no cycle. Answer: ``Yes, $xy$: removing it separates $\{..\}$ from $\{..\}$'' or ``No: every edge lies on a cycle (list them)''.
+\end{notebook}
+\begin{notebook}[11: strong connectivity]
+Strong: directed path both ways for every pair. Weak: connected ignoring arrows. SCC of $v$ = Out$(v)\cap$In$(v)$; repeat for unplaced vertices; each vertex in exactly one SCC.
+\end{notebook}
+\begin{notebook}[12: edge-count proof]
+$>(n-1)(n-2)/2$ edges $\Rightarrow$ connected. If not: component of size $k$, $1\le k\le n-1$; $\ge k(n-k)$ edges missing; $k(n-k)-(n-1)=(k-1)(n-k-1)\ge0$; so $|E|\le\binom n2-(n-1)=\frac{(n-1)(n-2)}2$. Sharp: $K_{n-1}$ + isolated vertex.
+\end{notebook}
+\begin{notebook}[13: counting objects]
+\textbf{Model.} Each black pixel (or each line segment / corner point of a shape) is a vertex. Two vertices are joined if they touch (state the rule: the 4 or 8 neighbouring pixels, or ``segments sharing an endpoint''). Each separate object is exactly one \textbf{connected component}, so
+\[\text{number of objects} = \text{number of connected components}.\]
+\textbf{Algorithm.}
+\begin{verbatim}
+int countObjects(G):
+    count = 0
+    mark every vertex unvisited
+    for each vertex v:
+        if v is unvisited:
+            count = count + 1
+            BFS(v)            # or DFS: marks the whole component of v
+    return count
+
+BFS(s): queue Q = [s]; mark s visited
+        while Q not empty:
+            u = Q.pop_front()
+            for each neighbour w of u:
+                if w unvisited: mark w visited; Q.push_back(w)
+\end{verbatim}
+\textbf{Why it is correct.} BFS from $s$ visits exactly the vertices reachable from $s$, i.e.\ $s$'s component. The counter increases once per component, at the first vertex of that component met by the loop.\\
+\textbf{Efficiency.} Each vertex is queued once and each edge examined twice: $O(n+m)$, linear, so it scales to any number of objects.
+\end{notebook}
+\begin{notebook}[14: one-way streets]
+\begin{enumerate}
+\item Check the graph is connected and has no bridge (every edge on a cycle). If there is a bridge, \textbf{the approach fails}: that street must stay two-way (or the town is disconnected).
+\item Run DFS from any vertex, numbering vertices in the order visited.
+\item Direct every \textbf{tree edge} from parent to child (away from the root, increasing DFS number).
+\item Direct every other edge (\textbf{back edge}) from the later-visited vertex to the earlier one (descendant up to ancestor).
+\item Result: the root reaches everyone along tree edges; everyone climbs back to the root using back edges (possible because no edge is a bridge). So it is strongly connected.
+\end{enumerate}
+\textbf{Fails when:} the graph is disconnected, or has a bridge (e.g.\ a dead-end street, which is a pendant edge).
+\end{notebook}
+\subsection*{Vertex colouring}
+\begin{notebook}[15: colouring words]
+Proper colouring: adjacent $\Rightarrow$ different colours. $\chi(G)$ = least number of colours. Colour class = vertices of one colour (an independent set). Map: region = vertex, shared border = edge. Planar $\Rightarrow\chi\le4$.
+\end{notebook}
+\begin{notebook}[16: the two halves]
+$\chi=k$ needs: (1) a $k$-colouring, listing every colour class; (2) a reason $k-1$ fails (clique of size $k$, odd cycle, wheel argument, $n/\alpha$).
+\end{notebook}
+\begin{notebook}[17: standard values]
+$\chi(K_n)=n$; bipartite with an edge: 2; $C_{\text{even}}$ 2, $C_{\text{odd}}$ 3; $W_{\text{even}}$ 3, $W_{\text{odd}}$ 4; no edges: 1.\\ Bipartite $\iff$ 2-colourable: colour $X$ red, $Y$ blue; conversely the colour classes are a bipartition.
+\end{notebook}
+\begin{notebook}[18: lower bounds]
+$\chi\ge\omega$ (largest clique). $\chi\ge n/\alpha$: classes are independent, each $\le\alpha$, so $n\le\chi\alpha$. Odd cycle $\Rightarrow\chi\ge3$. Maximal = can't add; maximum = largest.
+\end{notebook}
+\begin{notebook}[19: greedy]
+Order the vertices; give each the smallest colour not used by earlier neighbours. $\chi\le\Delta+1$. Degree order $d_1\ge\dots\ge d_n$: $\chi\le1+\max_i\min(d_i,i-1)$.
+\end{notebook}
+\begin{notebook}[20: wheel argument]
+Hub adjacent to all rim vertices $\Rightarrow$ rim avoids the hub's colour. Odd rim needs 3 more $\Rightarrow\chi(W_{\text{odd}})=4$ even though $\omega=3$.
+\end{notebook}
+\begin{notebook}[21: critical graphs]
+$k$-critical: $\chi=k$ and every proper subgraph has $\chi<k$. Odd cycles: 3-critical; $K_n$: $n$-critical; $W_5$: 4-critical. To draw one: smallest subgraph still needing $k$ colours.
+\end{notebook}
+\begin{notebook}[22: union and join]
+Disjoint union: $\chi=\max$. Join (all edges between): $\chi=\chi_1+\chi_2$ (e.g.\ two departments that can't meet together: slots add up).
+\end{notebook}
+\begin{notebook}[23: scheduling as colouring]
+\textbf{Model.} Vertices = exams / meetings / committees / events. Edge $uv$ if they \textbf{cannot} happen at the same time (a shared student or member). Colours = time slots. A proper colouring is a clash-free timetable; the minimum number of slots is $\chi$.\\
+\textbf{Answer format.}
+\begin{enumerate}
+\item Say what vertices and edges are.
+\item Draw the conflict graph.
+\item Give a colouring with $k$ colours (list: slot 1 = \{\dots\}, slot 2 = \{\dots\}).
+\item Give the lower bound: a clique of size $k$ (or an odd cycle / odd wheel argument).
+\item Conclude: minimum = $k$.
+\end{enumerate}
+\end{notebook}
+\begin{notebook}[24: register allocation]
+\begin{enumerate}
+\item For each variable write its live range: [line of assignment, line of last use].
+\item Build the \textbf{interference graph}: vertex per variable; edge if live ranges overlap (in class, sharing an endpoint line counts as overlap).
+\item Registers needed $=\chi$(interference graph).
+\item Lower bound: find a line where $k$ variables are live simultaneously: they form a clique $K_k$.
+\item Upper bound: colour greedily in order of start line. (Interval graphs are coloured optimally this way.)
+\end{enumerate}
+\end{notebook}
+\begin{notebook}[25: clique model (2023 B2)]
+Vertices = events; $v_iv_j$ ($i<j$) an edge iff $L_i+\dots+L_{j-1}\le s_j-s_i$. Largest clique = events that keep their times. Add dummies at 8:00 and 17:00. Fill the rest back-to-back; give a table.
+\end{notebook}
+\subsection*{Shortest paths}
+\begin{notebook}[26: Dijkstra]
+\begin{enumerate}
+\item $d(s)=0$; $d(v)=\infty$ for all other $v$. The cloud $S$ is empty.
+\item Choose the vertex $u\notin S$ with the \textbf{smallest} label. Add $u$ to $S$; $d(u)$ is now final.
+\item \textbf{Relax} every edge $u\to z$ with $z\notin S$: if $d(u)+w(u,z)<d(z)$, set $d(z)=d(u)+w(u,z)$ and $\mathrm{pred}(z)=u$.
+\item Repeat 2--3 until every vertex is in $S$ (or the target enters $S$).
+\end{enumerate}
+Write a table: one row per round, one column per vertex, plus a ``what changed'' column. Record predecessors. Time $O(n^2)$ with a simple array.
+\end{notebook}
+\begin{notebook}[27: Dijkstra variants]
+Halt time: relax with $d(u)+q(u)+w(u,z)$. Bottleneck (heaviest truck): $d(s)=\infty$, others 0; pick LARGEST label; $d(z)=\max(d(z),\min(d(u),w))$. Fewest edges: BFS. ``Stopped after $k$ rounds'': $k$ vertices finalised; report every label incl.\ $\infty$.
+\end{notebook}
+\begin{notebook}[28: negative edges]
+Example: $s\to a$ 2, $s\to b$ 3, $b\to a$ $-2$ (acyclic). Dijkstra fixes $a=2$; true $a=1$ via $b$. Reason: the correctness proof needs all weights $\ge0$; a finalised vertex is never revisited.
+\end{notebook}
+\begin{notebook}[29: Bellman--Ford]
+\begin{verbatim}
+BellmanFord(G, w, s):
+    d[s] = 0;  d[v] = infinity for all v != s
+    repeat |V| - 1 times:                 # rounds
+        for each edge (u, v) in the FIXED order:
+            if d[u] + w(u,v) < d[v]:
+                d[v] = d[u] + w(u,v);  pred[v] = u
+    for each edge (u, v):                 # final check
+        if d[u] + w(u,v) < d[v]: return "negative cycle"
+    return d, pred
+\end{verbatim}
+Table: one row per round, one column per vertex, plus the working. Within a round, use labels as soon as they change. Stop early only if a whole round changes nothing. Time $O(nm)$.
+\end{notebook}
+\subsection*{Trees}
+\begin{notebook}[30: tree facts]
+Tree: connected, no circuit. Equivalent: unique simple path between any two vertices; connected with $n-1$ edges; acyclic with $n-1$ edges; every edge a bridge. Removing an edge gives two trees with vertex counts adding to $n$.
+\end{notebook}
+\begin{notebook}[31: rooted-tree words]
+Root, parent, child, siblings, ancestors, descendants, leaf (no children), internal, subtree, level (distance from root), height (max level), $m$-ary ($\le m$ children), full ($=m$), balanced (leaves at levels $h$, $h-1$).
+\end{notebook}
+\begin{notebook}[32: m-ary counting]
+$n=mi+1$ and $n=i+\ell$; solve for the unknowns. Leaves $\le m^h$, so $h\ge\lceil\log_m\ell\rceil$. Binary: $\le2^{h+1}-1$ nodes. Full 5-ary with 401 leaves: $i=100$, $n=501$. Full balanced binary with 64 leaves: $h=6$.
+\end{notebook}
+\begin{notebook}[33: traversals]
+Pre: root, L, R. In: L, root, R. Post: L, R, root. Rosen inorder with one child: child first. Trace: walk around the outside; pre = first pass, post = last pass.
+\end{notebook}
+\begin{notebook}[34: tree from postorder + inorder]
+\begin{enumerate}
+\item The \textbf{last} vertex of postorder is the root (with preorder: the \textbf{first}).
+\item Find the root in the inorder list: everything to its left forms the left subtree, everything to its right the right subtree.
+\item Split the postorder list into the same two groups (same sizes, order kept) and repeat on each group.
+\end{enumerate}
+\end{notebook}
+\begin{notebook}[35: evaluating postfix and prefix]
+\textbf{Postfix: scan left to right with a stack.} Operand: push. Operator: pop two values; the \textbf{first popped is the right operand}, the second popped the left. Push the result.\\
+\textbf{Prefix: scan right to left with a stack.} Operand: push. Operator: pop two; the \textbf{first popped is the left operand}. Push the result.
+\end{notebook}
+\begin{notebook}[36: b(n)]
+$b(0)=1$, $b(n)=\sum_{k=0}^{n-1}b(k)b(n-1-k)$ (root, $k$ nodes left, $n-1-k$ right). Values 1, 1, 2, 5, 14, 42, 132.
+\end{notebook}
+\subsection*{Spanning trees, BFS, DFS and minimum spanning trees}
+\begin{notebook}[37: spanning trees]
+Exists iff connected; $n-1$ branches, $e-n+1$ chords; chord + tree = one circuit. Every edge is a branch of some ST: add $e$ to $T$, delete another edge of the circuit. A bridge is in every ST (never a chord); so it's in every min and max ST. DFS numberings of $K_n$: $n!$. BFS tree = DFS tree for every order iff $G$ is a tree. Min tunnels to keep 7 buildings connected: 6.
+\end{notebook}
+\begin{notebook}[38: BFS and DFS]
+BFS: queue, level by level, new vertex hangs from its discoverer; levels = fewest edges. DFS: stack, go deep, back up ONE vertex at a time; numbering = visit order; non-tree edges are back edges. $K_n$: DFS path, BFS star. $Q_n$: BFS level $k$ = strings with $k$ ones.
+\end{notebook}
+\begin{notebook}[39: Kruskal and Prim]
+\textbf{Kruskal.} Sort all edges by weight. Take them cheapest first; \textbf{add} an edge unless it makes a circuit with the edges already chosen (then \textbf{skip}, and write why). Stop at $n-1$ edges. Pieces may be scattered and join up later.\\
+\textbf{Prim.} Start at a vertex (or with the cheapest edge). Repeatedly add the cheapest edge with \textbf{exactly one end} in the current tree. The tree is always one piece. Stop at $n-1$ edges.\\
+Write-up: edges in the order chosen, weights, every skip with its reason, the total weight.
+\end{notebook}
+\begin{notebook}[40: counting MSTs, second-best]
+Distinct weights $\Rightarrow$ unique MST. With ties, count the non-circuit choices in each tie group and multiply. $C_n$: $n$ spanning trees; $K_n$: $n^{n-2}$. Second-best: for each chord $uv$ add it, delete the heaviest edge on the tree path $u$--$v$; best such swap.
+\end{notebook}
+\subsection*{Euler and Hamilton; planar graphs}
+\begin{notebook}[41: Euler conditions]
+Connected: Euler circuit iff all degrees even; Euler path iff exactly 2 odd (start/end there). Digraph circuit: in = out everywhere. $K_n$: circuit iff $n$ odd. $K_{m,n}$: circuit iff $m,n$ even. $Q_n$: iff $n$ even.
+\end{notebook}
+\begin{notebook}[42: finding an Euler circuit (2018, 5 marks: ``use a systematic method and express it as an algorithm'')]
+\textbf{Hierholzer's algorithm.}
+\begin{enumerate}
+\item Check every degree is even (and $G$ connected). Otherwise there is no Euler circuit.
+\item Start at any vertex $v$. Walk along unused edges, marking them used, until you return to $v$ (you cannot get stuck elsewhere because degrees are even). Call this circuit $C$.
+\item While some vertex $u$ on $C$ still has unused edges: from $u$ walk a new circuit $C'$ of unused edges back to $u$, and splice $C'$ into $C$ at $u$.
+\item Output $C$. Check: it lists exactly $|E|$ edges, none repeated.
+\end{enumerate}
+(Fleury's alternative: from the current vertex, never cross a bridge of the remaining graph unless there is no other choice.)
+\end{notebook}
+\begin{notebook}[43: Hamilton]
+No circuit if: a degree-1 vertex; a cut vertex; degree-2 vertices force edges that create a contradiction; bipartite with unequal sides (path needs sizes differing by $\le1$). Dirac ($\deg\ge n/2$) / Ore ($\deg u+\deg v\ge n$ for non-adjacent): only prove YES. $K_{m,n}$: circuit iff $m=n\ge2$. $K_{3,4}$ has a Hamilton path.
+\end{notebook}
+\begin{notebook}[44: planarity]
+$r=e-v+2$. $\sum\deg(R)=2e$. $e\le3v-6$ ($v\ge3$); no triangles: $e\le2v-4$. $K_5$: $10>9$; $K_{3,3}$: $9>8$; $Q_4$: $32>28$. $e=3v-6\Rightarrow$ every region is a triangle. Passing the bound proves nothing.
+\end{notebook}
+\begin{notebook}[45: Kuratowski]
+Non-planar $\iff$ contains a subgraph homeomorphic to $K_5$ or $K_{3,3}$. Steps: pick 3+3 vertices, find 9 internally disjoint paths, delete the rest, smooth degree-2 vertices, draw the $K_{3,3}$. Edges to remove to make planar $\ge e-(3v-6)$.
+\end{notebook}
+\subsection*{Matching and edge colouring}
+\begin{notebook}[46: matching]
+Matching: no shared endpoints. Maximal: can't add; maximum: largest; perfect: all saturated. Complete matching $X\to Y$: saturates all of $X$. Augmenting path (ends unsaturated, alternating): flip it, $+1$ edge. Berge: maximum iff no augmenting path. Hall: complete matching iff $|N(S)|\ge|S|$ for all $S\subseteq X$ (to say no: name $S$ and both sizes).
+\end{notebook}
+\begin{notebook}[47: matching to schedule two courses per semester (2021 Part B Q3b)]
+Courses with prerequisites form a DAG; two instructors means at most two courses per semester. Build $G'$ on the courses with an edge $uv$ when $u$ and $v$ are \textbf{incomparable} (neither is a prerequisite, direct or indirect, of the other), so they may share a semester. A maximum matching in $G'$ pairs up as many courses as possible; pairs share a semester, unmatched courses go alone. Order the semesters by a topological sort of the pairs (check every arrow points forward). Number of semesters $= n-|M|$ when the pairs can be ordered consistently.
+\end{notebook}
+\begin{notebook}[48: edge colouring]
+Each colour class is a matching. $\chi'\ge\Delta$; $\chi'\ge\lceil|E|/\lfloor n/2\rfloor\rceil$. Bipartite: $\Delta$; odd cycle 3; $K_n$: $n-1$ ($n$ even), $n$ ($n$ odd). Vizing: simple $\Rightarrow\chi'\in\{\Delta,\Delta+1\}$. Greedy: edges in the given order, smallest colour unused at both ends. Tournament: teams = vertices, games = edges, weeks = colours (2018: 13 games, 7 teams $\Rightarrow\ge5$ weeks).
+\end{notebook}
+\subsection*{Relations}
+\begin{notebook}[49: relations]
+Relation on $A$ = subset of $A\times A$ = digraph on $A$ = 0/1 matrix.
+\end{notebook}
+\begin{notebook}[50: four properties]
+Reflexive: all loops (diagonal 1s). Symmetric: every arrow has a return ($M=M^T$). Antisymmetric: no 2-way pair between distinct elements. Transitive: every 2-step path has a shortcut (check $a=c$ too). Sym and antisym are not opposites; empty relation is sym, antisym, trans. Irreflexive: no loops. Asymmetric: antisym + irreflexive.
+\end{notebook}
+\begin{notebook}[51: counting relations]
+All $2^{n^2}$; reflexive $2^{n^2-n}$; symmetric $2^{n(n+1)/2}$; antisymmetric $2^n3^{n(n-1)/2}$; reflexive and symmetric $2^{n(n-1)/2}$.
+\end{notebook}
+\begin{notebook}[52: combining relations]
+$R^{-1}$: reverse arrows. $S\circ R$: first $R$ then $S$. $(a,b)\in R^n$ iff path of length $n$. Transitive iff $R^n\subseteq R$. $M_{S\circ R}=M_R\odot M_S$.
+\end{notebook}
+\begin{notebook}[53: closure formulas]
+Reflexive $R\cup\Delta$; symmetric $R\cup R^{-1}$; transitive $R\cup R^2\cup\dots\cup R^n$ = all pairs joined by a path of length $\ge1$ (includes $(a,a)$ when $a$ is on a cycle). Equivalence closure: reflexive, then symmetric, then transitive = components.
+\end{notebook}
+\begin{notebook}[54: Warshall's algorithm (transitive closure by hand)]
+For $k=1,2,\dots,n$ in turn: for every pair $(i,k)$ and every pair $(k,j)$ currently in the relation, add $(i,j)$. (``Allow $k$ as an intermediate stop.'') Show the relation (or matrix $W_k$) after each $k$.\\
+Matrix form: $W_k[i][j]=W_{k-1}[i][j]\ \lor\ (W_{k-1}[i][k]\land W_{k-1}[k][j])$: in row $i$, if column $k$ has a 1, OR row $k$ into row $i$.
+\end{notebook}
+\subsection*{Equivalence relations and partial orders}
+\begin{notebook}[55: equivalence relations]
+Reflexive + symmetric + transitive. Classes $[a]$ partition $A$; $[a]=[b]$ iff $aRb$. Number of equivalence relations = Bell numbers 1, 1, 2, 5, 15, 52. Same month: 12 classes; same week: 53. $R_7$ on bit strings: 255 classes, 127 finite. Closure of $R\cup S$: union the classes that share elements.
+\end{notebook}
+\begin{notebook}[56: partial orders]
+Reflexive + ANTIsymmetric + transitive. Comparable pairs; total order = all comparable; well-order: every non-empty subset has a least element; lexicographic = dictionary order. $x/y=2^\alpha3^\beta$ on $\{1,2,3,4,6,8,12\}$: $y\mid x$, a partial order.
+\end{notebook}
+\begin{notebook}[57: Hasse diagram]
+Remove loops; remove transitive arrows (keep covers only); draw upward, drop arrowheads.
+\end{notebook}
+\begin{notebook}[58: special elements and lattices]
+Maximal: nothing above. Minimal: nothing below. Greatest/least: above/below everything (at most one). Upper bound of $B$ (may lie outside $B$); lub = least upper bound; glb = greatest lower bound. Lattice: every pair has lub AND glb. Not a lattice: name the pair and the missing bound. $\{3,5,9,15,24,45\}$: max 24, 45; min 3, 5; lub$\{3,5\}=15$; glb$\{15,45\}=15$. $\mathbb N_{\ge2}$ under $\mid$: minimal = primes, no maximal.
+\end{notebook}
+\begin{notebook}[59: topological sort (2021 Part B Q3a)]
+Repeat: choose a \textbf{minimal} element (in a DAG: a vertex with in-degree 0), output it, delete it with its arrows. (Kahn's algorithm, $O(n+m)$.) For course scheduling with prerequisites $u\to v$: output order = semester order with one course per semester; check every arrow points forward.
+\end{notebook}
+\subsection*{Induction, recursion and the small proofs}
+\begin{notebook}[60: induction template]
+\textbf{Basis step.} Show $P(b)$ is true. Write the actual numbers on both sides.\\
+\textbf{Inductive hypothesis.} Assume $P(k)$ is true for an arbitrary fixed $k\ge b$.\\
+\textbf{Inductive step.} Using the hypothesis, show $P(k+1)$.\\
+\textbf{Conclusion.} By mathematical induction, $P(n)$ holds for all $n\ge b$.
+\end{notebook}
+\begin{notebook}[61: strong induction]
+Hypothesis: $P(b),\dots,P(k)$ all true. Use when $k+1$ splits into smaller pieces. Basis cases = how far back the step reaches (postage 4 and 5: four basis cases 12--15). Well-ordering: least counterexample $\Rightarrow$ contradiction. Fibonacci parity: $f_{n+3}=2f_{n+1}+f_n$.
+\end{notebook}
+\begin{notebook}[62: recursive definitions]
+Basis + recursive rule (+ nothing else). Strings: $\lambda\in\Sigma^*$, $w\in\Sigma^*,x\in\Sigma\Rightarrow wx\in\Sigma^*$. $\ell(\lambda)=0$, $\ell(wx)=\ell(w)+1$; $(wx)^R=xw^R$. Palindromes: $\lambda,0,1$; $0w0$, $1w1$. Balanced $B$: $\lambda$; $0x1$, $1x0$; $xy$. More 0s than 1s: $0\in S$; $x\in S,y\in B\Rightarrow xy,yx\in S$; $x,y\in S\Rightarrow xy\in S$. Binary tree: $H=1+\max(H_L,H_R)$, $|t|=1+|L|+|R|$. Closed form $p(n,a)=a^{2^n}$. $Q(x,y)=\lfloor x/y\rfloor$.
+\end{notebook}
+\begin{notebook}[63: structural induction template]
+To prove every element of a recursively defined set has property $P$:\\
+\textbf{Basis step.} Show $P$ holds for every element in the basis.\\
+\textbf{Recursive step.} Assume $P$ holds for the parts (the hypothesis: e.g.\ for $L$ and $R$, or for $E$ and $F$). Show $P$ holds for every element the rules build from them.
+\end{notebook}
+\begin{notebook}[64: one-off proofs]
+Empty set unique: $\emptyset_1\subseteq\emptyset_2$ and $\emptyset_2\subseteq\emptyset_1$ vacuously, so equal. $a^2+b^2=c^2$: $(3k,4k,5k)$ for every $k$. Algebraic system: (set, operations closed on it), e.g.\ humans with older$(x,y)$ and eldest$(x,y,z)$. Inclusion--exclusion for $n+1$ sets: apply the 2-set rule to $(A_1\cup\dots\cup A_n)\cup A_{n+1}$.
+\end{notebook}
+\subsection*{Logic and proofs (Rosen 1.1--1.4, 1.7, 1.8)}
+\begin{notebook}[65: connectives]
+$p\to q$ false only for T$\to$F. ``$p$ only if $q$'' $=p\to q$; ``$q$ unless $\neg p$'' $=p\to q$. Contrapositive $\neg q\to\neg p$ equivalent; converse $q\to p$ and inverse $\neg p\to\neg q$ are not. Precedence $\neg,\land,\lor,\to,\leftrightarrow$.
+\end{notebook}
+\begin{notebook}[66: applications]
+Name atoms first, then translate. Consistent specs: find one assignment making all true. Knights/knaves: try each case, keep the consistent one.
+\end{notebook}
+\begin{notebook}[67: equivalences]
+De Morgan $\neg(p\land q)\equiv\neg p\lor\neg q$. $p\to q\equiv\neg p\lor q$; $\neg(p\to q)\equiv p\land\neg q$. Distributive, absorption $p\lor(p\land q)\equiv p$. Tautology: always T; prove by truth table or equivalence chain.
+\end{notebook}
+\begin{notebook}[68: quantifiers]
+$\neg\forall x P\equiv\exists x\neg P$; $\neg\exists xP\equiv\forall x\neg P$. ``All A are B'': $\forall x(A\to B)$; ``some A are B'': $\exists x(A\land B)$. Domain changes truth.
+\end{notebook}
+\begin{notebook}[69: proof methods]
+Direct; contraposition ($\neg q\to\neg p$); contradiction (assume false); cases; counterexample (one instance); existence (construct); uniqueness (exists + any two equal); iff (both directions). Tiling: chessboard colouring argument.
+\end{notebook}
+\subsection*{Sets, functions, sequences and matrices (Rosen 2.1--2.4, 2.6)}
+\begin{notebook}[70: sets]
+$A=B$ iff $A\subseteq B$ and $B\subseteq A$. $|\mathcal P(A)|=2^{|A|}$; $|A\times B|=|A||B|$. $A-B=A\cap\overline B$. De Morgan for sets. Membership table. $|A\cup B\cup C|$ = singles $-$ pairs $+$ triple.
+\end{notebook}
+\begin{notebook}[71: functions]
+One-to-one: $f(a)=f(b)\Rightarrow a=b$. Onto: solve $f(a)=b$ for any $b$. Bijection iff inverse exists. $(f\circ g)(x)=f(g(x))$. $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$; $\lfloor n/2\rfloor+\lceil n/2\rceil=n$.
+\end{notebook}
+\begin{notebook}[72: sequences and sums]
+AP sum $na+d\frac{n(n-1)}2$; GP $\sum_{k=0}^n ar^k=\frac{a(r^{n+1}-1)}{r-1}$. $\sum k=\frac{n(n+1)}2$, $\sum k^2=\frac{n(n+1)(2n+1)}6$, $\sum k^3=(\frac{n(n+1)}2)^2$. Solve recurrences by iteration; check initial terms.
+\end{notebook}
+\begin{notebook}[73: matrices]
+$(AB)_{ij}$ = row $i$ $\cdot$ column $j$; $AB\ne BA$ in general. $AI=A$. Transpose, symmetric. Join/meet entrywise; Boolean product = OR of ANDs.
+\end{notebook}
+\subsection*{Recursive algorithms (Rosen 5.4)}
+\begin{notebook}[74: recursive algorithms]
+Base case + call on a smaller input. factorial, power, gcd$(a,b)$=gcd$(b\bmod a,a)$, binary search $O(\log n)$, merge sort $O(n\log n)$. Prove correct by induction on the input size. Trace 2--3 small inputs before naming what a recursion computes.
+\end{notebook}
+\normalsize

@@ -36,6 +36,10 @@ Part (a), proved: $(R\cup S)^*$ (transitive closure) is reflexive (it contains $
 When listing classes, every element appears in exactly one class. Count them at the end.
 \end{trap}
 
+\begin{notebook}[: equivalence relations]
+Reflexive + symmetric + transitive. Classes $[a]$ partition $A$; $[a]=[b]$ iff $aRb$. Number of equivalence relations = Bell numbers 1, 1, 2, 5, 15, 52. Same month: 12 classes; same week: 53. $R_7$ on bit strings: 255 classes, 127 finite. Closure of $R\cup S$: union the classes that share elements.
+\end{notebook}
+
 \subsection{Partial orders}
 
 \begin{idea}
@@ -47,6 +51,10 @@ A \textbf{partial order} is reflexive, \textbf{antisymmetric} and transitive. $(
 \end{defn}
 
 Examples: $\le$ on $\mathbb Z$ (total); divisibility on $\mathbb Z^+$; $\subseteq$ on subsets of a set. \textbf{Lexicographic order}: dictionary order on pairs or strings ($(a_1,a_2)<(b_1,b_2)$ if $a_1<b_1$, or $a_1=b_1$ and $a_2<b_2$).
+
+\begin{notebook}[: partial orders]
+Reflexive + ANTIsymmetric + transitive. Comparable pairs; total order = all comparable; well-order: every non-empty subset has a least element; lexicographic = dictionary order. $x/y=2^\alpha3^\beta$ on $\{1,2,3,4,6,8,12\}$: $y\mid x$, a partial order.
+\end{notebook}
 
 \subsection{Hasse diagrams}
 
@@ -65,6 +73,10 @@ A tidy picture of a finite poset. Start from the digraph, then:
 \node[anchor=west,align=left] at (3.6,2) {Divisors of 12 under ``divides''.\\ $1\mid4$ is implied by $1-2-4$: no direct line.};
 \end{tikzpicture}
 \end{center}
+
+\begin{notebook}[: Hasse diagram]
+Remove loops; remove transitive arrows (keep covers only); draw upward, drop arrowheads.
+\end{notebook}
 
 \subsection{Special elements}
 
@@ -104,6 +116,10 @@ A \textbf{lattice} is a poset in which \textbf{every pair} of elements has both 
 \end{defn}
 
 Divisors of 12 is a lattice (lub $=$ lcm, glb $=$ gcd). Remove 1: in $\{2,3,4,6,12\}$ the pair $2,3$ has no lower bound at all, so it is \textbf{not} a lattice. To show ``not a lattice'' (2023 Q28): name one pair and say which bound is missing, or that its upper bounds have no least element (two incomparable minimal upper bounds).
+
+\begin{notebook}[: special elements and lattices]
+Maximal: nothing above. Minimal: nothing below. Greatest/least: above/below everything (at most one). Upper bound of $B$ (may lie outside $B$); lub = least upper bound; glb = greatest lower bound. Lattice: every pair has lub AND glb. Not a lattice: name the pair and the missing bound. $\{3,5,9,15,24,45\}$: max 24, 45; min 3, 5; lub$\{3,5\}=15$; glb$\{15,45\}=15$. $\mathbb N_{\ge2}$ under $\mid$: minimal = primes, no maximal.
+\end{notebook}
 
 \subsection{Topological sort}
 

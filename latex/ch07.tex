@@ -36,6 +36,10 @@ $C_n$ & always & always\\
 \end{center}
 $K_{m,n}$ has an Euler path but no circuit iff one side has size 2 and the other is odd (or $K_{1,1}$, $K_{1,2}$).
 
+\begin{notebook}[: Euler conditions]
+Connected: Euler circuit iff all degrees even; Euler path iff exactly 2 odd (start/end there). Digraph circuit: in = out everywhere. $K_n$: circuit iff $n$ odd. $K_{m,n}$: circuit iff $m,n$ even. $Q_n$: iff $n$ even.
+\end{notebook}
+
 \begin{notebook}[: finding an Euler circuit (2018, 5 marks: ``use a systematic method and express it as an algorithm'')]
 \textbf{Hierholzer's algorithm.}
 \begin{enumerate}
@@ -78,6 +82,10 @@ Failing Dirac or Ore proves nothing: $C_6$ fails Dirac (degrees 2 $<3$) yet is i
 Sides $\{a_1,a_2,a_3\}$ and $\{b_1,\dots,b_4\}$. A path alternating sides can have 4 $b$'s and 3 $a$'s: $b_1a_1b_2a_2b_3a_3b_4$. \textbf{True.} (No Hamilton circuit, since $3\ne4$.)
 \end{ex}
 
+\begin{notebook}[: Hamilton]
+No circuit if: a degree-1 vertex; a cut vertex; degree-2 vertices force edges that create a contradiction; bipartite with unequal sides (path needs sizes differing by $\le1$). Dirac ($\deg\ge n/2$) / Ore ($\deg u+\deg v\ge n$ for non-adjacent): only prove YES. $K_{m,n}$: circuit iff $m=n\ge2$. $K_{3,4}$ has a Hamilton path.
+\end{notebook}
+
 \subsection{Planar graphs}
 
 \begin{idea}
@@ -118,6 +126,10 @@ $e\le3v-6$ \emph{holding} does not prove planarity. It can only prove non-planar
 \end{itemize}
 \end{ex}
 
+\begin{notebook}[: planarity]
+$r=e-v+2$. $\sum\deg(R)=2e$. $e\le3v-6$ ($v\ge3$); no triangles: $e\le2v-4$. $K_5$: $10>9$; $K_{3,3}$: $9>8$; $Q_4$: $32>28$. $e=3v-6\Rightarrow$ every region is a triangle. Passing the bound proves nothing.
+\end{notebook}
+
 \subsection{Kuratowski's theorem}
 
 \begin{defn}
@@ -153,6 +165,10 @@ The Petersen graph is the standard example (it contains a subdivided $K_{3,3}$).
 \end{scope}
 \end{tikzpicture}
 \end{center}
+
+\begin{notebook}[: Kuratowski]
+Non-planar $\iff$ contains a subgraph homeomorphic to $K_5$ or $K_{3,3}$. Steps: pick 3+3 vertices, find 9 internally disjoint paths, delete the rest, smooth degree-2 vertices, draw the $K_{3,3}$. Edges to remove to make planar $\ge e-(3v-6)$.
+\end{notebook}
 
 \begin{practice}
 \begin{enumerate}

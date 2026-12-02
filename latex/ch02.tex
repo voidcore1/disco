@@ -24,6 +24,10 @@ Every vertex lies in exactly one component. An isolated vertex is a component on
 2023 asked: ``A connected component of a graph is a \underline{\hspace{2cm}}.'' Answer: a \emph{maximal} connected subgraph. The word \emph{maximal} matters: a connected piece of a component is not a component.
 \end{trap}
 
+\begin{notebook}[: paths and components]
+Path (walk): consecutive edges; simple: no repeated edge; circuit: closed. Connected: path between every pair. Component = MAXIMAL connected subgraph; each vertex in exactly one.
+\end{notebook}
+
 \subsection{Cut vertices and cut edges}
 
 \begin{defn}
@@ -50,6 +54,10 @@ An edge is a bridge $\iff$ it lies on no circuit.
 2024 Part A Q6c: ``Does $G_5$ have a cut edge? If yes write it and justify; otherwise why not?'' Full answer: either ``Yes, $xy$: removing it separates $\{\dots\}$ from $\{\dots\}$'', or ``No: every edge lies on a cycle, (name the cycles), so removing any one edge leaves its endpoints connected.''
 \end{exam}
 
+\begin{notebook}[: cut edges]
+Cut vertex / bridge: removal increases the number of components. Edge is a bridge $\iff$ it lies on no cycle. Answer: ``Yes, $xy$: removing it separates $\{..\}$ from $\{..\}$'' or ``No: every edge lies on a cycle (list them)''.
+\end{notebook}
+
 \subsection{Directed graphs: strong and weak connectivity}
 
 \begin{defn}
@@ -69,6 +77,10 @@ The \textbf{strongly connected components} (SCCs) are the maximal strongly conne
 
 \textbf{Finding SCCs by hand.} Pick a vertex $v$. Find $\mathrm{Out}(v)$ = everything $v$ can reach, and $\mathrm{In}(v)$ = everything that can reach $v$. The SCC of $v$ is $\mathrm{Out}(v)\cap\mathrm{In}(v)$. Repeat with a vertex not yet placed. At the end check that every vertex is in exactly one SCC.
 
+\begin{notebook}[: strong connectivity]
+Strong: directed path both ways for every pair. Weak: connected ignoring arrows. SCC of $v$ = Out$(v)\cap$In$(v)$; repeat for unplaced vertices; each vertex in exactly one SCC.
+\end{notebook}
+
 \subsection{An edge count that forces connectivity}
 
 \begin{proofbox}[: more than $(n-1)(n-2)/2$ edges $\Rightarrow$ connected (2021 Part B, 5 marks)]
@@ -82,6 +94,10 @@ contradicting the hypothesis. $\blacksquare$\\
 \end{proofbox}
 
 The 2021 paper guided a different route: with components of sizes $n_1,\dots,n_k$ there are at most $\sum\binom{n_i}2$ edges, which is largest when one component has $n-k+1$ vertices and the rest are single vertices, giving $\binom{n-k+1}2=\frac{(n-k)(n-k+1)}2$. With $k\ge2$ components this is at most $\frac{(n-2)(n-1)}2$. Either proof earns the marks.
+
+\begin{notebook}[: edge-count proof]
+$>(n-1)(n-2)/2$ edges $\Rightarrow$ connected. If not: component of size $k$, $1\le k\le n-1$; $\ge k(n-k)$ edges missing; $k(n-k)-(n-1)=(k-1)(n-k-1)\ge0$; so $|E|\le\binom n2-(n-1)=\frac{(n-1)(n-2)}2$. Sharp: $K_{n-1}$ + isolated vertex.
+\end{notebook}
 
 \subsection{Modelling 1: counting objects = counting components (2024, 10 marks)}
 

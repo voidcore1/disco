@@ -50,6 +50,10 @@ A bipartite graph with sides $X,Y$ has a complete matching from $X$ to $Y$ $\iff
 
 \textbf{Minimum-weight perfect matching} (2023, 1 mark): list the perfect matchings of the small graph and add their weights; pick the smallest.
 
+\begin{notebook}[: matching]
+Matching: no shared endpoints. Maximal: can't add; maximum: largest; perfect: all saturated. Complete matching $X\to Y$: saturates all of $X$. Augmenting path (ends unsaturated, alternating): flip it, $+1$ edge. Berge: maximum iff no augmenting path. Hall: complete matching iff $|N(S)|\ge|S|$ for all $S\subseteq X$ (to say no: name $S$ and both sizes).
+\end{notebook}
+
 \begin{notebook}[: matching to schedule two courses per semester (2021 Part B Q3b)]
 Courses with prerequisites form a DAG; two instructors means at most two courses per semester. Build $G'$ on the courses with an edge $uv$ when $u$ and $v$ are \textbf{incomparable} (neither is a prerequisite, direct or indirect, of the other), so they may share a semester. A maximum matching in $G'$ pairs up as many courses as possible; pairs share a semester, unmatched courses go alone. Order the semesters by a topological sort of the pairs (check every arrow points forward). Number of semesters $= n-|M|$ when the pairs can be ordered consistently.
 \end{notebook}
@@ -92,6 +96,10 @@ All 13 matches appear once and no team appears twice in a week. \textbf{Answer: 
 \begin{ex}[: 2023 Q23, domino tiling]
 \emph{Can a $6\times6$ board be tiled with dominoes so that every internal grid line is crossed by at least one domino?} \textbf{No.} There are $5+5=10$ internal lines. A line splits the board into two parts of $6k$ squares each (even). Dominoes not crossing the line cover an even number of squares on each side, so the number of dominoes crossing it is even, hence at least 2. That needs $10\times2=20$ crossings, but each domino crosses exactly one line and there are only $36/2=18$ dominoes. Contradiction.
 \end{ex}
+
+\begin{notebook}[: edge colouring]
+Each colour class is a matching. $\chi'\ge\Delta$; $\chi'\ge\lceil|E|/\lfloor n/2\rfloor\rceil$. Bipartite: $\Delta$; odd cycle 3; $K_n$: $n-1$ ($n$ even), $n$ ($n$ odd). Vizing: simple $\Rightarrow\chi'\in\{\Delta,\Delta+1\}$. Greedy: edges in the given order, smallest colour unused at both ends. Tournament: teams = vertices, games = edges, weeks = colours (2018: 13 games, 7 teams $\Rightarrow\ge5$ weeks).
+\end{notebook}
 
 \begin{practice}
 \begin{enumerate}

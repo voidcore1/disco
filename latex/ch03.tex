@@ -14,6 +14,10 @@ A \textbf{colour class} is the set of vertices that received one particular colo
 
 Maps: each region becomes a vertex, and two regions sharing a border (not just a point) are joined. This is the \textbf{dual graph}. The \textbf{Four Colour Theorem}: every planar graph has $\chi\le 4$.
 
+\begin{notebook}[: colouring words]
+Proper colouring: adjacent $\Rightarrow$ different colours. $\chi(G)$ = least number of colours. Colour class = vertices of one colour (an independent set). Map: region = vertex, shared border = edge. Planar $\Rightarrow\chi\le4$.
+\end{notebook}
+
 \subsection{The two halves of every answer}
 
 \begin{exam}[: the rule that loses the most marks]
@@ -24,6 +28,10 @@ To prove $\chi(G)=k$ you must show \textbf{both}:
 \end{enumerate}
 Answers with only one half get half marks.
 \end{exam}
+
+\begin{notebook}[: the two halves]
+$\chi=k$ needs: (1) a $k$-colouring, listing every colour class; (2) a reason $k-1$ fails (clique of size $k$, odd cycle, wheel argument, $n/\alpha$).
+\end{notebook}
 
 \subsection{Values to know}
 
@@ -47,6 +55,10 @@ Graph with no edges & $1$ &\\
 ($\Rightarrow$) Let $(X,Y)$ be a bipartition. Colour every vertex of $X$ red and every vertex of $Y$ blue. Every edge joins $X$ to $Y$, so its ends have different colours. This is a proper 2-colouring.\\
 ($\Leftarrow$) Take a proper 2-colouring. Let $X$ = red vertices, $Y$ = blue vertices. These are disjoint and cover $V$. An edge inside $X$ would join two reds, impossible; likewise inside $Y$. So every edge joins $X$ and $Y$: $(X,Y)$ is a bipartition. $\blacksquare$
 \end{proofbox}
+
+\begin{notebook}[: standard values]
+$\chi(K_n)=n$; bipartite with an edge: 2; $C_{\text{even}}$ 2, $C_{\text{odd}}$ 3; $W_{\text{even}}$ 3, $W_{\text{odd}}$ 4; no edges: 1.\\ Bipartite $\iff$ 2-colourable: colour $X$ red, $Y$ blue; conversely the colour classes are a bipartition.
+\end{notebook}
 
 \subsection{Lower bounds: why fewer colours fail}
 
@@ -72,6 +84,10 @@ Take a proper colouring of $G$ with $k=\chi(G)$ colours and colour classes $V_1,
 \textbf{Maximal}: you cannot add anything (no bigger set contains it). \textbf{Maximum}: the largest possible size. In the path $a-b-c$, $\{b\}$ is a maximal independent set (adding $a$ or $c$ breaks it) but $\{a,c\}$ is the maximum one. The same distinction applies to cliques and matchings.
 \end{trap}
 
+\begin{notebook}[: lower bounds]
+$\chi\ge\omega$ (largest clique). $\chi\ge n/\alpha$: classes are independent, each $\le\alpha$, so $n\le\chi\alpha$. Odd cycle $\Rightarrow\chi\ge3$. Maximal = can't add; maximum = largest.
+\end{notebook}
+
 \subsection{Upper bounds: greedy colouring}
 
 \textbf{Greedy algorithm.} Fix an order of the vertices $v_1,\dots,v_n$. For $i=1,\dots,n$ give $v_i$ the smallest colour number not used by its already-coloured neighbours.
@@ -81,6 +97,10 @@ Each vertex has at most $\Delta$ neighbours (where $\Delta$ is the largest degre
 Ordering by non-increasing degree $d_1\ge d_2\ge\dots\ge d_n$, vertex $v_i$ has at most $\min(d_i,i-1)$ earlier neighbours, giving
 \[\chi(G)\le 1+\max_i\min(d_i,\,i-1).\]
 Greedy may use more colours than necessary under a bad order; it gives an upper bound, not $\chi$ itself.
+
+\begin{notebook}[: greedy]
+Order the vertices; give each the smallest colour not used by earlier neighbours. $\chi\le\Delta+1$. Degree order $d_1\ge\dots\ge d_n$: $\chi\le1+\max_i\min(d_i,i-1)$.
+\end{notebook}
 
 \subsection{Worked example: $\chi(W_5)=4$}
 
@@ -102,6 +122,10 @@ Greedy may use more colours than necessary under a bad order; it gives an upper 
 ``The largest clique has 3 vertices, so $\chi=3$'' is wrong: $W_5$ has no $K_4$ yet needs 4 colours. The clique gives only a lower bound.
 \end{trap}
 
+\begin{notebook}[: wheel argument]
+Hub adjacent to all rim vertices $\Rightarrow$ rim avoids the hub's colour. Odd rim needs 3 more $\Rightarrow\chi(W_{\text{odd}})=4$ even though $\omega=3$.
+\end{notebook}
+
 \subsection{Critical graphs}
 
 \begin{defn}
@@ -113,11 +137,19 @@ Examples: $K_2$ is 2-critical, every odd cycle is 3-critical, $K_n$ is $n$-criti
 2024 Q6b: ``For $G_4$, draw a $\chi(G_4)$-critical subgraph.'' Method: find $\chi(G_4)=k$ (both halves). Then find the smallest subgraph that still needs $k$ colours: usually a $K_k$, an odd cycle (for $k=3$) or an odd wheel (for $k=4$). Draw it.
 \end{exam}
 
+\begin{notebook}[: critical graphs]
+$k$-critical: $\chi=k$ and every proper subgraph has $\chi<k$. Odd cycles: 3-critical; $K_n$: $n$-critical; $W_5$: 4-critical. To draw one: smallest subgraph still needing $k$ colours.
+\end{notebook}
+
 \subsection{Combining graphs}
 \begin{itemize}
 \item Disjoint union $G_1+G_2$: $\chi=\max(\chi(G_1),\chi(G_2))$.
 \item Join $G_1\vee G_2$ (add every edge between them): no colour can be shared, so $\chi=\chi(G_1)+\chi(G_2)$.
 \end{itemize}
+
+\begin{notebook}[: union and join]
+Disjoint union: $\chi=\max$. Join (all edges between): $\chi=\chi_1+\chi_2$ (e.g.\ two departments that can't meet together: slots add up).
+\end{notebook}
 
 \subsection{Modelling: scheduling}
 
@@ -171,6 +203,10 @@ Colouring: $a\to R1$, $b\to R2$, $c\to R3$, $d\to R4$, $e\to R2$ ($b$ dead after
 Some problems need a \emph{largest clique} rather than a colouring. 2023: six events with original start times and new lengths must stay in order; keep as many original start times as possible. Make $v_i v_j$ ($i<j$) an edge when events $i$ and $j$ can \emph{both} keep their original times, i.e.\ when events $i,\dots,j-1$ fit between the two original start times:
 \[L_i+L_{i+1}+\dots+L_{j-1}\ \le\ s_j-s_i .\]
 If every pair in a set satisfies this, consecutive kept events leave enough room for the events between them, so the whole set can keep its times: it is a clique. The \textbf{largest clique} gives the most unchanged events (fewest changes). The boundary rules (start $\ge$ 8:00, end $\le$ 17:00) can be handled by adding dummy events at 8:00 and 17:00 that must be in the clique. Then place the remaining events back-to-back in the gaps and give the schedule as a table.
+
+\begin{notebook}[: clique model (2023 B2)]
+Vertices = events; $v_iv_j$ ($i<j$) an edge iff $L_i+\dots+L_{j-1}\le s_j-s_i$. Largest clique = events that keep their times. Add dummies at 8:00 and 17:00. Fill the rest back-to-back; give a table.
+\end{notebook}
 
 \begin{practice}
 \begin{enumerate}

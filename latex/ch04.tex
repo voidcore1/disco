@@ -94,6 +94,10 @@ The same correctness argument works because extending a route can never increase
 
 \textbf{(d) Optimal substructure.} Every part of a shortest path is itself a shortest path. That is why predecessor pointers suffice to rebuild the paths.
 
+\begin{notebook}[: Dijkstra variants]
+Halt time: relax with $d(u)+q(u)+w(u,z)$. Bottleneck (heaviest truck): $d(s)=\infty$, others 0; pick LARGEST label; $d(z)=\max(d(z),\min(d(u),w))$. Fewest edges: BFS. ``Stopped after $k$ rounds'': $k$ vertices finalised; report every label incl.\ $\infty$.
+\end{notebook}
+
 \subsection{Why Dijkstra fails with a negative edge}
 
 \begin{center}
@@ -105,6 +109,10 @@ The same correctness argument works because extending a route can never increase
 \end{center}
 
 The correctness proof used ``the remaining edges have weight $\ge0$''; a negative edge breaks exactly that step.
+
+\begin{notebook}[: negative edges]
+Example: $s\to a$ 2, $s\to b$ 3, $b\to a$ $-2$ (acyclic). Dijkstra fixes $a=2$; true $a=1$ via $b$. Reason: the correctness proof needs all weights $\ge0$; a finalised vertex is never revisited.
+\end{notebook}
 
 \subsection{Bellman--Ford}
 

@@ -33,6 +33,10 @@ Given a spanning tree $T$ of $G$ ($n$ vertices, $e$ edges): the edges of $T$ are
 \end{itemize}
 \end{exam}
 
+\begin{notebook}[: spanning trees]
+Exists iff connected; $n-1$ branches, $e-n+1$ chords; chord + tree = one circuit. Every edge is a branch of some ST: add $e$ to $T$, delete another edge of the circuit. A bridge is in every ST (never a chord); so it's in every min and max ST. DFS numberings of $K_n$: $n!$. BFS tree = DFS tree for every order iff $G$ is a tree. Min tunnels to keep 7 buildings connected: 6.
+\end{notebook}
+
 \subsection{BFS and DFS}
 
 \begin{center}
@@ -72,6 +76,10 @@ Follow the stated order exactly. In DFS, when you back up, check each vertex on 
 \item \textbf{Ordering vertices}: the order in which BFS (or DFS) first visits the vertices is a numbering of the vertices; DFS order is used to orient edges (Chapter \ref{sec:conn}), to find bridges, and (finishing order) for topological sorting.
 \end{itemize}
 \end{exam}
+
+\begin{notebook}[: BFS and DFS]
+BFS: queue, level by level, new vertex hangs from its discoverer; levels = fewest edges. DFS: stack, go deep, back up ONE vertex at a time; numbering = visit order; non-tree edges are back edges. $K_n$: DFS path, BFS star. $Q_n$: BFS level $k$ = strings with $k$ ones.
+\end{notebook}
 
 \subsection{Minimum spanning trees}
 
@@ -133,6 +141,10 @@ If all weights are distinct, the MST is unique. With ties, there may be several 
 Related counts: $C_n$ has $n$ spanning trees; $K_n$ has $n^{n-2}$ (Cayley's formula).
 
 \textbf{Second-best MST (2023, 3 marks).} Compute an MST $T$. For every non-tree edge $e=uv$: add $e$ to $T$ (creating one circuit) and remove the heaviest \emph{other} edge on the circuit, i.e.\ the heaviest edge on the $T$-path from $u$ to $v$. Among all these swaps take the one with the smallest total. That tree is a second-best spanning tree. (Time $O(nm)$ by finding each path with BFS/DFS in $T$.)
+
+\begin{notebook}[: counting MSTs, second-best]
+Distinct weights $\Rightarrow$ unique MST. With ties, count the non-circuit choices in each tie group and multiply. $C_n$: $n$ spanning trees; $K_n$: $n^{n-2}$. Second-best: for each chord $uv$ add it, delete the heaviest edge on the tree path $u$--$v$; best such swap.
+\end{notebook}
 
 \begin{practice}
 \begin{enumerate}

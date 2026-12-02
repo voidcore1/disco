@@ -29,6 +29,10 @@ For a graph $T$ with $n$ vertices the following are equivalent:
 Removing one edge from a tree leaves two trees whose vertex counts add to 60. Let $|V(T_1)|=a$; then $|V(T_2)|=60-a$ and, being a tree, $|E(T_2)|=59-a$. The condition gives $a=59-a$, i.e.\ $2a=59$. That has no integer solution, so \textbf{no such edge exists}, and that is the answer: show the equations and conclude. (If the printed numbers differ, e.g.\ 61 vertices, the same equations give $a=30$: $T_1$ has 30 vertices and 29 edges, $T_2$ has 31 vertices and 30 edges.) The method is what earns the marks.
 \end{exam}
 
+\begin{notebook}[: tree facts]
+Tree: connected, no circuit. Equivalent: unique simple path between any two vertices; connected with $n-1$ edges; acyclic with $n-1$ edges; every edge a bridge. Removing an edge gives two trees with vertex counts adding to $n$.
+\end{notebook}
+
 \subsection{Rooted trees: the vocabulary}
 
 \begin{center}
@@ -50,6 +54,10 @@ Removing one edge from a tree leaves two trees whose vertex counts add to 60. Le
 \item \textbf{$m$-ary tree}: every internal vertex has at most $m$ children. \textbf{Full $m$-ary}: exactly $m$. $m=2$: \textbf{binary}. In an \textbf{ordered} tree children are ordered (left child, right child).
 \item \textbf{Balanced}: all leaves are at level $h$ or $h-1$.
 \end{itemize}
+
+\begin{notebook}[: rooted-tree words]
+Root, parent, child, siblings, ancestors, descendants, leaf (no children), internal, subtree, level (distance from root), height (max level), $m$-ary ($\le m$ children), full ($=m$), balanced (leaves at levels $h$, $h-1$).
+\end{notebook}
 
 \subsection{Counting in full $m$-ary trees}
 
@@ -82,6 +90,10 @@ An $m$-ary tree of height $h$ has at most $m^h$ leaves. So a tree with $\ell$ le
 A binary tree of height $h$ has at most $2^{h+1}-1$ vertices (proof by structural induction in Chapter \ref{sec:ind}).
 \end{thm}
 
+\begin{notebook}[: m-ary counting]
+$n=mi+1$ and $n=i+\ell$; solve for the unknowns. Leaves $\le m^h$, so $h\ge\lceil\log_m\ell\rceil$. Binary: $\le2^{h+1}-1$ nodes. Full 5-ary with 401 leaves: $i=100$, $n=501$. Full balanced binary with 64 leaves: $h=6$.
+\end{notebook}
+
 \subsection{Traversals}
 
 A \textbf{traversal} visits every vertex once in a fixed order. The name says when the root is visited.
@@ -103,6 +115,10 @@ Order & Rule (apply recursively in every subtree) & Tree above\\
 \begin{trap}
 Inorder with a single child: in Rosen's definition the only child is the ``first subtree'', so the child comes \emph{before} the parent. In a binary tree where the single child is a right child, it comes after.
 \end{trap}
+
+\begin{notebook}[: traversals]
+Pre: root, L, R. In: L, root, R. Post: L, R, root. Rosen inorder with one child: child first. Trace: walk around the outside; pre = first pass, post = last pass.
+\end{notebook}
 
 \subsection{Rebuilding a tree from two traversals (2024 Part B)}
 
@@ -178,6 +194,10 @@ $b(n)$ & 1 & 1 & 2 & 5 & 14 & 42 & 132\\
 \end{tabular}
 \end{center}
 $b(3)=b(0)b(2)+b(1)b(1)+b(2)b(0)=2+1+2=5$. $b(4)=5+2+2+5=14$. $b(5)=14+5+4+5+14=42$. $b(6)=42+14+10+10+14+42=132$. These are the \textbf{Catalan numbers}.
+
+\begin{notebook}[: b(n)]
+$b(0)=1$, $b(n)=\sum_{k=0}^{n-1}b(k)b(n-1-k)$ (root, $k$ nodes left, $n-1-k$ right). Values 1, 1, 2, 5, 14, 42, 132.
+\end{notebook}
 
 \begin{practice}
 \begin{enumerate}

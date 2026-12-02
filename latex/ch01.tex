@@ -39,6 +39,10 @@ A \textbf{loop} is an edge from a vertex to itself. In a \textbf{directed graph}
 If a question just says ``graph'', assume \textbf{simple and undirected}. Write that assumption down in your answer (``assume $G$ is simple''): the 2024 paper explicitly gives credit for stated assumptions.
 \end{trap}
 
+\begin{notebook}[: graphs and kinds of graph]
+$G=(V,E)$. Simple: no loops, no multiple edges. Multigraph: multi-edges. Pseudograph: loops too. Digraph: edge $(u,v)$ goes tail $u\to$ head $v$. Always write ``assume $G$ simple, undirected'' if not stated.
+\end{notebook}
+
 \subsection{Degree and the handshake theorem}
 
 \begin{defn}
@@ -75,6 +79,10 @@ For digraphs: $\sum \deg^-(v)=\sum\deg^+(v)=|E|$, because every arrow has exactl
 \item \emph{Is there a 3-regular graph on 11 vertices?} (2021, 3 marks.) It would have degree sum $33$, which is odd. No such graph exists.
 \end{enumerate}
 \end{ex}
+
+\begin{notebook}[: degree]
+$\sum\deg(v)=2|E|$ (loop counts 2). Number of odd-degree vertices is even. Digraph: $\sum\deg^-=\sum\deg^+=|E|$. $k$-regular on $n$ vertices: $|E|=kn/2$, so $kn$ must be even (no 3-regular graph on 11 vertices).
+\end{notebook}
 
 \subsection{Special graphs you must recognise}
 
@@ -135,6 +143,10 @@ Do not memorise the edge counts: derive them with the handshake theorem. $Q_n$ h
 2021 Part A Q2 (4 marks): ``For $C_n$, $W_n$, $K_n$, $Q_n$ give the number of vertices, edges and the degree of each vertex.'' That is exactly the table above.
 \end{exam}
 
+\begin{notebook}[: special graphs]
+$K_n$: $n$ v, $\frac{n(n-1)}2$ e, deg $n-1$. \ $C_n$: $n$ v, $n$ e, deg 2. \ $W_n$: $n+1$ v, $2n$ e, hub $n$, rim 3. \ $Q_n$: $2^n$ v, $n2^{n-1}$ e, deg $n$. \ $K_{m,n}$: $m+n$ v, $mn$ e, degrees $n$ and $m$.
+\end{notebook}
+
 \subsection{Bipartite graphs}
 
 \begin{idea}
@@ -185,6 +197,10 @@ Facts: $C_n$ is bipartite iff $n$ is even. $K_n$ ($n\ge3$) is not bipartite. $Q_
 so $a(n-a)\le n^2/4$. Hence $|E|\le n^2/4$, with equality for $K_{n/2,n/2}$. $\blacksquare$
 \end{proofbox}
 
+\begin{notebook}[: bipartite]
+Bipartite $\iff$ no odd cycle. Test: 2-colour outward from any vertex; a same-colour edge means no. Show yes: write $X$, $Y$. Show no: name an odd cycle. $C_n$ bipartite iff $n$ even; $Q_n$ yes (even/odd number of 1s); trees yes.\\ $|E|\le n^2/4$: sides $a,n-a$; $|E|\le a(n-a)$; $\frac{n^2}4-a(n-a)=(a-\frac n2)^2\ge0$.
+\end{notebook}
+
 \subsection{Subgraphs, complements, unions, degree sequences}
 
 \begin{itemize}
@@ -195,6 +211,10 @@ so $a(n-a)\le n^2/4$. Hence $|E|\le n^2/4$, with equality for $K_{n/2,n/2}$. $\b
 \end{itemize}
 
 \textbf{Havel--Hakimi test} (to decide if a sequence is graphic): remove the largest entry $d$, subtract $1$ from the next $d$ entries, re-sort, repeat. The sequence is graphic iff you reach all zeros without a negative number. Example: $3,3,2,2,2 \to 2,1,1,2 \to$ sort $2,2,1,1 \to 1,0,1 \to 1,1,0 \to 0,0$. Graphic.
+
+\begin{notebook}[: subgraphs and sequences]
+$|E(\overline G)|=\binom n2-|E(G)|$. Induced subgraph keeps all edges inside $W$. Havel--Hakimi: delete largest $d$, subtract 1 from the next $d$, re-sort, repeat; graphic iff all zeros. Not graphic if: odd sum, a degree $\ge n$, two of degree $n-1$ with one of degree 0.
+\end{notebook}
 
 \subsection{Writing a graph as a table: matrices}
 
@@ -226,6 +246,10 @@ What you can read off:
 Entry $(i,j)$ of $MM^T$ multiplies row $i$ of $M$ with row $j$ and adds: it counts edges incident to \emph{both} $v_i$ and $v_j$. For $i=j$ that is $\deg(v_i)$; for $i\ne j$ it is the number of edges joining $v_i$ and $v_j$. One-sentence answer: \textbf{$MM^T$ has the degrees on the diagonal and the adjacency matrix off the diagonal, i.e.\ $MM^T=D+A$.}
 \end{exam}
 
+\begin{notebook}[: matrices]
+Adjacency $A$: $A_{ij}$ = edges $i$--$j$; symmetric if undirected; row sum = degree. Incidence $M$ ($n\times m$): each column has two 1s. $MM^T=D+A$ (degrees on the diagonal, adjacency off it). Boolean product: OR of ANDs; $A\odot I=I\odot A=A$.
+\end{notebook}
+
 \subsection{Counting walks with powers of $A$}
 
 \begin{idea}
@@ -253,6 +277,10 @@ Here $(A^3)_{aa}=(2,1,1,1)\cdot(0,1,1,0)=2$, and similarly $2,2,0$ for $b,c,d$: 
 \begin{exam}
 2023 Part A Q13 (3 marks): ``number of paths of length 1, 2, 3, 4 from $V_1$ to $V_1$ and from $V_4$ to $V_3$''. Method: write $A$; compute only the needed row at each step: row $V_1$ of $A^{k+1}$ = (row $V_1$ of $A^k$) $\times A$. Read off the entries.
 \end{exam}
+
+\begin{notebook}[: walks]
+$(A^r)_{ij}$ = number of walks of length $r$ from $i$ to $j$. Diagonal of $A^2$ = degrees. Triangles $=\mathrm{tr}(A^3)/6$. To get row $i$ of $A^{k+1}$: (row $i$ of $A^k$) $\times A$.
+\end{notebook}
 
 \subsection{Isomorphism: the same graph drawn differently}
 
@@ -307,6 +335,10 @@ Total: $\mathbf{9}$ (verified by computer).
 \begin{ex}[: 2024, ``draw all non-isomorphic subgraphs with 4 vertices and 2 edges'']
 Two edges either share an endpoint (a path $u-v-w$ plus a fourth vertex) or do not (two disjoint edges). So there are at most two shapes; draw each one that actually occurs in the given graph.
 \end{ex}
+
+\begin{notebook}[: isomorphism]
+Test in order: $|V|$, $|E|$, degree sequence, triangles / cycles, connected, bipartite, neighbours' degrees. Not iso: name ONE differing invariant. Iso: write $f$ and map every edge. Equal invariants never prove iso.\\ Count non-iso graphs: split by number of vertices the edges touch. 6 v, 4 e: $2+4+3=9$. Subgraphs with 4 v, 2 e: two shapes (path of 2 edges + vertex; two disjoint edges).
+\end{notebook}
 
 \begin{practice}
 \begin{enumerate}

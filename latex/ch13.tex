@@ -36,6 +36,10 @@ F & F & T & F & F & F & T\qquad T\\
 ``$p$ only if $q$'' means $p\to q$, not $q\to p$. ``Unless'': ``$q$ unless $\neg p$'' means $p\to q$. A conditional with a false hypothesis is \emph{true} (vacuously).
 \end{trap}
 
+\begin{notebook}[: connectives]
+$p\to q$ false only for T$\to$F. ``$p$ only if $q$'' $=p\to q$; ``$q$ unless $\neg p$'' $=p\to q$. Contrapositive $\neg q\to\neg p$ equivalent; converse $q\to p$ and inverse $\neg p\to\neg q$ are not. Precedence $\neg,\land,\lor,\to,\leftrightarrow$.
+\end{notebook}
+
 \subsection{Applications: translation, consistency, puzzles, circuits (1.2)}
 \begin{itemize}
 \item Translate English into logic by naming the atomic propositions first: ``You can access the internet from campus only if you are a CS major or not a freshman'': $a\to(c\lor\neg f)$.
@@ -43,6 +47,10 @@ F & F & T & F & F & F & T\qquad T\\
 \item Knights always tell the truth, knaves always lie. Try each case for each person; keep the cases with no contradiction.
 \item Logic circuits: inverter ($\neg$), AND gate, OR gate; write the output as a formula by working from inputs to output.
 \end{itemize}
+
+\begin{notebook}[: applications]
+Name atoms first, then translate. Consistent specs: find one assignment making all true. Knights/knaves: try each case, keep the consistent one.
+\end{notebook}
 
 \subsection{Equivalences (1.3)}
 
@@ -72,6 +80,10 @@ $\neg(p\lor(\neg p\land q))\equiv\neg p\land\neg(\neg p\land q)$ (De Morgan) $\e
 
 A compound proposition is \textbf{satisfiable} if some assignment makes it true. To show a statement is a tautology: truth table, or a chain of equivalences ending in $T$.
 
+\begin{notebook}[: equivalences]
+De Morgan $\neg(p\land q)\equiv\neg p\lor\neg q$. $p\to q\equiv\neg p\lor q$; $\neg(p\to q)\equiv p\land\neg q$. Distributive, absorption $p\lor(p\land q)\equiv p$. Tautology: always T; prove by truth table or equivalence chain.
+\end{notebook}
+
 \subsection{Predicates and quantifiers (1.4)}
 
 \begin{itemize}
@@ -82,6 +94,10 @@ A compound proposition is \textbf{satisfiable} if some assignment makes it true.
 \item Translation patterns: ``All lions are fierce'' $\forall x(L(x)\to F(x))$. ``Some lions are fierce'' $\exists x(L(x)\land F(x))$. (Use $\to$ with $\forall$, $\land$ with $\exists$.)
 \item The domain matters: $\forall x(x^2\ge x)$ is true over the integers, false over the reals ($x=1/2$).
 \end{itemize}
+
+\begin{notebook}[: quantifiers]
+$\neg\forall x P\equiv\exists x\neg P$; $\neg\exists xP\equiv\forall x\neg P$. ``All A are B'': $\forall x(A\to B)$; ``some A are B'': $\exists x(A\land B)$. Domain changes truth.
+\end{notebook}
 
 \subsection{Proof methods (1.7, 1.8)}
 
@@ -112,6 +128,10 @@ Suppose $\sqrt2=a/b$ in lowest terms. Then $2b^2=a^2$, so $a^2$ is even, so $a$ 
 \end{ex}
 
 \textbf{Tilings} (Rosen 1.8) are proof puzzles: colour the board like a chessboard and count. A board with two opposite corners removed cannot be tiled by dominoes: each domino covers one black and one white square, but the two removed corners have the same colour. The 2023 $6\times6$ fault-line question (Chapter \ref{sec:match}) is of this kind.
+
+\begin{notebook}[: proof methods]
+Direct; contraposition ($\neg q\to\neg p$); contradiction (assume false); cases; counterexample (one instance); existence (construct); uniqueness (exists + any two equal); iff (both directions). Tiling: chessboard colouring argument.
+\end{notebook}
 
 \begin{practice}
 \begin{enumerate}
@@ -162,6 +182,10 @@ Suppose $\sqrt2=a/b$ in lowest terms. Then $2b^2=a^2$, so $a^2$ is even, so $a$ 
 \end{tikzpicture}
 \end{center}
 
+\begin{notebook}[: sets]
+$A=B$ iff $A\subseteq B$ and $B\subseteq A$. $|\mathcal P(A)|=2^{|A|}$; $|A\times B|=|A||B|$. $A-B=A\cap\overline B$. De Morgan for sets. Membership table. $|A\cup B\cup C|$ = singles $-$ pairs $+$ triple.
+\end{notebook}
+
 \subsection{Functions}
 
 \begin{defn}
@@ -194,6 +218,10 @@ A \textbf{function} $f:A\to B$ assigns to each element of $A$ (the \textbf{domai
 
 \textbf{Floor and ceiling}: $\lfloor x\rfloor$ = largest integer $\le x$; $\lceil x\rceil$ = smallest integer $\ge x$. $\lfloor-1.5\rfloor=-2$, $\lceil-1.5\rceil=-1$, $\lceil x\rceil=\lfloor x\rfloor+1$ unless $x$ is an integer. Useful: $\lceil n/2\rceil+\lfloor n/2\rfloor=n$.
 
+\begin{notebook}[: functions]
+One-to-one: $f(a)=f(b)\Rightarrow a=b$. Onto: solve $f(a)=b$ for any $b$. Bijection iff inverse exists. $(f\circ g)(x)=f(g(x))$. $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$; $\lfloor n/2\rfloor+\lceil n/2\rceil=n$.
+\end{notebook}
+
 \subsection{Sequences and summations (2.4)}
 
 \begin{itemize}
@@ -204,6 +232,10 @@ A \textbf{function} $f:A\to B$ assigns to each element of $A$ (the \textbf{domai
 \item Formulas: $\sum_{k=1}^nk=\frac{n(n+1)}2$, $\sum k^2=\frac{n(n+1)(2n+1)}6$, $\sum k^3=\left(\frac{n(n+1)}2\right)^2$, $\sum_{k\ge0}x^k=\frac1{1-x}$ for $|x|<1$.
 \item Special sequences to recognise: $n^2$, $2^n$, $n!$, Fibonacci $0,1,1,2,3,5,8$, Catalan $1,1,2,5,14,42$.
 \end{itemize}
+
+\begin{notebook}[: sequences and sums]
+AP sum $na+d\frac{n(n-1)}2$; GP $\sum_{k=0}^n ar^k=\frac{a(r^{n+1}-1)}{r-1}$. $\sum k=\frac{n(n+1)}2$, $\sum k^2=\frac{n(n+1)(2n+1)}6$, $\sum k^3=(\frac{n(n+1)}2)^2$. Solve recurrences by iteration; check initial terms.
+\end{notebook}
 
 \subsection{Matrices (2.6)}
 
@@ -228,6 +260,10 @@ $\begin{pmatrix}1&0\\1&1\end{pmatrix}\odot\begin{pmatrix}0&1\\1&0\end{pmatrix}=\
 
 \newpage
 
+\begin{notebook}[: matrices]
+$(AB)_{ij}$ = row $i$ $\cdot$ column $j$; $AB\ne BA$ in general. $AI=A$. Transpose, symmetric. Join/meet entrywise; Boolean product = OR of ANDs.
+\end{notebook}
+
 \section{Recursive algorithms (Rosen 5.4)}\label{sec:recalg}
 
 \begin{idea}
@@ -248,6 +284,10 @@ mergesort(L):  if |L| > 1: split L into halves L1, L2;
 \textbf{Proving correctness by induction.} E.g.\ \texttt{power(a,n)} returns $a^n$: basis $n=0$ returns $1=a^0$; if \texttt{power(a,k)} returns $a^k$, then \texttt{power(a,k+1)} returns $a\cdot a^k=a^{k+1}$.
 
 \textbf{Recursive vs iterative.} The recursive \texttt{fib} recomputes the same values: it makes $f_{n+1}-1$ additions and exponentially many calls; an iterative loop needs only $n-1$ additions. Merge sort uses $O(n\log n)$ comparisons; binary search $O(\log n)$.
+
+\begin{notebook}[: recursive algorithms]
+Base case + call on a smaller input. factorial, power, gcd$(a,b)$=gcd$(b\bmod a,a)$, binary search $O(\log n)$, merge sort $O(n\log n)$. Prove correct by induction on the input size. Trace 2--3 small inputs before naming what a recursion computes.
+\end{notebook}
 
 \begin{exam}
 2021 asked ``what does $Q(x,y)$ compute?'' for $Q(x,y)=0$ if $x<y$, else $Q(x-y,y)+1$: trace small inputs ($Q(7,2)$: $7\to5\to3\to1$, three subtractions, so 3) and recognise the pattern: the integer quotient $\lfloor x/y\rfloor$. Always trace two or three small cases before naming the function.

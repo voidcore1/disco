@@ -20,6 +20,10 @@ Three ways to show a relation on a finite set:
 \item as a \textbf{digraph}: an arrow $a\to b$ for each pair; a loop at $a$ for $(a,a)$.
 \end{itemize}
 
+\begin{notebook}[: relations]
+Relation on $A$ = subset of $A\times A$ = digraph on $A$ = 0/1 matrix.
+\end{notebook}
+
 \subsection{The four properties}
 
 \begin{center}
@@ -69,6 +73,10 @@ Reflexive: yes (all four loops). Symmetric: no ($(b,a)\in R$, $(a,b)\notin R$). 
 \end{enumerate}
 \end{ex}
 
+\begin{notebook}[: four properties]
+Reflexive: all loops (diagonal 1s). Symmetric: every arrow has a return ($M=M^T$). Antisymmetric: no 2-way pair between distinct elements. Transitive: every 2-step path has a shortcut (check $a=c$ too). Sym and antisym are not opposites; empty relation is sym, antisym, trans. Irreflexive: no loops. Asymmetric: antisym + irreflexive.
+\end{notebook}
+
 \subsection{Counting relations on an $n$-element set}
 
 \begin{center}
@@ -85,6 +93,10 @@ Reflexive and symmetric & $2^{n(n-1)/2}$ & diagonal forced; each unordered pair 
 \end{tabular}
 \end{center}
 
+\begin{notebook}[: counting relations]
+All $2^{n^2}$; reflexive $2^{n^2-n}$; symmetric $2^{n(n+1)/2}$; antisymmetric $2^n3^{n(n-1)/2}$; reflexive and symmetric $2^{n(n-1)/2}$.
+\end{notebook}
+
 \subsection{Combining relations}
 
 \begin{itemize}
@@ -95,6 +107,10 @@ Reflexive and symmetric & $2^{n(n-1)/2}$ & diagonal forced; each unordered pair 
 \item $R$ is transitive $\iff R^n\subseteq R$ for all $n\ge1$.
 \item Matrices: $M_{S\circ R}=M_R\odot M_S$ (Boolean product: OR of ANDs).
 \end{itemize}
+
+\begin{notebook}[: combining relations]
+$R^{-1}$: reverse arrows. $S\circ R$: first $R$ then $S$. $(a,b)\in R^n$ iff path of length $n$. Transitive iff $R^n\subseteq R$. $M_{S\circ R}=M_R\odot M_S$.
+\end{notebook}
 
 \subsection{Closures}
 
@@ -113,6 +129,10 @@ Transitive $R^*$ & $R\cup R^2\cup\dots\cup R^n$ ($n=|A|$); i.e.\ $(a,b)\in R^*$ 
 \bottomrule
 \end{tabular}
 \end{center}
+
+\begin{notebook}[: closure formulas]
+Reflexive $R\cup\Delta$; symmetric $R\cup R^{-1}$; transitive $R\cup R^2\cup\dots\cup R^n$ = all pairs joined by a path of length $\ge1$ (includes $(a,a)$ when $a$ is on a cycle). Equivalence closure: reflexive, then symmetric, then transitive = components.
+\end{notebook}
 
 \begin{notebook}[: Warshall's algorithm (transitive closure by hand)]
 For $k=1,2,\dots,n$ in turn: for every pair $(i,k)$ and every pair $(k,j)$ currently in the relation, add $(i,j)$. (``Allow $k$ as an intermediate stop.'') Show the relation (or matrix $W_k$) after each $k$.\\

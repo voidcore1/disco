@@ -49,6 +49,10 @@ Step ($k\ge15$): $k+1-4=k-3\ge12$ can be paid by the hypothesis; add one 4-coin.
 
 \textbf{Well-ordering principle}: every non-empty set of non-negative integers has a least element. It is equivalent to induction (``take the least counterexample and derive a contradiction'').
 
+\begin{notebook}[: strong induction]
+Hypothesis: $P(b),\dots,P(k)$ all true. Use when $k+1$ splits into smaller pieces. Basis cases = how far back the step reaches (postage 4 and 5: four basis cases 12--15). Well-ordering: least counterexample $\Rightarrow$ contradiction. Fibonacci parity: $f_{n+3}=2f_{n+1}+f_n$.
+\end{notebook}
+
 \subsection{Recursive definitions}
 
 \begin{idea}
@@ -80,6 +84,10 @@ Why every such string is produced: scan $w$ from the left tracking (zeros $-$ on
 \item 2021: $Q(x,y)=0$ if $x<y$, else $Q(x-y,y)+1$. It counts how many times $y$ can be subtracted from $x$: $Q(x,y)=\lfloor x/y\rfloor$, the integer quotient.
 \end{itemize}
 \end{ex}
+
+\begin{notebook}[: recursive definitions]
+Basis + recursive rule (+ nothing else). Strings: $\lambda\in\Sigma^*$, $w\in\Sigma^*,x\in\Sigma\Rightarrow wx\in\Sigma^*$. $\ell(\lambda)=0$, $\ell(wx)=\ell(w)+1$; $(wx)^R=xw^R$. Palindromes: $\lambda,0,1$; $0w0$, $1w1$. Balanced $B$: $\lambda$; $0x1$, $1x0$; $xy$. More 0s than 1s: $0\in S$; $x\in S,y\in B\Rightarrow xy,yx\in S$; $x,y\in S\Rightarrow xy\in S$. Binary tree: $H=1+\max(H_L,H_R)$, $|t|=1+|L|+|R|$. Closed form $p(n,a)=a^{2^n}$. $Q(x,y)=\lfloor x/y\rfloor$.
+\end{notebook}
 
 \subsection{Structural induction}
 
@@ -122,6 +130,10 @@ Suppose $\emptyset_1$ and $\emptyset_2$ are both empty sets. $\emptyset_1\subset
 \begin{proofbox}[: $a^2+b^2=c^2$ has infinitely many positive integer solutions (2023, 3 marks)]
 $(3,4,5)$ is a solution. For every positive integer $k$, $(3k)^2+(4k)^2=9k^2+16k^2=25k^2=(5k)^2$, so $(3k,4k,5k)$ is a solution. Different $k$ give different triples, so there are infinitely many. $\blacksquare$
 \end{proofbox}
+
+\begin{notebook}[: one-off proofs]
+Empty set unique: $\emptyset_1\subseteq\emptyset_2$ and $\emptyset_2\subseteq\emptyset_1$ vacuously, so equal. $a^2+b^2=c^2$: $(3k,4k,5k)$ for every $k$. Algebraic system: (set, operations closed on it), e.g.\ humans with older$(x,y)$ and eldest$(x,y,z)$. Inclusion--exclusion for $n+1$ sets: apply the 2-set rule to $(A_1\cup\dots\cup A_n)\cup A_{n+1}$.
+\end{notebook}
 
 \begin{practice}
 \begin{enumerate}
