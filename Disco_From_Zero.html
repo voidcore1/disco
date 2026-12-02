@@ -220,11 +220,26 @@ ol.steps li,ul li{margin:4px 0}
 <div class="box exam"><b class="h">2024 Part A, 1 mark: incidence matrix M times its transpose</b><p>Entry (i, j) of M·Mᵀ multiplies row i by row j and adds up. That counts the edges that touch <b>both</b> i and j.</p><ul><li>When i = j: edges touching i, which is <b>deg(i)</b>.</li><li>When i ≠ j: edges joining i to j, which is the <b>adjacency entry</b>.</li></ul><p>One-sentence answer: <b>M·Mᵀ has the vertex degrees on the diagonal and the adjacency matrix off the diagonal</b> (M·Mᵀ = D + A).</p></div>
 
 <h3>Counting walks with A²,  A³, …</h3>
-<p>A <b>walk</b> of length r is r edges in a row, each starting where the last one ended. Vertices and edges may repeat.</p>
-<div class="box"><b class="h">The fact</b><p>The (i, j) entry of <b>Aʳ</b> = the number of walks of length r from i to j.</p></div>
-<p><b>Why, for r = 2:</b> a 2-step walk from i to j goes i → k → j for some middle vertex k. Row i times column j of A adds up A[i][k]·A[k][j] over all k, and each term is 1 exactly when both steps exist. So A²[i][j] counts the possible middle stops, i.e. the common neighbours of i and j.</p>
-<p>In the graph above: A²[a][d] = 1 (only a → c → d). A²[a][a] = 2 = deg a (a → b → a and a → c → a). <b>The diagonal of A² is always the degrees.</b></p>
-<p>Exam method (2023: "number of paths of length 1, 2, 3, 4 from V1 to V1"): write A, multiply to get A², A³, A⁴, and read the one entry. For a small graph you can also list the walks by hand, but multiplying is safer. Number of triangles = (sum of the diagonal of A³) / 6, because each triangle is a closed 3-step walk counted from 3 starting points in 2 directions.</p>
+<div class="box"><b class="h">How much this is worth</b><p>One 3-mark question in 2023, nothing in 2024. If you're short on time, learn just the bold rule in step 3 and move on.</p></div>
+<p><b>The question being asked:</b> "Put your finger on vertex a. Move along edges, one edge per step. In how many different ways can you be on vertex d after exactly 2 steps?" Each such route is called a <b>walk</b> of length 2. You can go back and forth, so a → b → a counts.</p>
+<p><b>Step 1: do it by hand</b> on the triangle-with-tail graph above (edges ab, ac, bc, cd).</p>
+<ul><li>From a, the first step goes to b or c (a's neighbours).</li><li>From b, the second step goes to a or c. From c, it goes to a, b or d.</li><li>So the 2-step walks from a are a→b→a, a→b→c, a→c→a, a→c→b, a→c→d. Exactly <b>one</b> of them ends at d: a→c→d.</li><li>Two of them end back at a (a→b→a and a→c→a). That's deg(a) = 2, because you go out along any edge and straight back.</li></ul>
+<p><b>Step 2: the matrix does this counting for you.</b> To get "walks from a to d of length 2", take <b>row a</b> of A and <b>column d</b> of A, multiply them position by position, and add:</p>
+<div class="formula">row a    = (0, 1, 1, 0)     ← a is joined to b, c
+column d = (0, 0, 1, 0)     ← d is joined to c
+products =  0  0  1  0      → total 1</div>
+<p>Each position is a possible middle vertex. You get a 1 only where a is joined to it <i>and</i> it's joined to d. Here only c qualifies, so the answer is 1. That's exactly matrix multiplication, so the whole table of answers is <b>A² = A × A</b>:</p>
+<div class="tw"><table><tr><th>A²</th><th class="m">a</th><th class="m">b</th><th class="m">c</th><th class="m">d</th></tr>
+<tr><th class="m">a</th><td class="m">2</td><td class="m">1</td><td class="m">1</td><td class="m">1</td></tr>
+<tr><th class="m">b</th><td class="m">1</td><td class="m">2</td><td class="m">1</td><td class="m">1</td></tr>
+<tr><th class="m">c</th><td class="m">1</td><td class="m">1</td><td class="m">3</td><td class="m">0</td></tr>
+<tr><th class="m">d</th><td class="m">1</td><td class="m">1</td><td class="m">0</td><td class="m">1</td></tr></table></div>
+<p>Check some entries against the graph. A²[c][d] = 0: d's only neighbour is c, so you can't get from c to d in exactly 2 steps. The diagonal 2, 2, 3, 1 is the degrees.</p>
+<p><b>Step 3: the rule.</b></p>
+<div class="box"><b class="h">The rule</b><p><b>Entry (i, j) of Aʳ = the number of walks of length r from i to j.</b> For 3 steps, multiply once more: A³ = A² × A.</p></div>
+<p>Example: A³[a][a] = row a of A² times column a of A = (2,1,1,1)·(0,1,1,0) = 1 + 1 = 2. The two walks are a→b→c→a and a→c→b→a: round the triangle in each direction.</p>
+<p><b>Exam method</b> (2023: "number of walks of length 1, 2, 3, 4 from V1 to V1"): write A from the picture. Compute A², then A³ = A²·A, then A⁴ = A³·A. Read off the entry for each length. You only need the row you're asked about at each stage: row V1 of A^(k+1) = (row V1 of Aᵏ) × A.</p>
+<p>Bonus: number of triangles = (sum of the diagonal of A³) / 6. Here that's (2 + 2 + 2 + 0)/6 = 1 triangle. Each triangle shows up from 3 starting vertices in 2 directions.</p>
 <p><b>Boolean product</b> (2021): same as matrix multiplication with 0/1 entries, but "add" means OR (1 if any term is 1) and "multiply" means AND. It answers "is there at least one walk?" rather than "how many?".</p>
 
 <h3>Isomorphism: same graph, different drawing</h3>
